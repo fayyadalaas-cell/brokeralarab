@@ -641,125 +641,168 @@ export default function HomeTradingTools() {
 </div>
 
         {/* =================================================
-            DESKTOP — LICENSES CARD
-            ORIGINAL DESIGN — UNCHANGED
-        ================================================== */}
+    DESKTOP — PREMIUM REGULATORY AUTHORITIES
+================================================== */}
 
-        <div className="hidden min-w-0 flex-1 flex-col overflow-hidden rounded-[18px] border border-slate-200 bg-white xl:flex">
+<div className="hidden min-w-0 flex-1 flex-col overflow-hidden rounded-[24px] border border-slate-200 bg-[#f5f8fc] shadow-[0_16px_45px_rgba(15,23,42,0.07)] xl:flex">
 
-          {/* TABLE HEADER */}
+  {/* ===============================================
+      SIDEBAR HEADER
+  ================================================ */}
 
-          <div className="flex shrink-0 items-center justify-between border-b border-slate-200 bg-[#f8fafc] px-3 py-2.5">
+  <div className="shrink-0 border-b border-slate-200 px-3 py-2.5">
 
-            <span className="text-[11px] font-semibold text-slate-500">
+    <div className="flex items-center justify-between gap-2">
 
-              الجهة الرقابية
+      <div className="flex min-w-0 items-center gap-2">
 
-            </span>
+        <span
+          aria-hidden="true"
+          className="h-[22px] w-[4px] shrink-0 rounded-full bg-brand-600"
+        />
 
-            <span className="text-[11px] font-semibold text-slate-500">
+        <span className="text-[15px] font-black text-[#10233f]">
 
-              التفاصيل
+          التراخيص العالمية
 
-            </span>
+        </span>
 
-          </div>
+      </div>
 
-          {/* LICENSE ROWS */}
+      <ShieldCheck
+        size={17}
+        strokeWidth={1.8}
+        aria-hidden="true"
+        className="shrink-0 text-brand-600"
+      />
 
-          <div className="flex flex-1 flex-col divide-y divide-slate-100 px-3">
+    </div>
 
-            {LICENSES.map((item) => (
+  </div>
 
-              <Link
-                key={item.code}
-                href={item.href}
-                className="group flex min-h-[42px] flex-1 items-center justify-between gap-2 py-1.5 transition duration-200 hover:bg-[#f8fafc]"
-              >
+  {/* ===============================================
+      REGULATORY AUTHORITY ROWS
+  ================================================ */}
 
-                {/* LICENSE FLAG AND NAME */}
+  <div className="flex min-h-0 flex-1 flex-col px-3">
 
-                <div className="flex min-w-0 items-center gap-2.5">
+    {LICENSES.map((item) => (
 
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-slate-200 bg-slate-50">
+      <Link
+        key={item.code}
+        href={item.href}
+        aria-label={`${item.code} — ${item.title}`}
+        title={item.title}
+        className="group flex min-h-[42px] min-w-0 flex-1 flex-col justify-center rounded-[8px] px-1 py-0.5 transition-colors duration-200 hover:bg-[#eaf2ff]"
+      >
 
-                    <img
-                      src={`https://flagcdn.com/w80/${item.flag}.png`}
-                      alt=""
-                      width={32}
-                      height={32}
-                      loading="lazy"
-                      className="h-full w-full object-cover"
-                    />
+        <div className="flex min-w-0 items-center justify-between gap-2">
 
-                  </span>
+          {/* =====================================
+              FLAG AND REGULATORY INFORMATION
+          ====================================== */}
 
-                  <div className="min-w-0">
+          <div className="flex min-w-0 items-center gap-2.5">
 
-                    <div className="flex items-center gap-1.5">
+            {/* REGULATORY FLAG */}
 
-                      <span
-                        dir="ltr"
-                        className="text-[13px] font-black leading-5 text-[#10233f] transition-colors group-hover:text-brand-600"
-                      >
+            <span className="flex h-[29px] w-[29px] shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-white bg-slate-100 shadow-sm ring-1 ring-slate-200 transition duration-300 group-hover:ring-brand-400">
 
-                        {item.code}
-
-                      </span>
-
-                    </div>
-
-                    <p className="text-[11px] font-medium leading-4 text-slate-500">
-
-                      {item.title}
-
-                    </p>
-
-                  </div>
-
-                </div>
-
-                {/* LICENSE ARROW */}
-
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#edf3fc] text-[#194b92] transition duration-200 group-hover:bg-[#194b92] group-hover:text-white">
-
-                  <ChevronLeft
-                    size={14}
-                    strokeWidth={2}
-                    aria-hidden="true"
-                  />
-
-                </span>
-
-              </Link>
-
-            ))}
-
-          </div>
-
-          {/* LICENSES FOOTER */}
-
-          <div className="shrink-0 border-t border-slate-200 bg-[#f8fafc] p-2.5">
-
-            <Link
-              href="/licenses"
-              className="group flex min-h-[38px] w-full items-center justify-center gap-2 rounded-[10px] bg-[#194b92] px-3 text-[11px] font-black text-white transition duration-200 hover:bg-brand-600"
-            >
-
-              عرض جميع الهيئات الرقابية
-
-              <ArrowLeft
-                size={14}
-                strokeWidth={2}
-                aria-hidden="true"
-                className="transition-transform group-hover:-translate-x-1"
+              <img
+                src={`https://flagcdn.com/w80/${item.flag}.png`}
+                alt=""
+                width={29}
+                height={29}
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110 motion-reduce:transform-none"
               />
 
-            </Link>
+            </span>
+
+            {/* REGULATORY NAME */}
+
+            <div className="min-w-0">
+
+              <div
+                dir="ltr"
+                className="w-fit text-[13px] font-black leading-4 tracking-tight text-brand-600 transition-colors duration-200 group-hover:text-brand-700"
+              >
+
+                {item.code}
+
+              </div>
+
+              <div className="mt-0.5 truncate text-[10px] font-medium leading-3 text-slate-500">
+
+                {item.title}
+
+              </div>
+
+            </div>
 
           </div>
 
+          {/* =====================================
+              NAVIGATION ARROW
+          ====================================== */}
+
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#eaf2ff] text-brand-600 transition duration-200 group-hover:bg-brand-600 group-hover:text-white">
+
+            <ChevronLeft
+              size={13}
+              strokeWidth={2}
+              aria-hidden="true"
+              className="transition-transform duration-200 group-hover:-translate-x-0.5 motion-reduce:transform-none"
+            />
+
+          </span>
+
         </div>
+
+        {/* =====================================
+            BLUE ACCENT LINE
+        ====================================== */}
+
+        <div
+          aria-hidden="true"
+          className="mt-1 h-[2px] w-full overflow-hidden rounded-full bg-[#e1eaf7]"
+        >
+
+          <div className="h-full w-full rounded-full bg-brand-500/50 transition-colors duration-300 group-hover:bg-brand-600" />
+
+        </div>
+
+      </Link>
+
+    ))}
+
+  </div>
+
+  {/* ===============================================
+      PREMIUM FOOTER BUTTON
+  ================================================ */}
+
+  <div className="shrink-0 px-3 pb-2.5 pt-2">
+
+    <Link
+      href="/licenses"
+      className="group flex min-h-[38px] w-full items-center justify-center gap-2 rounded-[12px] bg-gradient-to-l from-brand-500 to-brand-600 px-3 text-[11px] font-extrabold text-white shadow-[0_8px_20px_rgba(37,99,235,0.20)] transition duration-300 hover:-translate-y-0.5 hover:brightness-110 motion-reduce:transform-none"
+    >
+
+      عرض جميع الهيئات الرقابية
+
+      <ArrowLeft
+        size={14}
+        strokeWidth={2}
+        aria-hidden="true"
+        className="transition-transform duration-200 group-hover:-translate-x-1 motion-reduce:transform-none"
+      />
+
+    </Link>
+
+  </div>
+
+</div>
 
       </aside>
 

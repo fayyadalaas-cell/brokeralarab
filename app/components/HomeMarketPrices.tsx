@@ -731,7 +731,7 @@ export default function HomeMarketPrices() {
     MOBILE + DESKTOP — ORIGINAL MARKET PRICES TABLE
 ================================================== */}
 
-<div className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-[15px] border border-slate-200 bg-white sm:hidden xl:flex xl:rounded-[18px]">
+<div className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-[15px] border border-slate-200 bg-white sm:hidden">
 
         {/* ===============================================
             TABLE HEADER
@@ -906,6 +906,196 @@ export default function HomeMarketPrices() {
         </div>
 
       </div>
+
+      {/* =================================================
+    DESKTOP — PREMIUM COMPACT MARKET PRICES
+================================================== */}
+
+<div className="hidden min-w-0 flex-1 flex-col overflow-hidden rounded-[24px] border border-slate-200 bg-[#f5f8fc] shadow-[0_16px_45px_rgba(15,23,42,0.07)] xl:flex">
+
+  {/* SIDEBAR HEADER */}
+
+  <div className="shrink-0 border-b border-slate-200 px-3 py-2.5">
+
+    <div className="flex items-center justify-between gap-2">
+
+      <div className="flex min-w-0 items-center gap-2">
+
+        <span
+          aria-hidden="true"
+          className="h-[22px] w-[4px] shrink-0 rounded-full bg-brand-600"
+        />
+
+        <span className="text-[15px] font-black text-[#10233f]">
+          الأسعار العالمية
+        </span>
+
+      </div>
+
+      <span className="text-[9px] font-semibold text-slate-500">
+        آخر سعر
+      </span>
+
+    </div>
+
+  </div>
+
+  {/* MARKET PRICE ROWS */}
+
+  <div className="flex min-h-0 flex-1 flex-col px-3">
+
+    {INSTRUMENTS.filter(
+      (item) => item.symbol !== "USDCHFc"
+    ).map((item) => {
+
+      const direction =
+        directions[item.symbol] ?? "neutral";
+
+      const flash =
+        flashes[item.symbol] ?? "neutral";
+
+      const priceColor =
+        direction === "up"
+          ? "text-emerald-600"
+          : direction === "down"
+            ? "text-rose-600"
+            : "text-brand-600";
+
+      const flashBackground =
+        flash === "up"
+          ? "bg-emerald-100"
+          : flash === "down"
+            ? "bg-rose-100"
+            : "bg-transparent";
+
+      return (
+
+        <div
+          key={item.symbol}
+          title={item.name}
+          className="group flex min-h-[36px] flex-1 flex-col justify-center rounded-[8px] px-1 py-1 transition-colors duration-200 hover:bg-[#eaf2ff]"
+        >
+
+          <div className="flex min-w-0 items-center justify-between gap-2">
+
+            {/* INSTRUMENT */}
+
+            <div className="flex min-w-0 items-center gap-2">
+
+              <div className="shrink-0 rounded-full transition duration-300 group-hover:ring-2 group-hover:ring-blue-200">
+
+                <InstrumentIcon icon={item.icon} />
+
+              </div>
+
+              <span
+                dir="ltr"
+                className="whitespace-nowrap text-[13px] font-black text-[#10233f] transition-colors duration-200 group-hover:text-brand-600"
+              >
+
+                {item.label}
+
+              </span>
+
+            </div>
+
+            {/* PRICE */}
+
+            <div
+              dir="ltr"
+              className={`flex shrink-0 items-center justify-end gap-1 rounded-[6px] px-1 py-0.5 transition-colors duration-500 motion-reduce:transition-none ${flashBackground}`}
+            >
+
+              <span
+                aria-hidden="true"
+                className={`inline-flex w-2.5 items-center justify-center text-[9px] ${priceColor}`}
+              >
+
+                {direction === "up"
+                  ? "▲"
+                  : direction === "down"
+                    ? "▼"
+                    : ""}
+
+              </span>
+
+              <strong
+                className={`whitespace-nowrap text-[15px] font-black tabular-nums tracking-tight transition-colors duration-300 ${priceColor}`}
+              >
+
+                {formatPrice(
+                  quotes[item.symbol]?.bid,
+                  item.digits
+                )}
+
+              </strong>
+
+            </div>
+
+          </div>
+
+          {/* BLUE ACCENT LINE */}
+
+          <div
+            aria-hidden="true"
+            className="mt-1 h-[2px] w-full overflow-hidden rounded-full bg-[#e1eaf7]"
+          >
+
+            <div className="h-full w-full rounded-full bg-brand-500/50 transition-colors duration-300 group-hover:bg-brand-600" />
+
+          </div>
+
+        </div>
+
+      );
+
+    })}
+
+  </div>
+
+  {/* LAST UPDATE */}
+
+  <div className="mx-3 mb-2 mt-1 flex shrink-0 items-center justify-between gap-2 rounded-[10px] border border-[#dce7f8] bg-[#eaf2ff] px-2.5 py-1.5">
+
+    <span
+      className={`flex items-center gap-1.5 text-[10px] font-semibold ${
+        hasError
+          ? "text-rose-600"
+          : "text-brand-600"
+      }`}
+    >
+
+      <RefreshCw size={11} aria-hidden="true" />
+
+      {hasError
+        ? "تعذر التحديث"
+        : lastChecked
+          ? "آخر فحص للأسعار"
+          : "جاري التحميل"}
+
+    </span>
+
+    <span
+      dir="ltr"
+      className="text-[11px] font-black tabular-nums text-brand-600"
+    >
+
+      {lastChecked
+        ? lastChecked.toLocaleTimeString(
+            "en-GB",
+            {
+              hour: "2-digit",
+              minute: "2-digit",
+              second: "2-digit",
+            }
+          )
+        : "—"}
+
+    </span>
+
+  </div>
+
+</div>
 
     </section>
 
