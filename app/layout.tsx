@@ -413,10 +413,11 @@ const [
 
       name: "Broker Alarab",
 
-      alternateName: [
-        "Broker Alarab",
-        "بروكر العرب"
-      ],
+legalName: "Broker Alarab Inc.",
+
+alternateName: [
+  "بروكر العرب"
+],
 
       url: "https://brokeralarab.com",
 
@@ -485,10 +486,11 @@ const [
       "@id": "https://brokeralarab.com/#website",
       url: "https://brokeralarab.com",
       name: "Broker Alarab",
-      alternateName: [
-        "Broker Alarab",
-        "بروكر العرب"
-      ],
+
+alternateName: [
+  "بروكر العرب",
+  "brokeralarab.com"
+],
       publisher: {
         "@id": "https://brokeralarab.com/#organization"
       },
@@ -497,7 +499,7 @@ const [
         "en"
       ],
       description:
-        "Broker Alarab is an independent bilingual broker review and comparison website covering forex brokers, broker regulation, trading platforms, account types, fees, investor protection, and trading tools."
+  "Broker Alarab (بروكر العرب) is an independent international bilingual platform specializing in forex broker reviews, broker comparisons, financial regulation, market analysis and trading tools in Arabic and English.",
     }),
   }}
 />

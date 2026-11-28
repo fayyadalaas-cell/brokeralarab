@@ -18,11 +18,16 @@ import HomeTechnicalSnapshot, {
 } from "@/app/components/HomeTechnicalSnapshot";
 
 export const metadata: Metadata = {
-  title: "أفضل شركات التداول وتقييم الوسطاء | بروكر العرب",
+  title: {
+    absolute: "بروكر العرب | تقييم ومقارنة أفضل شركات التداول",
+  },
+
   description:
-  "قارن أفضل شركات التداول لعام 2026 حسب التراخيص، الرسوم، السبريد، أنواع الحسابات، ومنصات التداول. مراجعات مستقلة تساعدك على اختيار الوسيط المناسب بثقة.",
+    "بروكر العرب (Broker Alarab) منصة دولية متخصصة في تقييم ومقارنة شركات الفوركس والتداول باللغتين العربية والإنجليزية، وفق التراخيص والرسوم والسبريد والحسابات ومنصات التداول.",
+
   keywords: [
     "بروكر العرب",
+    "Broker Alarab",
     "تقييم شركات التداول",
     "مقارنة شركات التداول",
     "شركات الفوركس",
@@ -32,37 +37,48 @@ export const metadata: Metadata = {
     "مقارنة الوسطاء",
     "الحساب الإسلامي",
   ],
+
   alternates: {
     canonical: "https://brokeralarab.com",
     languages: {
       ar: "https://brokeralarab.com",
       en: "https://brokeralarab.com/en",
-      "x-default": "https://brokeralarab.com/en",
+      "x-default": "https://brokeralarab.com",
     },
   },
+
   openGraph: {
-    title: "أفضل شركات التداول وتقييم الوسطاء | بروكر العرب",
+    title: "بروكر العرب | تقييم ومقارنة أفضل شركات التداول",
+
     description:
-  "قارن أفضل شركات التداول لعام 2026 حسب التراخيص، الرسوم، السبريد، أنواع الحسابات، ومنصات التداول. مراجعات مستقلة تساعدك على اختيار الوسيط المناسب بثقة.",
+      "بروكر العرب (Broker Alarab) منصة دولية متخصصة في تقييم ومقارنة شركات الفوركس والتداول، والتحليل الفني وأدوات التداول باللغتين العربية والإنجليزية.",
+
     url: "https://brokeralarab.com",
     siteName: "بروكر العرب",
     type: "website",
     locale: "ar_AR",
+
     images: [
       {
         url: "https://brokeralarab.com/og-image.webp",
         width: 1560,
         height: 377,
-        alt: "بروكر العرب",
+        alt: "بروكر العرب | Broker Alarab",
       },
     ],
   },
+
   twitter: {
     card: "summary_large_image",
-    title: "أفضل شركات التداول وتقييم الوسطاء | بروكر العرب",
-   description:
-  "قارن أفضل شركات التداول لعام 2026 حسب التراخيص، الرسوم، السبريد، أنواع الحسابات، ومنصات التداول. مراجعات مستقلة تساعدك على اختيار الوسيط المناسب بثقة.",
-    images: ["https://brokeralarab.com/og-image.webp"],
+
+    title: "بروكر العرب | تقييم ومقارنة أفضل شركات التداول",
+
+    description:
+      "بروكر العرب (Broker Alarab) منصة دولية لتقييم ومقارنة شركات الفوركس والتداول باللغتين العربية والإنجليزية.",
+
+    images: [
+      "https://brokeralarab.com/og-image.webp",
+    ],
   },
 };
 
@@ -851,7 +867,7 @@ const whyBrokerAlarabItems = [
 
                 <span className="text-[11px] font-semibold leading-6 text-blue-200 sm:text-[13px]">
 
-                  بيانات أدق · مقارنة أوضح · قرار أفضل
+                 بروكر العرب | Broker Alarab
 
                 </span>
 
@@ -871,24 +887,26 @@ const whyBrokerAlarabItems = [
 
               </h1>
 
-              {/* MAIN DESCRIPTION */}
+             
+
+{/* MAIN DESCRIPTION */}
 
 <p className="mx-auto mt-3 max-w-[740px] text-[13px] font-medium leading-6 text-slate-300 sm:mt-4 sm:text-[15px] sm:leading-8 lg:mx-0 lg:text-[16px] xl:text-[17px]">
 
   <span className="sm:hidden">
 
-    تقييمات مستقلة ومقارنات شاملة للوسطاء،
-    وتحليلات وأدوات مالية تساعدك على اختيار
-    وسيط التداول المناسب.
+    بروكر العرب منصة لتقييم ومقارنة شركات التداول،
+    والتحليل الفني والأدوات المالية لمساعدتك
+    على اختيار الوسيط المناسب.
 
   </span>
 
   <span className="hidden sm:inline">
 
-    تقييمات مستقلة، ومقارنات شاملة لشركات التداول،
-    وبيانات الأسواق المالية والتحليل الفني وأدوات
-    التداول. كل ما تحتاجه لفهم الأسواق واختيار
-    وسيط التداول المناسب.
+    بروكر العرب (Broker Alarab) منصة مالية دولية
+    متخصصة في تقييم ومقارنة شركات التداول،
+    وبيانات الأسواق المالية والتحليل الفني
+    وأدوات التداول باللغتين العربية والإنجليزية.
 
   </span>
 

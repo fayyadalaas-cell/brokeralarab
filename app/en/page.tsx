@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
 
   description:
-    "Compare the best trading brokers in 2026 by regulation, fees, spreads, account types, trading platforms, deposits, and withdrawals. Independent broker reviews to help you choose with confidence.",
+  "Broker Alarab is an independent international platform for forex broker reviews and comparisons. Compare trading brokers by regulation, fees, spreads, account types and trading platforms.",
 
   keywords: [
     "Broker Alarab",
@@ -44,13 +44,13 @@ export const metadata: Metadata = {
   ],
 
   alternates: {
-    canonical: "https://brokeralarab.com/en",
-    languages: {
-      en: "https://brokeralarab.com/en",
-      ar: "https://brokeralarab.com",
-      "x-default": "https://brokeralarab.com/en",
-    },
+  canonical: "https://brokeralarab.com/en",
+  languages: {
+    en: "https://brokeralarab.com/en",
+    ar: "https://brokeralarab.com",
+    "x-default": "https://brokeralarab.com",
   },
+},
 
   openGraph: {
     title: "Best Trading Brokers & Broker Reviews 2026 | Broker Alarab",
@@ -691,7 +691,7 @@ return (
 
                     <span className="text-[11px] font-semibold leading-6 text-blue-200 sm:text-[13px]">
 
-                      Better Data · Clearer Comparisons · Better Decisions
+                      Broker Alarab | Independent Broker Reviews
 
                     </span>
 
@@ -713,28 +713,27 @@ return (
 
                   {/* MAIN DESCRIPTION */}
 
-                  <p className="mx-auto mt-3 max-w-[740px] text-[13px] font-medium leading-6 text-slate-300 sm:mt-4 sm:text-[15px] sm:leading-8 lg:mx-0 lg:text-[16px] xl:text-[17px]">
+<p className="mx-auto mt-3 max-w-[740px] text-[13px] font-medium leading-6 text-slate-300 sm:mt-4 sm:text-[15px] sm:leading-8 lg:mx-0 lg:text-[16px] xl:text-[17px]">
 
-                    <span className="sm:hidden">
+  <span className="sm:hidden">
 
-                      Independent broker reviews, comprehensive
-                      comparisons, market analysis and financial
-                      tools to help you choose the right trading
-                      broker.
+    Broker Alarab provides independent broker reviews,
+    comparisons, market analysis and trading tools
+    to help you choose the right broker.
 
-                    </span>
+  </span>
 
-                    <span className="hidden sm:inline">
+  <span className="hidden sm:inline">
 
-                      Independent reviews, comprehensive broker
-                      comparisons, financial market data,
-                      technical analysis and trading tools.
-                      Everything you need to understand the
-                      markets and choose the right trading broker.
+    Broker Alarab is an independent international
+    financial platform offering comprehensive broker
+    reviews, comparisons, financial market data,
+    technical analysis and trading tools in
+    English and Arabic.
 
-                    </span>
+  </span>
 
-                  </p>
+</p>
 
                   {/* =========================================
                       MAIN ACTION BUTTONS
