@@ -545,9 +545,9 @@ const canSearch =
       {/* DESKTOP - FINAL PREMIUM CLEAN VERSION */}
       <section
         dir="rtl"
-        className="hidden overflow-hidden rounded-[34px] border border-slate-200 bg-white shadow-[0_25px_80px_rgba(15,23,42,0.08)] lg:block"
+        className="hidden h-full min-h-0 flex-col overflow-hidden rounded-[34px] border border-slate-200 bg-white shadow-[0_25px_80px_rgba(15,23,42,0.08)] lg:flex"
       >
-        <div className="p-4">
+        <div className="flex min-h-0 flex-1 flex-col p-4 xl:pb-3">
   <div className="rounded-[22px] border border-slate-200 bg-[#f8fbff] p-3.5">
     <div className="mb-3 flex items-center justify-between">
               <div>
@@ -701,7 +701,7 @@ className="w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm
             </span>
           </div>
 
-          <div className="mt-3 grid grid-cols-3 gap-4">
+          <div className="mt-3 grid grid-cols-3 items-stretch gap-4 xl:flex-1">
             {results.map((broker, index) => {
               const recommendation = getRecommendationLabel(
   broker,

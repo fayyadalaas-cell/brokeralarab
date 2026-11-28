@@ -763,12 +763,12 @@ export default function BrokerFinderEN({
       ================================================== */}
 
       <section
-        dir="ltr"
-        lang="en"
-        className="hidden overflow-hidden rounded-[34px] border border-slate-200 bg-white shadow-[0_25px_80px_rgba(15,23,42,0.08)] lg:block"
-      >
+  dir="ltr"
+  lang="en"
+  className="hidden h-full min-h-0 flex-col overflow-hidden rounded-[34px] border border-slate-200 bg-white shadow-[0_25px_80px_rgba(15,23,42,0.08)] lg:flex"
+>
 
-        <div className="p-4">
+  <div className="flex min-h-0 flex-1 flex-col p-4 xl:pb-3">
 
           <div className="rounded-[22px] border border-slate-200 bg-[#f8fbff] p-3.5">
 
@@ -1076,7 +1076,7 @@ export default function BrokerFinderEN({
               DESKTOP BROKER CARDS
           ================================================ */}
 
-          <div className="mt-3 grid grid-cols-3 gap-4">
+          <div className="mt-3 grid grid-cols-3 items-stretch gap-4 xl:flex-1">
 
             {results.map((broker, index) => {
 

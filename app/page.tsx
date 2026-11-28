@@ -942,7 +942,7 @@ const whyBrokerAlarabItems = [
     PLATFORM FEATURES — DESKTOP AND TABLET
 ========================================== */}
 
-<div className="hidden grid-cols-2 gap-x-5 gap-y-4 border-t border-white/15 pt-4 text-right sm:mt-6 sm:grid lg:mt-7 xl:grid-cols-4 xl:gap-x-5">
+<div className="hidden w-full items-center justify-between gap-3 border-t border-white/15 pt-4 text-center xl:mt-7 xl:flex">
 
   {[
     {
@@ -964,9 +964,9 @@ const whyBrokerAlarabItems = [
   ].map((item) => (
 
     <div
-      key={item.title}
-      className="flex min-w-0 items-center gap-2.5"
-    >
+  key={item.title}
+  className="flex shrink-0 items-center justify-center gap-2 whitespace-nowrap"
+>
 
       <svg
         width="23"
@@ -1214,219 +1214,479 @@ const whyBrokerAlarabItems = [
 
 </div>
 
-{/* BROKERS SIDEBAR - DESKTOP ONLY */}
-<aside className="hidden pt-4 xl:block">
-  <div className="overflow-hidden rounded-[30px] border border-slate-200 bg-white shadow-[0_16px_45px_rgba(15,23,42,0.07)]">
+{/* =========================================================
+    BROKERS SIDEBAR — COMPACT BROKER RATING LEADERBOARD
+    DESKTOP ONLY
+========================================================= */}
 
-      {/* SIDEBAR HEADER */}
+<aside className="hidden min-w-0 pt-4 xl:flex xl:flex-col">
 
-<div className="flex min-h-[76px] flex-col justify-center border-b border-slate-200 bg-[#f5f8fc] px-4 py-2.5">
+  <div className="flex flex-1 flex-col overflow-hidden rounded-[24px] border border-slate-200 bg-[#f5f8fc] shadow-[0_16px_45px_rgba(15,23,42,0.07)]">
 
-  <div className="flex items-center gap-2.5">
+    {/* =====================================================
+        SIDEBAR HEADER
+    ====================================================== */}
 
-    <span
-      aria-hidden="true"
-      className="h-[24px] w-[4px] shrink-0 rounded-full bg-brand-600"
-    />
+    <div className="flex min-h-[70px] shrink-0 flex-col justify-center border-b border-slate-200 bg-[#f5f8fc] px-4 py-2.5">
 
-    <h2 className="text-[20px] font-black leading-7 text-[#10233f]">
-      وسطاء التداول
-    </h2>
+      <Link
+        href="/brokers"
+        className="group flex items-center justify-between gap-2"
+      >
 
-  </div>
+        <div className="flex items-center gap-2.5">
 
-  <p className="mt-2 pr-[14px] text-[11px] font-medium leading-5 text-slate-500">
-    تقييمات ومراجعات شركات التداول
-  </p>
+          <span
+            aria-hidden="true"
+            className="h-[24px] w-[4px] shrink-0 rounded-full bg-brand-600"
+          />
 
-</div>
+          <h2 className="text-[20px] font-black leading-7 text-[#10233f] transition-colors group-hover:text-brand-600">
 
-    {/* BROKERS */}
-<div className="border-b border-slate-200 bg-[#f8fafc] px-3 py-3">
+            وسطاء التداول
 
-  {/* FEATURED BROKER */}
-  {sidebarBrokers[0] && (
-    <Link
-      href={`/brokers/${sidebarBrokers[0].slug}`}
-      target="_blank"
-      rel="sponsored noopener noreferrer"
-      prefetch={false}
-      className="group relative block overflow-hidden rounded-[22px] border border-[#d7e6ff] bg-[linear-gradient(145deg,#ffffff_0%,#eef5ff_100%)] p-3 shadow-[0_10px_24px_rgba(15,23,42,0.08)] transition duration-300 hover:-translate-y-0.5 hover:border-brand-400 hover:shadow-[0_18px_36px_rgba(37,99,235,0.20)]"
-    >
-      {/* TOP ACCENT */}
-      <span className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#f59e0b] via-[#facc15] to-brand-500" />
-
-      {/* BADGE + RATING */}
-      <div className="flex items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-white px-2.5 py-1 text-[8px] font-black text-brand-700 shadow-sm">
-          <span className="h-1.5 w-1.5 rounded-full bg-brand-500" />
-          شريك مميز
-        </span>
-
-        <span
-  dir="ltr"
-  className="inline-flex items-center gap-1.5 text-[#f59e0b]"
->
-  <span className="text-[16px] leading-none">★</span>
-
-  <span className="text-[12px] font-black leading-none">
-    {sidebarBrokers[0].rating?.toFixed(2) ?? "—"}
-  </span>
-</span>
-      </div>
-
-      {/* FEATURED LOGO */}
-
-<div className="mt-2 flex h-[86px] items-center justify-center overflow-hidden px-2">
-
-  {sidebarBrokers[0].logo ? (
-
-    <img
-      src={sidebarBrokers[0].logo}
-      alt={`شعار ${sidebarBrokers[0].name}`}
-      loading="lazy"
-      className="h-[80px] w-[220px] max-w-full object-contain mix-blend-multiply transition duration-300"
-      style={{
-        transform:
-          sidebarBrokers[0].slug === "icmarkets"
-            ? "scale(1.45)"
-            : "scale(1.35)",
-      }}
-    />
-
-  ) : (
-
-    <span className="text-[18px] font-black text-slate-800">
-      {sidebarBrokers[0].name}
-    </span>
-
-  )}
-
-</div>
-
-      {/* FEATURED INFO */}
-      <div className="mt-2 flex items-center justify-between gap-3">
-        <div className="min-w-0">
-          <h3
-            title={sidebarBrokers[0].name || ""}
-            className="truncate text-[15px] font-black text-[#07111f]"
-          >
-            {sidebarBrokers[0].name}
-          </h3>
-
-          <p className="mt-0.5 text-[9px] font-semibold leading-4 text-slate-500">
-            مراجعة الحسابات والتراخيص والرسوم
-          </p>
-        </div>
-
-        <span className="flex min-h-[36px] shrink-0 items-center justify-center rounded-[11px] bg-brand-500 px-3 text-[9px] font-black text-white shadow-[0_8px_18px_rgba(37,99,235,0.22)] transition group-hover:bg-brand-600">
-          عرض التقييم
-        </span>
-      </div>
-    </Link>
-  )}
-
-  {/* OTHER BROKERS */}
-
-<div className="mt-2 divide-y divide-slate-200">
-
-  {sidebarBrokers.slice(1).map((broker) => (
-
-    <Link
-      key={broker.id}
-      href={`/brokers/${broker.slug}`}
-      target="_blank"
-      rel="noopener noreferrer"
-      prefetch={false}
-      aria-label={`عرض تقييم ${broker.name}`}
-      className="group flex min-h-[84px] items-center justify-between gap-2 rounded-md px-2 py-0.5 transition duration-200 hover:bg-blue-50/50"
-    >
-
-      {/* LOGO AND RATING */}
-
-      <div className="flex min-w-0 flex-1 flex-col items-center justify-center">
-
-        {/* BROKER LOGO */}
-
-        <div className="flex h-[53px] w-full items-center justify-center">
-
-          {broker.logo ? (
-
-            <img
-  src={broker.logo}
-  alt={`شعار ${broker.name}`}
-  loading="lazy"
-  className="h-[53px] w-[155px] max-w-full object-contain mix-blend-multiply transition duration-300"
-  style={{
-  transform: broker.name?.toLowerCase().includes("capital")
-    ? "scale(1.65)"
-    : "scale(1.75)",
-}}
-/>
-
-          ) : (
-
-            <span className="text-[15px] font-black text-slate-800">
-              {broker.name}
-            </span>
-
-          )}
+          </h2>
 
         </div>
 
-        {/* BROKER RATING */}
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+          className="shrink-0 text-brand-600 transition-transform group-hover:-translate-x-1"
+        >
+          <path d="m15 18-6-6 6-6" />
+        </svg>
 
-        <div
-          dir="ltr"
-          className="mt-1 flex items-center justify-center gap-1.5"
+      </Link>
+
+      <p className="mt-1 pr-[14px] text-[11px] font-medium leading-5 text-slate-500">
+
+        تقييمات ومراجعات شركات التداول
+
+      </p>
+
+    </div>
+
+    {/* =====================================================
+        LEADERBOARD CONTENT
+    ====================================================== */}
+
+    <div className="flex min-h-0 flex-1 flex-col px-3 pt-3 pb-7">
+
+      {/* ===================================================
+          FEATURED PARTNER — COMPACT CARD
+      ==================================================== */}
+
+      {sidebarBrokers[0] && (
+
+        <Link
+          href={`/brokers/${sidebarBrokers[0].slug}`}
+          target="_blank"
+          rel="sponsored noopener noreferrer"
+          prefetch={false}
+          aria-label={`عرض تقييم ${sidebarBrokers[0].name}`}
+          className="group relative block shrink-0 overflow-hidden rounded-[18px] border border-[#d7e6ff] bg-[linear-gradient(145deg,#ffffff_0%,#eef5ff_100%)] p-3 transition duration-300 hover:border-brand-400 hover:shadow-[0_8px_22px_rgba(37,99,235,0.10)]"
         >
 
-          <span className="text-[15px] leading-none text-amber-500">
-            ★
-          </span>
+          {/* TOP ACCENT */}
 
-          <span className="text-[12px] font-bold leading-none text-slate-700">
-            {broker.rating?.toFixed(2) ?? "—"}
-          </span>
+          <span
+            aria-hidden="true"
+            className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#f59e0b] via-[#facc15] to-brand-500"
+          />
 
-          <span className="text-[10px] font-medium text-slate-400">
-            / 5
-          </span>
+          {/* FEATURED PARTNER LABEL */}
 
-        </div>
+          <div className="flex items-center justify-between gap-2">
 
-      </div>
+            <span className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-[#d5e3f5] bg-[#e7effa] px-3.5 py-1 text-[12px] font-bold leading-5 text-brand-600">
 
-      {/* REVIEW BUTTON */}
+  <span className="h-2 w-2 shrink-0 rounded-full bg-brand-500" />
 
-      <span className="inline-flex h-[32px] min-w-[76px] shrink-0 items-center justify-center gap-2 rounded-full border border-[#93b5e6] bg-white px-3 text-[11px] font-semibold text-brand-600 transition duration-200 group-hover:border-brand-500 group-hover:bg-brand-500 group-hover:text-white">
+  شريك مميز
 
-        التقييم
+</span>
 
-        <span className="text-[13px] leading-none">
-          ←
-        </span>
+            <svg
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              className="text-brand-500"
+            >
+              <circle cx="12" cy="8" r="6" />
+              <path d="M8.2 13 6 22l6-3 6 3-2.2-9" />
+            </svg>
+
+          </div>
+
+          {/* ===============================================
+              FEATURED LOGO + RATING
+          ================================================ */}
+
+          <div className="my-2 grid grid-cols-[minmax(0,1fr)_76px] items-center gap-2">
+
+  {/* BROKER LOGO */}
+
+  <div className="flex h-[66px] min-w-0 items-center justify-center overflow-hidden">
+
+    {sidebarBrokers[0].logo ? (
+
+      <img
+        src={sidebarBrokers[0].logo}
+        alt={`شعار ${sidebarBrokers[0].name}`}
+        loading="lazy"
+        className="h-[64px] w-full max-w-full object-contain mix-blend-multiply transition-opacity duration-300 group-hover:opacity-85"
+        style={{
+  transform:
+    sidebarBrokers[0].slug === "icmarkets"
+      ? "scale(1.65)"
+      : "scale(1.65)",
+}}
+      />
+
+    ) : (
+
+      <span
+        dir="ltr"
+        className="text-center text-[17px] font-black text-[#10233f]"
+      >
+
+        {sidebarBrokers[0].name}
 
       </span>
 
-    </Link>
-
-  ))}
-
-</div>
-
-  {/* ALL BROKERS */}
-<Link
-  href="/brokers"
-  className="mt-3 flex h-[46px] w-full items-center justify-center gap-2 rounded-[14px] bg-brand-600 px-4 text-[11px] font-black text-white shadow-[0_8px_18px_rgba(37,99,235,0.18)] transition duration-300 hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-[0_12px_24px_rgba(37,99,235,0.26)]"
->
-   <span>عرض جميع شركات التداول</span>
-  <span className="text-[13px]">←</span>
-</Link>
-
-</div>
+    )}
 
   </div>
+
+            {/* RATING SCORE */}
+
+            <div className="flex flex-col items-center justify-center border-r border-[#d7e6ff] pr-2">
+
+              <span
+                dir="ltr"
+                className="text-[28px] font-black leading-none tracking-tight tabular-nums text-brand-600"
+              >
+
+                {sidebarBrokers[0].rating?.toFixed(2) ?? "—"}
+
+              </span>
+
+              <div className="mt-1.5 flex items-center gap-1">
+
+                <span className="text-[13px] leading-none text-amber-500">
+                  ★
+                </span>
+
+                <span className="text-[10px] font-bold text-slate-500">
+                  من 5
+                </span>
+
+              </div>
+
+              <span className="mt-1 text-[9px] font-semibold text-slate-500">
+
+                التقييم العام
+
+              </span>
+
+            </div>
+
+          </div>
+
+          {/* ===============================================
+              FEATURED RATING PROGRESS
+          ================================================ */}
+
+          {sidebarBrokers[0].rating != null && (
+
+            <div className="mb-2 h-[4px] w-full overflow-hidden rounded-full bg-[#dce7f8]">
+
+              <div
+                className="h-full rounded-full bg-brand-600"
+                style={{
+                  width: `${Math.min(
+                    100,
+                    Math.max(
+                      0,
+                      (Number(sidebarBrokers[0].rating) / 5) * 100
+                    )
+                  )}%`,
+                }}
+              />
+
+            </div>
+
+          )}
+
+          {/* REVIEW CATEGORIES */}
+
+          <div className="mb-2 grid grid-cols-3 divide-x divide-x-reverse divide-[#d7e6ff] text-center">
+
+            <span className="text-[10px] font-semibold text-slate-500">
+
+              التراخيص
+
+            </span>
+
+            <span className="text-[10px] font-semibold text-slate-500">
+
+              الحسابات
+
+            </span>
+
+            <span className="text-[10px] font-semibold text-slate-500">
+
+              الرسوم
+
+            </span>
+
+          </div>
+
+          {/* FEATURED REVIEW LINK */}
+
+          <div className="flex h-[35px] items-center justify-center gap-2 rounded-[10px] bg-brand-600 text-[11px] font-black text-white shadow-[0_6px_14px_rgba(37,99,235,0.15)] transition-colors group-hover:bg-brand-700">
+
+            عرض التقييم الكامل
+
+            <span
+              aria-hidden="true"
+              className="text-[15px] transition-transform duration-200 group-hover:-translate-x-1"
+            >
+
+              ←
+
+            </span>
+
+          </div>
+
+        </Link>
+
+      )}
+
+      {/* ===================================================
+          LEADERBOARD COLUMN LABELS
+      ==================================================== */}
+
+      <div className="mt-2.5 flex shrink-0 items-center justify-between gap-2 border-b border-slate-200 px-1 pb-1.5">
+
+        <span className="text-[11px] font-black text-[#10233f]">
+
+          شركات تداول مختارة
+
+        </span>
+
+        <span className="text-[10px] font-semibold text-slate-500">
+
+          التقييم العام
+
+        </span>
+
+      </div>
+
+      {/* ===================================================
+          BROKER RATING ROWS — COMPACT AND ALIGNED
+      ==================================================== */}
+
+      <div className="flex flex-1 flex-col divide-y divide-slate-200">
+
+        {sidebarBrokers.slice(1).map((broker, index) => (
+
+          <Link
+            key={broker.id}
+            href={`/brokers/${broker.slug}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            prefetch={false}
+            aria-label={`عرض تقييم ${broker.name}`}
+            className="group flex min-h-[62px] flex-1 flex-col justify-center px-1 py-1.5 transition-colors duration-200 hover:bg-[#f5f8fc]"
+          >
+
+            {/* =============================================
+                RANK + LOGO + RATING + ARROW
+            ============================================== */}
+
+            <div className="grid min-w-0 grid-cols-[16px_minmax(0,1fr)_50px_12px] items-center gap-1.5">
+
+  {/* POSITION NUMBER */}
+
+  <span
+    dir="ltr"
+    className="text-center text-[11px] font-bold tabular-nums text-slate-400 transition-colors group-hover:text-brand-600"
+  >
+
+    {String(index + 2).padStart(2, "0")}
+
+  </span>
+
+  {/* BROKER LOGO */}
+
+  <div className="flex h-[40px] min-w-0 items-center justify-center overflow-hidden">
+
+    {broker.logo ? (
+
+      <img
+        src={broker.logo}
+        alt={`شعار ${broker.name}`}
+        loading="lazy"
+        className="block h-[40px] w-full max-w-full object-contain object-center mix-blend-multiply transition-opacity duration-200 group-hover:opacity-85"
+        style={{
+          transform:
+            broker.slug === "pepperstone"
+              ? "scale(1.90)"
+              : broker.slug === "exness"
+                ? "scale(1.85)"
+                : broker.slug === "capital-com"
+                  ? "scale(1.95)"
+                  : broker.slug === "xs"
+                    ? "scale(1.85)"
+                    : broker.slug === "fxpro"
+                      ? "scale(2.10)"
+                      : "scale(1.80)",
+        }}
+      />
+
+    ) : (
+
+      <span
+        dir="ltr"
+        className="truncate text-center text-[14px] font-black text-[#10233f]"
+      >
+
+        {broker.name}
+
+      </span>
+
+    )}
+
+  </div>
+
+              {/* RATING SCORE */}
+
+              <div className="flex flex-col items-center justify-center">
+
+                <span
+                  dir="ltr"
+                  className="text-[19px] font-black leading-none tracking-tight tabular-nums text-brand-600"
+                >
+
+                  {broker.rating?.toFixed(2) ?? "—"}
+
+                </span>
+
+                <div
+                  dir="ltr"
+                  className="mt-1 flex items-center justify-center gap-1"
+                >
+
+                  <span className="text-[11px] leading-none text-amber-500">
+
+                    ★
+
+                  </span>
+
+                  <span className="text-[9px] font-semibold text-slate-400">
+
+                    / 5
+
+                  </span>
+
+                </div>
+
+              </div>
+
+              {/* REVIEW ARROW */}
+
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                className="text-slate-400 transition duration-200 group-hover:-translate-x-0.5 group-hover:text-brand-600"
+              >
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+
+            </div>
+
+            {/* =============================================
+                DYNAMIC RATING PROGRESS BAR
+            ============================================== */}
+
+            {broker.rating != null && (
+
+              <div
+                dir="rtl"
+                className="mt-1 h-[3px] w-full overflow-hidden rounded-full bg-[#e8eef7]"
+              >
+
+                <div
+                  className="h-full rounded-full bg-brand-500/60 transition-colors duration-200 group-hover:bg-brand-600"
+                  style={{
+                    width: `${Math.min(
+                      100,
+                      Math.max(
+                        0,
+                        (Number(broker.rating) / 5) * 100
+                      )
+                    )}%`,
+                  }}
+                />
+
+              </div>
+
+            )}
+
+          </Link>
+
+        ))}
+
+      </div>
+
+      {/* ===================================================
+          ALL BROKERS BUTTON
+      ==================================================== */}
+
+      <Link
+  href="/brokers"
+  className="group mt-2 flex min-h-[48px] w-full shrink-0 items-center justify-center gap-2 rounded-[16px] bg-gradient-to-l from-brand-500 to-brand-600 px-3 text-[12px] font-extrabold text-white shadow-[0_14px_28px_rgba(37,99,235,0.28)] transition duration-300 hover:-translate-y-0.5"
+>
+
+        عرض جميع تقييمات الوسطاء
+
+        <span
+          aria-hidden="true"
+          className="text-[15px] transition-transform duration-200 group-hover:-translate-x-1"
+        >
+
+          ←
+
+        </span>
+
+      </Link>
+
+    </div>
+
+  </div>
+
 </aside>
 
 </div>
