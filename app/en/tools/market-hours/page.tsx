@@ -2,688 +2,1192 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import MarketHoursToolEN from "../../../../app/components/MarketHoursToolEN";
 
+/* =========================================================
+   BROKER ALARAB
+   GLOBAL FOREX & STOCK MARKET HOURS — ENGLISH
+========================================================= */
+
+const SITE_URL = "https://brokeralarab.com";
+
+const PAGE_URL = `${SITE_URL}/en/tools/market-hours`;
+
+const PAGE_TITLE =
+  "Forex Market Hours & Global Trading Sessions";
+
+const PAGE_DESCRIPTION =
+  "Check forex market opening and closing times, global trading sessions and stock exchange hours in your local time zone, with countdowns and daylight saving adjustments.";
+
+/* =========================================================
+   SEO METADATA
+========================================================= */
+
 export const metadata: Metadata = {
-  title: "Global Market Hours: NYSE, Nasdaq, London, Tokyo & Sydney",
-  description:
-    "Check global market hours in your local time. See whether NYSE, Nasdaq, London, Tokyo and Sydney are open now, plus opening times, closing times and forex trading sessions.",
+  title: PAGE_TITLE,
+
+  description: PAGE_DESCRIPTION,
+
   keywords: [
+    "forex market hours",
+    "forex trading hours",
+    "when does the forex market open",
+    "when does the forex market close",
+    "forex market open now",
+    "forex market opening time",
+    "forex trading sessions",
+    "forex market hours today",
+    "forex session overlap",
+    "London forex session",
+    "New York forex session",
+    "Tokyo forex session",
+    "Sydney forex session",
+    "London New York overlap",
     "global market hours",
     "stock market hours",
-    "market open now",
-    "trading hours",
-    "NYSE hours",
-    "Nasdaq hours",
-    "US stock market hours",
-    "what time does the stock market open",
-    "what time does NYSE open",
-    "what time does Nasdaq open",
+    "NYSE trading hours",
+    "Nasdaq trading hours",
     "London Stock Exchange hours",
     "Tokyo Stock Exchange hours",
-    "Sydney market hours",
-    "forex trading sessions",
-    "forex market hours",
-    "London session",
-    "New York session",
-    "Tokyo session",
-    "Sydney session",
-    "trading sessions in my timezone",
-    "market hours in local time",
+    "Australian Securities Exchange hours",
+    "forex market hours UK",
+    "forex market hours Australia",
+    "forex market hours Canada",
+    "forex market hours Singapore",
+    "forex market hours Malaysia",
+    "forex market hours South Africa",
+    "trading hours in my time zone",
+    "daylight saving forex trading hours",
   ],
+
   alternates: {
-    canonical: "https://brokeralarab.com/en/tools/market-hours",
+    canonical: PAGE_URL,
+
     languages: {
-      ar: "https://brokeralarab.com/tools/market-hours",
-      en: "https://brokeralarab.com/en/tools/market-hours",
-      "x-default": "https://brokeralarab.com/en/tools/market-hours",
+      ar: `${SITE_URL}/tools/market-hours`,
+      en: PAGE_URL,
+      "x-default": PAGE_URL,
     },
   },
+
   openGraph: {
-    title: "Global Market Hours — Live Trading Sessions in Your Time Zone",
-    description:
-      "See which major markets are open now and convert NYSE, Nasdaq, London, Tokyo and Sydney trading hours automatically to your local time.",
-    url: "https://brokeralarab.com/en/tools/market-hours",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    url: PAGE_URL,
     siteName: "Broker Alarab",
     locale: "en_US",
     type: "website",
   },
+
   twitter: {
-    card: "summary_large_image",
-    title: "Global Market Hours — Live Trading Sessions",
-    description:
-      "Check major market opening and closing times in your local time zone, including NYSE, Nasdaq, London, Tokyo and Sydney.",
+    card: "summary",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
 };
 
+/* =========================================================
+   FOREX SESSION DATA
+========================================================= */
+
+const forexSessions = [
+  {
+    id: "sydney",
+    flag: "au",
+    name: "Sydney Session",
+    english: "Pacific Trading Session",
+    region: "Oceania",
+    open: "08:00",
+    close: "17:00",
+    timezone: "Sydney local time",
+    color: "#0891b2",
+
+    pairs: ["AUD/USD", "NZD/USD", "AUD/JPY"],
+
+    description:
+      "The Sydney session represents the beginning of daily forex activity in the Pacific region. It is influenced by Australian and New Zealand economic releases and developments across Asian markets.",
+
+    characteristics:
+      "Liquidity may be relatively limited during parts of the session compared with periods when European and North American markets overlap.",
+  },
+
+  {
+    id: "tokyo",
+    flag: "jp",
+    name: "Tokyo Session",
+    english: "Asian Trading Session",
+    region: "Asia",
+    open: "09:00",
+    close: "18:00",
+    timezone: "Tokyo local time",
+    color: "#d97706",
+
+    pairs: ["USD/JPY", "EUR/JPY", "AUD/JPY"],
+
+    description:
+      "The Tokyo session is a major period of Asian forex activity, influenced by Japanese economic data, Bank of Japan policy and developments across regional financial markets.",
+
+    characteristics:
+      "Trading activity varies according to economic events and available liquidity. Japanese yen currency pairs may be particularly sensitive to domestic developments.",
+  },
+
+  {
+    id: "london",
+    flag: "gb",
+    name: "London Session",
+    english: "European Trading Session",
+    region: "Europe",
+    open: "08:00",
+    close: "17:00",
+    timezone: "London local time",
+    color: "#2563eb",
+
+    pairs: ["EUR/USD", "GBP/USD", "EUR/GBP"],
+
+    description:
+      "London is one of the world's leading foreign exchange centres. Trading activity increases as European financial institutions and international market participants enter the market.",
+
+    characteristics:
+      "Liquidity in major currency pairs may increase, particularly during the overlap between London and New York trading sessions.",
+  },
+
+  {
+    id: "new-york",
+    flag: "us",
+    name: "New York Session",
+    english: "North American Trading Session",
+    region: "North America",
+    open: "08:00",
+    close: "17:00",
+    timezone: "New York local time",
+    color: "#6366f1",
+
+    pairs: ["EUR/USD", "USD/CAD", "GBP/USD"],
+
+    description:
+      "The New York session is influenced by US economic releases, Federal Reserve policy decisions, Treasury yields and movements in the US dollar.",
+
+    characteristics:
+      "Market volatility may increase around major inflation reports, employment releases and monetary policy announcements.",
+  },
+];
+
+/* =========================================================
+   STOCK EXCHANGE REGULAR HOURS
+========================================================= */
+
+const stockExchanges = [
+  {
+    flag: "us",
+    name: "US Stock Market",
+    english: "NYSE / Nasdaq",
+    timezone: "New York",
+    open: "09:30",
+    close: "16:00",
+    note: "Regular equity trading session",
+    source: "https://www.nyse.com/markets/hours-calendars",
+  },
+
+  {
+    flag: "gb",
+    name: "London Stock Exchange",
+    english: "London Stock Exchange — LSE",
+    timezone: "London",
+    open: "08:00",
+    close: "16:30",
+    note: "Regular trading hours",
+    source: "https://www.londonstockexchange.com/",
+  },
+
+  {
+    flag: "jp",
+    name: "Tokyo Stock Exchange",
+    english: "Japan Exchange Group — JPX",
+    timezone: "Tokyo",
+    open: "09:00",
+    close: "15:30",
+    note: "Lunch break: 11:30–12:30",
+    source:
+      "https://www.jpx.co.jp/english/equities/trading/domestic/01.html",
+  },
+
+  {
+    flag: "au",
+    name: "Australian Stock Market",
+    english: "Australian Securities Exchange — ASX",
+    timezone: "Sydney",
+    open: "10:00",
+    close: "16:00",
+    note: "Approximate continuous trading hours",
+    source: "https://www.asx.com.au/",
+  },
+];
+
+/* =========================================================
+   RELATED ARTICLES
+========================================================= */
+
+const relatedArticles = [
+  {
+    title: "Best Time to Trade Gold",
+
+    description:
+      "Explore gold market activity during major global trading sessions and periods of increased liquidity and volatility.",
+
+    href: "/en/articles/best-time-to-trade-gold",
+
+    label: "Markets & Economics",
+
+    icon: "chart",
+  },
+
+  {
+    title: "How to Trade Gold for Beginners",
+
+    description:
+      "A comprehensive guide to XAUUSD, position sizing, leverage, trading costs and risk management.",
+
+    href: "/en/articles/gold-trading-for-beginners",
+
+    label: "Trading Guides",
+
+    icon: "book",
+  },
+
+  {
+    title: "How Gold Reacts to Federal Reserve Decisions",
+
+    description:
+      "Explore the relationship between gold prices, US interest rate decisions and monetary policy.",
+
+    href: "/en/articles/gold-reaction-fed-decisions",
+
+    label: "Markets & Economics",
+
+    icon: "chart",
+  },
+
+  {
+    title: "How US Inflation Affects Gold Prices",
+
+    description:
+      "Understand how inflation data, the US dollar and real yields can influence movements in gold prices.",
+
+    href: "/en/articles/us-inflation-impact-on-gold",
+
+    label: "Markets & Economics",
+
+    icon: "chart",
+  },
+];
+
+/* =========================================================
+   RELATED TRADING TOOLS
+========================================================= */
+
+const relatedTools = [
+  {
+    title: "Risk Management Calculator",
+
+    description:
+      "Calculate your potential financial exposure and position risk before opening a trade.",
+
+    href: "/en/tools/risk-calculator",
+
+    icon: "shield",
+  },
+
+  {
+    title: "Margin Calculator",
+
+    description:
+      "Calculate the required margin based on your trade size and selected leverage.",
+
+    href: "/en/tools/margin-calculator",
+
+    icon: "calculator",
+  },
+
+  {
+    title: "Pip Value Calculator",
+
+    description:
+      "Calculate the financial value of price movements based on currency pair and position size.",
+
+    href: "/en/tools/pip-calculator",
+
+    icon: "chart",
+  },
+
+  {
+    title: "Price Action Trading Strategy",
+
+    description:
+      "Learn how to interpret market trends, price structure, support and resistance levels.",
+
+    href: "/en/strategies/price-action",
+
+    icon: "chart",
+  },
+];
+
+/* =========================================================
+   FREQUENTLY ASKED QUESTIONS
+========================================================= */
+
 const faqItems = [
   {
-    question: "What time does the US stock market open?",
+    question: "When does the forex market open?",
+
     answer:
-      "Regular trading on the New York Stock Exchange (NYSE) and Nasdaq runs from 9:30 AM to 4:00 PM New York time on normal trading days. The live tool above converts those hours automatically to your local time zone.",
+      "The conventional weekly forex trading schedule begins on Sunday at 5:00 PM New York time. Depending on your local time zone, this may correspond to Sunday evening or Monday morning. Exact opening times may vary by broker, instrument and public holiday.",
   },
+
   {
-    question: "Is the US stock market open right now?",
+    question: "When does the forex market close on Friday?",
+
     answer:
-      "The live market-hours tool shows whether the US stock market is currently open or closed and displays the time remaining until the next opening or closing event.",
+      "The forex market generally closes for the weekend at 5:00 PM New York time on Friday. In some international time zones, the weekly close occurs during the early hours of Saturday. Broker-specific trading schedules may differ.",
   },
+
   {
-    question: "Do stock market hours change with daylight saving time?",
+    question: "Is the forex market open right now?",
+
     answer:
-      "The official local exchange hours generally stay the same, but the time shown in your country can shift when regions enter or leave daylight saving time on different dates. This tool uses real IANA time zones to handle those changes automatically.",
+      "The interactive market hours tool above calculates whether the forex market is open or closed according to the conventional weekly trading schedule. It also displays active sessions and countdowns. This is a schedule-based calculation rather than a direct market status feed.",
   },
-  {
-    question: "What is the difference between NYSE hours and the New York forex session?",
-    answer:
-      "NYSE and Nasdaq have defined exchange trading hours. The New York forex session is a broader period of activity in the decentralized foreign-exchange market, so the two should not be treated as identical schedules.",
-  },
+
   {
     question: "Is the forex market open 24 hours a day?",
+
     answer:
-      "Forex trades nearly 24 hours a day from Monday through Friday as activity moves across Sydney, Tokyo, London and New York. The market is generally closed over the weekend.",
+      "Forex trading generally operates nearly 24 hours a day, five days a week, as trading activity moves between international financial centres. Some brokers and instruments may have short daily maintenance or rollover breaks.",
   },
+
   {
-    question: "When are forex markets most active?",
+    question: "Is the forex market open on weekends?",
+
     answer:
-      "Liquidity and volatility often increase when major trading sessions overlap, especially during the London–New York overlap. Higher activity can also mean faster price moves and greater trading risk.",
+      "Conventional retail forex trading is generally unavailable during most of the weekend. The standard weekly session resumes on Sunday evening in New York, which may already be Monday in Asia or Australia.",
   },
+
   {
-    question: "What are the main forex trading sessions?",
+    question: "What time does forex open in the United Kingdom?",
+
     answer:
-      "The four commonly referenced sessions are Sydney, Tokyo, London and New York. Together they describe the major regional periods of forex activity across the 24-hour trading day.",
+      "The conventional Sunday opening at 5:00 PM New York time usually corresponds to 10:00 PM in London when the US and UK are both following their respective summer or winter time schedules. During different daylight saving transition weeks, the local time may shift.",
+  },
+
+  {
+    question: "What time does the forex market open in Australia?",
+
+    answer:
+      "The reference weekly opening generally occurs on Monday morning in Australia. The exact time depends on the city and daylight saving rules. Select Sydney or Perth in the time zone menu to calculate the relevant local opening time.",
+  },
+
+  {
+    question: "What time does forex open in Canada?",
+
+    answer:
+      "The conventional weekly forex opening occurs at 5:00 PM Sunday in Toronto and generally at 2:00 PM Sunday in Vancouver. Canada has several time zones, so traders should use the time zone of their own city.",
+  },
+
+  {
+    question: "What time does forex open in Singapore and Malaysia?",
+
+    answer:
+      "Based on the reference weekly opening at 5:00 PM New York time, the forex market normally opens at 5:00 AM Monday during US daylight saving time and 6:00 AM Monday during US standard time in Singapore and Malaysia.",
+  },
+
+  {
+    question: "What are the four main forex trading sessions?",
+
+    answer:
+      "The four commonly referenced forex sessions are Sydney, Tokyo, London and New York. These represent conventional periods of financial market activity rather than official opening and closing times of centralised currency exchanges.",
+  },
+
+  {
+    question: "What is the best time to trade forex?",
+
+    answer:
+      "There is no universally best trading time. The London–New York overlap can offer relatively high liquidity, but volatility, trading costs and execution risks may also change. The appropriate trading period depends on the instrument, strategy and market conditions.",
+  },
+
+  {
+    question: "When do London and New York forex sessions overlap?",
+
+    answer:
+      "The conventional London and New York forex sessions typically overlap for around four hours on normal trading days. The duration and local timing may change when the UK and United States adjust their clocks on different dates.",
+  },
+
+  {
+    question: "Do forex trading hours change with daylight saving time?",
+
+    answer:
+      "Yes. The United States, United Kingdom and parts of Australia observe daylight saving time on different schedules, while countries such as Japan and Singapore do not. This tool uses actual calendar dates and IANA time zones to calculate the relevant local times.",
+  },
+
+  {
+    question: "What time does the US stock market open?",
+
+    answer:
+      "Regular trading on the New York Stock Exchange and Nasdaq normally runs from 9:30 AM to 4:00 PM New York time on trading days. Public holidays, early closures and exceptional circumstances may change the schedule.",
+  },
+
+  {
+    question: "Are New York forex session hours the same as NYSE hours?",
+
+    answer:
+      "No. The New York forex session refers to a broader period of activity in the decentralised foreign exchange market. NYSE and Nasdaq have defined regular equity trading hours, which should be treated as a separate schedule.",
+  },
+
+  {
+    question: "Are gold trading hours the same as forex market hours?",
+
+    answer:
+      "Gold trading hours depend on the specific instrument and broker. Gold CFDs, futures and other products may have daily trading breaks or different weekly opening and closing times. Always check the relevant contract specifications.",
+  },
+
+  {
+    question: "Does the market hours tool use my local time automatically?",
+
+    answer:
+      "Yes. The tool automatically reads the time zone configured in your browser or device. You can also manually select another country or city without changing your device settings or providing precise location access.",
+  },
+
+  {
+    question: "Does the tool include exchange holidays?",
+
+    answer:
+      "The current version calculates standard weekly trading schedules and regular exchange hours. Public holidays, early closures and exceptional market interruptions are not currently included. Always confirm exceptional trading dates with the relevant exchange or broker.",
   },
 ];
 
-const quickMarkets = [
+/* =========================================================
+   OFFICIAL REFERENCE SOURCES
+========================================================= */
+
+const sources = [
   {
-    flag: "🇺🇸",
-    title: "US Stock Market",
-    subtitle: "NYSE / Nasdaq",
-    time: "9:30 AM – 4:00 PM",
-    zone: "New York time",
+    name: "OANDA",
+
+    description:
+      "Broker-specific forex trading schedules and weekly opening and closing times.",
+
+    url: "https://www.oanda.com/",
   },
+
   {
-    flag: "🇬🇧",
-    title: "London Market",
-    subtitle: "London Stock Exchange",
-    time: "8:00 AM – 4:30 PM",
-    zone: "London time",
+    name: "New York Stock Exchange — NYSE",
+
+    description:
+      "Official market hours, exchange holidays and early closing schedules.",
+
+    url: "https://www.nyse.com/markets/hours-calendars",
   },
+
   {
-    flag: "🇯🇵",
-    title: "Tokyo Market",
-    subtitle: "Tokyo Stock Exchange",
-    time: "9:00 AM – 3:30 PM",
-    zone: "Tokyo time",
+    name: "Nasdaq",
+
+    description:
+      "Official information about US equity markets and trading schedules.",
+
+    url: "https://www.nasdaq.com/",
   },
+
   {
-    flag: "🇦🇺",
-    title: "Sydney Market",
-    subtitle: "Australian Securities Exchange",
-    time: "10:00 AM – 4:00 PM",
-    zone: "Sydney time",
+    name: "London Stock Exchange",
+
+    description:
+      "Official London Stock Exchange information and trading schedules.",
+
+    url: "https://www.londonstockexchange.com/",
+  },
+
+  {
+    name: "Japan Exchange Group — JPX",
+
+    description:
+      "Official Tokyo Stock Exchange morning and afternoon trading hours.",
+
+    url: "https://www.jpx.co.jp/english/equities/trading/domestic/01.html",
+  },
+
+  {
+    name: "Australian Securities Exchange — ASX",
+
+    description:
+      "Official information about Australian equity trading phases.",
+
+    url: "https://www.asx.com.au/",
+  },
+
+  {
+    name: "IANA Time Zone Database",
+
+    description:
+      "Technical reference for international time zones and daylight saving rules.",
+
+    url: "https://www.iana.org/time-zones",
   },
 ];
+
+/* =========================================================
+   REUSABLE STYLE CLASSES
+========================================================= */
+
+const containerClass =
+  "mx-auto w-full max-w-[1520px] px-4 sm:px-6 lg:px-8 xl:px-10";
+
+const panelClass =
+  "min-w-0 overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-[0_14px_42px_rgba(15,23,42,0.045)]";
+
+const headingClass =
+  "text-[22px] font-black leading-[1.35] text-[#102747] sm:text-[28px] lg:text-[32px]";
+
+const paragraphClass =
+  "text-[13px] font-medium leading-[2] text-slate-600 sm:text-[14px]";
+
+/* =========================================================
+   COUNTRY FLAG — SVG IMAGE
+========================================================= */
+
+function CountryFlag({
+  flag,
+  className = "",
+}: {
+  flag: string;
+  className?: string;
+}) {
+  return (
+    <span
+      className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[5px] border border-slate-200 bg-white shadow-sm ${className}`}
+    >
+      <img
+        src={`https://flagcdn.com/${flag}.svg`}
+        alt=""
+        aria-hidden="true"
+        width={48}
+        height={32}
+        className="h-full w-full object-cover"
+        draggable={false}
+      />
+    </span>
+  );
+}
+
+/* =========================================================
+   REUSABLE ICONS
+========================================================= */
+
+function SmallIcon({
+  name,
+  className = "",
+}: {
+  name: string;
+  className?: string;
+}) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={`h-5 w-5 ${className}`}
+    >
+
+      {name === "clock" ? (
+
+        <>
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5l3 2" />
+        </>
+
+      ) : name === "globe" ? (
+
+        <>
+          <circle cx="12" cy="12" r="9" />
+          <path d="M3 12h18" />
+          <ellipse cx="12" cy="12" rx="4" ry="9" />
+        </>
+
+      ) : name === "shield" ? (
+
+        <>
+          <path d="m12 3 8 3v6c0 4-3.5 7-8 9-4.5-2-8-5-8-9V6z" />
+          <path d="m9 12 2 2 4-4" />
+        </>
+
+      ) : name === "book" ? (
+
+        <>
+          <path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1z" />
+          <path d="M12 6v14" />
+        </>
+
+      ) : name === "calculator" ? (
+
+        <>
+          <rect x="5" y="3" width="14" height="18" rx="2" />
+          <path d="M8 7h8M8 11h2m4 0h2m-8 4h2m4 0h2m-8 3h2m4 0h2" />
+        </>
+
+      ) : name === "arrow" ? (
+
+        <>
+          <path d="M5 12h14m-7-7 7 7-7 7" />
+        </>
+
+      ) : name === "layers" ? (
+
+        <>
+          <path d="m12 3 9 5-9 5-9-5z" />
+          <path d="m3 12 9 5 9-5M3 16l9 5 9-5" />
+        </>
+
+      ) : (
+
+        <>
+          <path d="M4 4v16h16" />
+          <path d="m7 14 4-4 3 3 6-7" />
+        </>
+
+      )}
+
+    </svg>
+  );
+}
+
+/* =========================================================
+   SHARED SECTION HEADER
+========================================================= */
+
+function SectionHeader({
+  eyebrow,
+  title,
+  description,
+}: {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+}) {
+  return (
+    <div className="border-b border-slate-100 bg-[linear-gradient(135deg,#f8fbff_0%,#ffffff_100%)] px-4 py-5 sm:px-6 sm:py-6">
+
+      {eyebrow && (
+
+        <span className="mb-2 inline-flex items-center gap-2 text-[11px] font-black text-brand-600">
+
+          <span className="h-4 w-[3px] rounded-full bg-brand-500" />
+
+          {eyebrow}
+
+        </span>
+
+      )}
+
+      <h2 className={headingClass}>
+
+        {title}
+
+      </h2>
+
+      {description && (
+
+        <p className="mt-2 max-w-[1000px] text-[12px] font-medium leading-7 text-slate-500 sm:text-[14px]">
+
+          {description}
+
+        </p>
+
+      )}
+
+    </div>
+  );
+}
+
+/* =========================================================
+   RELATED LINK CARD
+========================================================= */
+
+function ResourceCard({
+  title,
+  description,
+  href,
+  icon,
+  label,
+  action = "View Details",
+}: {
+  title: string;
+  description: string;
+  href: string;
+  icon: string;
+  label?: string;
+  action?: string;
+}) {
+  return (
+    <Link
+      href={href}
+      className="group flex min-w-0 flex-col rounded-[17px] border border-slate-200 bg-[#fbfdff] p-4 transition duration-300 hover:border-brand-300 hover:bg-brand-50/30 hover:shadow-[0_8px_24px_rgba(30,91,184,0.07)] sm:p-5"
+    >
+
+      <div className="flex items-center justify-between gap-2">
+
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brand-100 bg-brand-50 text-brand-600">
+
+          <SmallIcon name={icon} />
+
+        </span>
+
+        {label && (
+
+          <span className="rounded-md bg-[#edf4fc] px-2 py-1 text-[9px] font-black text-brand-600">
+
+            {label}
+
+          </span>
+
+        )}
+
+      </div>
+
+      <h3 className="mt-3 text-[14px] font-black leading-7 text-[#102747] transition group-hover:text-brand-600 sm:text-[16px]">
+
+        {title}
+
+      </h3>
+
+      <p className="mb-4 mt-2 flex-1 text-[11px] font-medium leading-6 text-slate-500 sm:text-[12px] sm:leading-7">
+
+        {description}
+
+      </p>
+
+      <span className="flex items-center gap-2 border-t border-slate-100 pt-3 text-[11px] font-black text-brand-600">
+
+        {action}
+
+        <SmallIcon
+          name="arrow"
+          className="!h-4 !w-4 transition-transform group-hover:translate-x-1"
+        />
+
+      </span>
+
+    </Link>
+  );
+}
+
+/* =========================================================
+   STRUCTURED DATA
+========================================================= */
+
+const structuredData = {
+  "@context": "https://schema.org",
+
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: "Broker Alarab",
+      alternateName: "بروكر العرب",
+      inLanguage: ["ar", "en"],
+
+      publisher: {
+        "@id": `${SITE_URL}/#organization`,
+      },
+    },
+
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: "Broker Alarab",
+      alternateName: "بروكر العرب",
+      url: SITE_URL,
+    },
+
+    {
+      "@type": "WebPage",
+      "@id": `${PAGE_URL}#webpage`,
+      url: PAGE_URL,
+      name: PAGE_TITLE,
+      headline: PAGE_TITLE,
+      description: PAGE_DESCRIPTION,
+      inLanguage: "en",
+
+      isPartOf: {
+        "@id": `${SITE_URL}/#website`,
+      },
+
+      publisher: {
+        "@id": `${SITE_URL}/#organization`,
+      },
+
+      breadcrumb: {
+        "@id": `${PAGE_URL}#breadcrumb`,
+      },
+
+      mainEntity: {
+        "@id": `${PAGE_URL}#market-hours-tool`,
+      },
+
+      hasPart: [
+        {
+          "@id": `${PAGE_URL}#faq`,
+        },
+      ],
+
+      about: [
+        {
+          "@type": "Thing",
+          name: "Forex Market Hours",
+        },
+        {
+          "@type": "Thing",
+          name: "Forex Trading Sessions",
+        },
+        {
+          "@type": "Thing",
+          name: "Global Stock Exchanges",
+        },
+        {
+          "@type": "Thing",
+          name: "NYSE",
+        },
+        {
+          "@type": "Thing",
+          name: "Nasdaq",
+        },
+        {
+          "@type": "Thing",
+          name: "London Stock Exchange",
+        },
+        {
+          "@type": "Thing",
+          name: "Tokyo Stock Exchange",
+        },
+        {
+          "@type": "Thing",
+          name: "Australian Securities Exchange",
+        },
+      ],
+    },
+
+    {
+      "@type": "WebApplication",
+      "@id": `${PAGE_URL}#market-hours-tool`,
+      name: "Forex and Global Market Hours Tool",
+      alternateName: "Broker Alarab Market Hours Tool",
+      url: PAGE_URL,
+      description: PAGE_DESCRIPTION,
+
+      applicationCategory: "FinanceApplication",
+      applicationSubCategory: "Forex Market Hours Tool",
+      operatingSystem: "Any",
+      browserRequirements: "Requires JavaScript",
+      isAccessibleForFree: true,
+      inLanguage: "en",
+
+      provider: {
+        "@id": `${SITE_URL}/#organization`,
+      },
+
+      mainEntityOfPage: {
+        "@id": `${PAGE_URL}#webpage`,
+      },
+
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "USD",
+      },
+
+      featureList: [
+        "Schedule-based forex market status",
+        "Four major forex trading sessions",
+        "Global stock exchange trading hours",
+        "Automatic local time zone detection",
+        "Manual country and time zone selection",
+        "Opening and closing countdowns",
+        "Forex session overlap calculations",
+        "Automatic daylight saving adjustments",
+        "Daily market hours timeline",
+        "International forex trading hours by country",
+      ],
+
+      audience: {
+        "@type": "Audience",
+
+        audienceType:
+          "Forex traders, stock traders, investors and financial market participants",
+      },
+    },
+
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${PAGE_URL}#breadcrumb`,
+
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Broker Alarab",
+          item: `${SITE_URL}/en`,
+        },
+
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Trading Tools",
+          item: `${SITE_URL}/en/tools`,
+        },
+
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "Market Hours",
+          item: PAGE_URL,
+        },
+      ],
+    },
+
+    {
+      "@type": "FAQPage",
+      "@id": `${PAGE_URL}#faq`,
+      inLanguage: "en",
+
+      mainEntity: faqItems.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    },
+  ],
+};
+
+/* =========================================================
+   MAIN PAGE
+========================================================= */
 
 export default function MarketHoursPage() {
-  const pageUrl = "https://brokeralarab.com/en/tools/market-hours";
-  const siteUrl = "https://brokeralarab.com";
-
-  const structuredData = {
-    "@context": "https://schema.org",
-
-    "@graph": [
-      /* =====================================================
-         WEBSITE
-      ====================================================== */
-      {
-        "@type": "WebSite",
-        "@id": `${siteUrl}/#website`,
-        url: siteUrl,
-        name: "Broker Alarab",
-        alternateName: "Broker Alarab",
-        inLanguage: ["ar", "en"],
-        publisher: {
-          "@id": `${siteUrl}/#organization`,
-        },
-      },
-
-      /* =====================================================
-         ORGANIZATION
-      ====================================================== */
-      {
-        "@type": "Organization",
-        "@id": `${siteUrl}/#organization`,
-        name: "Broker Alarab",
-        alternateName: "Broker Alarab",
-        url: siteUrl,
-      },
-
-      /* =====================================================
-         WEB PAGE
-      ====================================================== */
-      {
-        "@type": "WebPage",
-        "@id": `${pageUrl}#webpage`,
-        url: pageUrl,
-        name: "Global Market Hours in Your Local Time",
-        headline: "Global Market Hours in Your Local Time",
-        description:
-          "Check global market hours in your local time and see whether the US, London, Tokyo and Sydney markets are open or closed, including their opening and closing times.",
-        inLanguage: "en",
-
-        isPartOf: {
-          "@id": `${siteUrl}/#website`,
-        },
-
-        publisher: {
-          "@id": `${siteUrl}/#organization`,
-        },
-
-        breadcrumb: {
-          "@id": `${pageUrl}#breadcrumb`,
-        },
-
-        mainEntity: {
-          "@id": `${pageUrl}#market-hours-tool`,
-        },
-
-        hasPart: [
-          {
-            "@id": `${pageUrl}#faq`,
-          },
-        ],
-
-        about: [
-          {
-            "@type": "Thing",
-            name: "Global Market Hours",
-          },
-          {
-            "@type": "Thing",
-            name: "US Stock Market",
-          },
-          {
-            "@type": "Thing",
-            name: "NYSE",
-          },
-          {
-            "@type": "Thing",
-            name: "Nasdaq",
-          },
-          {
-            "@type": "Thing",
-            name: "London Stock Exchange",
-          },
-          {
-            "@type": "Thing",
-            name: "Tokyo Stock Exchange",
-          },
-          {
-            "@type": "Thing",
-            name: "Australian Securities Exchange",
-          },
-          {
-            "@type": "Thing",
-            name: "Forex Trading Sessions",
-          },
-        ],
-      },
-
-      /* =====================================================
-         MARKET HOURS TOOL
-      ====================================================== */
-      {
-        "@type": "WebApplication",
-        "@id": `${pageUrl}#market-hours-tool`,
-        name: "Global Market Hours Tool",
-        alternateName: "Global Market Hours Tool",
-        url: pageUrl,
-
-        description:
-          "A free interactive market-hours tool that shows whether major global markets are open or closed, their next opening or closing time, and the remaining time automatically in the visitor's local time zone.",
-
-        applicationCategory: "FinanceApplication",
-        applicationSubCategory: "Market Hours Tool",
-        operatingSystem: "Any",
-        browserRequirements: "Requires JavaScript",
-        isAccessibleForFree: true,
-        inLanguage: "en",
-
-        provider: {
-          "@id": `${siteUrl}/#organization`,
-        },
-
-        mainEntityOfPage: {
-          "@id": `${pageUrl}#webpage`,
-        },
-
-        offers: {
-          "@type": "Offer",
-          price: "0",
-          priceCurrency: "USD",
-          availability: "https://schema.org/InStock",
-        },
-
-        audience: {
-          "@type": "Audience",
-          audienceType:
-            "Forex traders, stock traders, investors and financial market participants",
-        },
-
-        featureList: [
-          "Live open/closed status for major global markets",
-          "Automatic conversion of market hours to the visitor's local time zone",
-          "NYSE and Nasdaq opening and closing times",
-          "London Stock Exchange trading hours",
-          "Tokyo Stock Exchange trading hours",
-          "Australian Securities Exchange trading hours",
-          "Countdown to the next market open or close",
-          "Automatic daylight-saving-time adjustments",
-          "24-hour global market timeline",
-        ],
-      },
-
-      /* =====================================================
-         BREADCRUMB
-      ====================================================== */
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${pageUrl}#breadcrumb`,
-
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Broker Alarab",
-            item: `${siteUrl}/en`,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Trading Tools",
-            item: `${siteUrl}/en/tools`,
-          },
-          {
-            "@type": "ListItem",
-            position: 3,
-            name: "Global Market Hours",
-            item: pageUrl,
-          },
-        ],
-      },
-
-      /* =====================================================
-         FAQ
-      ====================================================== */
-      {
-        "@type": "FAQPage",
-        "@id": `${pageUrl}#faq`,
-        url: `${pageUrl}#faq`,
-        name: "Frequently Asked Questions About Global Market Hours",
-        inLanguage: "en",
-
-        isPartOf: {
-          "@id": `${pageUrl}#webpage`,
-        },
-
-        mainEntity: faqItems.map((item) => ({
-          "@type": "Question",
-          name: item.question,
-
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: item.answer,
-          },
-        })),
-      },
-    ],
-  };
-
   return (
     <main
       dir="ltr"
       className="min-h-screen bg-[#f4f7fb] text-[#0f172a]"
     >
+
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData),
+          __html: JSON.stringify(
+            structuredData
+          ).replace(/</g, "\\u003c"),
         }}
       />
 
       {/* =====================================================
-    HERO
-====================================================== */}
-<section className="relative overflow-hidden border-b border-slate-200 bg-[linear-gradient(135deg,#eef5ff_0%,#f8fbff_48%,#e4efff_100%)]">
-
-  {/* =====================================================
-      BACKGROUND
-  ====================================================== */}
-  <div className="pointer-events-none absolute inset-0">
-
-    <div className="absolute -right-32 -top-40 h-[480px] w-[480px] rounded-full bg-brand-400/10 blur-[120px]" />
-
-    <div className="absolute -left-32 bottom-[-180px] h-[440px] w-[440px] rounded-full bg-blue-300/10 blur-[110px]" />
-
-    <div className="absolute inset-0 opacity-[0.22] [background-image:linear-gradient(rgba(30,91,184,0.055)_1px,transparent_1px),linear-gradient(90deg,rgba(30,91,184,0.055)_1px,transparent_1px)] [background-size:52px_52px]" />
-
-  </div>
-
-  <div className="relative mx-auto w-full max-w-[1520px] px-4 py-5 sm:px-6 sm:py-7 lg:px-8 lg:py-8 xl:px-10">
-
-    {/* =====================================================
-        BREADCRUMB
-    ====================================================== */}
-    <div className="mb-4 flex flex-wrap items-center gap-2 text-[11px] font-bold text-slate-500">
-
-      <Link
-        href="/en"
-        className="transition hover:text-brand-600"
-      >
-        Home
-      </Link>
-
-      <span className="text-slate-300">
-        /
-      </span>
-
-      <Link
-        href="/en/tools"
-        className="transition hover:text-brand-600"
-      >
-        Trading Tools
-      </Link>
-
-      <span className="text-slate-300">
-        /
-      </span>
-
-      <span className="text-slate-700">
-        Market Hours
-      </span>
-
-    </div>
-
-    {/* =====================================================
-        DESKTOP HERO
-    ====================================================== */}
-    <div className="hidden items-center gap-8 lg:grid lg:grid-cols-[minmax(0,1fr)_470px] xl:grid-cols-[minmax(0,1fr)_510px] xl:gap-12">
-
-      {/* =====================================================
-          TEXT
+          01 — COMPACT PREMIUM HERO
       ====================================================== */}
-      <div className="min-w-0">
 
-        <span className="inline-flex items-center gap-2 rounded-full border border-brand-100 bg-white px-3.5 py-1.5 text-[10px] font-black text-brand-600 shadow-sm">
+      <section className="relative overflow-hidden border-b border-slate-200 bg-[linear-gradient(135deg,#edf4ff_0%,#f9fbff_60%,#e9f2ff_100%)]">
 
-          <span className="relative flex h-2 w-2">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-30 [background-image:linear-gradient(rgba(30,91,184,0.055)_1px,transparent_1px),linear-gradient(90deg,rgba(30,91,184,0.055)_1px,transparent_1px)] [background-size:45px_45px]"
+        />
 
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-40" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-20 -top-36 h-[340px] w-[340px] rounded-full bg-brand-200/40 blur-[90px]"
+        />
 
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+        <div className={`${containerClass} relative py-4 sm:py-6 lg:py-7`}>
 
-          </span>
+          {/* BREADCRUMB */}
 
-          Live global market status
+          <nav
+            aria-label="Breadcrumb"
+            className="mb-4 flex flex-wrap items-center gap-2 text-[10px] font-bold text-slate-500 sm:mb-5 sm:text-[11px]"
+          >
 
-        </span>
-
-        <h1 className="mt-3 max-w-[930px] text-[48px] font-black leading-[1.08] tracking-[-0.04em] text-[#07111f] xl:text-[58px]">
-
-          Global Market Hours
-
-          <span className="mt-1 block text-brand-600">
-            In Your Local Time
-          </span>
-
-        </h1>
-
-        <p className="mt-4 max-w-[920px] text-[15px] font-semibold leading-8 text-slate-600 xl:text-[16px]">
-
-          See which major markets are open now and when the US, London, Tokyo and Sydney markets open and close without calculating time-zone differences manually. The tool converts every schedule to your local time and automatically accounts for daylight-saving changes.
-
-        </p>
-
-        {/* FEATURES */}
-        <div className="mt-5 flex flex-wrap gap-2.5">
-
-          {[
-            "Automatic local time",
-            "Live market status",
-            "DST-aware times",
-            "Open / close countdown",
-          ].map((item) => (
-
-            <span
-              key={item}
-              className="inline-flex items-center gap-2 rounded-full border border-white bg-white/90 px-3.5 py-2 text-[10px] font-black text-slate-600 shadow-[0_5px_18px_rgba(15,23,42,0.05)]"
+            <Link
+              href="/en"
+              className="transition hover:text-brand-600"
             >
 
-              <span className="flex h-4 w-4 items-center justify-center rounded-full bg-emerald-50 text-[9px] text-emerald-600">
-                ✓
-              </span>
+              Home
 
-              {item}
+            </Link>
+
+            <span className="text-slate-300">/</span>
+
+            <Link
+              href="/en/tools"
+              className="transition hover:text-brand-600"
+            >
+
+              Trading Tools
+
+            </Link>
+
+            <span className="text-slate-300">/</span>
+
+            <span
+              aria-current="page"
+              className="text-slate-700"
+            >
+
+              Market Hours
 
             </span>
 
-          ))}
+          </nav>
 
-        </div>
+          {/* HERO CONTENT */}
 
-      </div>
-
-      {/* =====================================================
-          GLOBAL MARKET CLOCK VISUAL
-      ====================================================== */}
-      <div className="flex -translate-y-3 items-center justify-center">
-
-        <div className="relative h-[355px] w-[465px] xl:h-[375px] xl:w-[500px]">
-
-          {/* BACK GLOW */}
-          <div className="absolute left-1/2 top-1/2 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-300/20 blur-[58px]" />
-
-          {/* DECORATIVE DOTS */}
-          <span className="absolute left-[25px] top-[42px] h-2 w-2 rounded-full bg-brand-300/45" />
-
-          <span className="absolute right-[18px] top-[142px] h-1.5 w-1.5 rounded-full bg-sky-400/50" />
-
-          <span className="absolute bottom-[52px] right-[50px] h-2.5 w-2.5 rounded-full bg-brand-400/25" />
-
-          {/* =================================================
-              MAIN CLOCK
-          ================================================== */}
-          <div className="absolute left-1/2 top-1/2 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-brand-200/90 bg-white/70 shadow-[0_28px_70px_rgba(30,91,184,0.13)] backdrop-blur-md xl:h-[320px] xl:w-[320px]">
-
-            {/* RING 1 */}
-            <div className="absolute inset-[13px] rounded-full border border-brand-100/90" />
-
-            {/* RING 2 */}
-            <div className="absolute inset-[47px] rounded-full border border-dashed border-brand-200/90" />
-
-            {/* SOFT CENTER AREA */}
-            <div className="absolute inset-[90px] rounded-full bg-brand-50/50" />
-
-            {/* VERTICAL GUIDE */}
-            <div className="absolute bottom-[24px] left-1/2 top-[24px] w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-brand-100 to-transparent" />
-
-            {/* HORIZONTAL GUIDE */}
-            <div className="absolute left-[24px] right-[24px] top-1/2 h-px -translate-y-1/2 bg-gradient-to-r from-transparent via-brand-100 to-transparent" />
-
-            {/* =================================================
-                TIME LABELS
-            ================================================== */}
-            <span className="absolute left-1/2 top-[24px] -translate-x-1/2 text-[9px] font-black text-slate-400">
-              00
-            </span>
-
-            <span className="absolute right-[27px] top-1/2 -translate-y-1/2 text-[9px] font-black text-slate-400">
-              06
-            </span>
-
-            <span className="absolute bottom-[24px] left-1/2 -translate-x-1/2 text-[9px] font-black text-slate-400">
-              12
-            </span>
-
-            <span className="absolute left-[27px] top-1/2 -translate-y-1/2 text-[9px] font-black text-slate-400">
-              18
-            </span>
-
-            {/* =================================================
-                SESSION ARCS / INDICATORS
-            ================================================== */}
-
-            {/* TOP RIGHT ARC */}
-            <div className="absolute right-[51px] top-[51px] h-[47px] w-[47px] rounded-tr-full border-r-[4px] border-t-[4px] border-brand-500" />
-
-            {/* BOTTOM LEFT ARC */}
-            <div className="absolute bottom-[52px] left-[51px] h-[48px] w-[48px] rounded-bl-full border-b-[4px] border-l-[4px] border-sky-400" />
-
-            {/* CURRENT TIME MARKER */}
-            <div className="absolute right-[40px] top-[103px] z-10">
-
-              <span className="relative flex h-3 w-3">
-
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-rose-400 opacity-40" />
-
-                <span className="relative inline-flex h-3 w-3 rounded-full border-2 border-white bg-rose-500 shadow-sm" />
-
-              </span>
-
-            </div>
-
-            {/* =================================================
-                CLEAN CENTER
-            ================================================== */}
-            <div className="absolute left-1/2 top-1/2 z-30 flex h-[116px] w-[116px] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border border-brand-100 bg-white shadow-[0_15px_36px_rgba(15,23,42,0.11)]">
-
-              <span className="text-[7px] font-black uppercase tracking-[0.16em] text-brand-500">
-                GLOBAL
-              </span>
-
-              <div
-                dir="ltr"
-                className="mt-1 text-[28px] font-black leading-none tracking-[-0.045em] text-[#07111f]"
-              >
-                24H
-              </div>
-
-              <span className="mt-1 text-[7.5px] font-bold text-slate-400">
-                Market Clock
-              </span>
-
-              <div className="mt-2 flex items-center gap-1">
-
-                <span className="h-1.5 w-1.5 rounded-full bg-brand-500" />
-
-                <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
-
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-
-              </div>
-
-            </div>
-
-          </div>
-
-          {/* =================================================
-              NEW YORK CARD
-          ================================================== */}
-          <div className="absolute right-0 top-[35px] z-40 flex min-w-[160px] items-center gap-2.5 rounded-[15px] border border-slate-200 bg-white/95 px-3 py-2.5 shadow-[0_10px_26px_rgba(15,23,42,0.09)] backdrop-blur">
-
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-slate-200 bg-slate-50 text-[17px]">
-              🇺🇸
-            </span>
+          <div className="grid items-center gap-5 lg:grid-cols-[minmax(0,1fr)_280px] xl:grid-cols-[minmax(0,1fr)_340px] xl:gap-10">
 
             <div className="min-w-0">
 
-              <div className="flex items-center gap-1.5">
+              <div className="inline-flex items-center gap-2 rounded-full border border-brand-100 bg-white px-3 py-1.5 text-[10px] font-black text-brand-600 shadow-sm">
 
-                <span className="relative flex h-2 w-2">
+                <SmallIcon
+                  name="clock"
+                  className="!h-3.5 !w-3.5"
+                />
 
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-40" />
+                Global Market Hours Centre
 
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+              </div>
+
+              <h1 className="mt-3 text-[28px] font-black leading-[1.25] tracking-[-0.025em] text-[#07111f] sm:text-[38px] lg:text-[40px] xl:text-[46px]">
+
+                Forex Market Hours
+
+                <span className="block text-brand-600">
+
+                  & Global Trading Sessions
 
                 </span>
 
-                <span className="text-[11px] font-black text-slate-800">
-                  New York
-                </span>
+              </h1>
 
-              </div>
+              <p className="mt-3 max-w-[970px] text-[12px] font-medium leading-7 text-slate-600 sm:text-[14px] lg:text-[15px] lg:leading-8">
 
-              <div className="mt-0.5 text-[8.5px] font-bold text-slate-500">
-                NYSE / Nasdaq
+                Track forex market opening and closing
+                times, major stock exchanges and the
+                Sydney, Tokyo, London and New York
+                trading sessions. View all schedules
+                automatically in your local time zone
+                or select another country.
+
+              </p>
+
+              {/* DESKTOP FEATURES */}
+
+              <div className="mt-4 hidden flex-wrap gap-2 lg:flex">
+
+                {[
+                  {
+                    title: "Automatic Local Time",
+                    icon: "globe",
+                  },
+                  {
+                    title: "Real-Time Countdowns",
+                    icon: "clock",
+                  },
+                  {
+                    title: "DST Adjustments",
+                    icon: "layers",
+                  },
+                  {
+                    title: "Global Trading Sessions",
+                    icon: "chart",
+                  },
+                ].map((item) => (
+
+                  <span
+                    key={item.title}
+                    className="inline-flex items-center gap-2 rounded-lg border border-white bg-white/90 px-3 py-2 text-[10px] font-bold text-slate-600 shadow-sm"
+                  >
+
+                    <SmallIcon
+                      name={item.icon}
+                      className="!h-3.5 !w-3.5 text-brand-600"
+                    />
+
+                    {item.title}
+
+                  </span>
+
+                ))}
+
               </div>
 
             </div>
 
-          </div>
+            {/* COMPACT DESKTOP INFORMATION PANEL */}
 
-          {/* =================================================
-              LONDON CARD
-          ================================================== */}
-          <div className="absolute left-0 top-[67px] z-40 flex min-w-[153px] items-center gap-2.5 rounded-[15px] border border-slate-200 bg-white/95 px-3 py-2.5 shadow-[0_10px_26px_rgba(15,23,42,0.09)] backdrop-blur">
+            <div className="hidden grid-cols-2 gap-2 rounded-[20px] border border-brand-100 bg-white/80 p-3 shadow-[0_10px_30px_rgba(30,91,184,0.07)] lg:grid">
 
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-slate-200 bg-slate-50 text-[17px]">
-              🇬🇧
-            </span>
+              {[
+                {
+                  value: "24/5",
+                  label: "Forex Market",
+                },
+                {
+                  value: "04",
+                  label: "Forex Sessions",
+                },
+                {
+                  value: "04",
+                  label: "Stock Exchanges",
+                },
+                {
+                  value: "16",
+                  label: "Global Markets",
+                },
+              ].map((item) => (
 
-            <div>
+                <div
+                  key={item.label}
+                  className="rounded-[13px] border border-slate-200/80 bg-[#f7faff] px-2 py-3 text-center"
+                >
 
-              <div className="text-[11px] font-black text-slate-800">
-                London
-              </div>
+                  <div className="text-[26px] font-black leading-none tabular-nums text-brand-600 xl:text-[30px]">
 
-              <div className="mt-0.5 text-[8.5px] font-bold text-slate-500">
-                London Market
-              </div>
+                    {item.value}
 
-            </div>
+                  </div>
 
-          </div>
+                  <div className="mt-2 text-[10px] font-bold leading-5 text-slate-600">
 
-          {/* =================================================
-              TOKYO CARD
-          ================================================== */}
-          <div className="absolute bottom-[39px] right-[3px] z-40 flex min-w-[151px] items-center gap-2.5 rounded-[15px] border border-slate-200 bg-white/95 px-3 py-2.5 shadow-[0_10px_26px_rgba(15,23,42,0.09)] backdrop-blur">
+                    {item.label}
 
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-slate-200 bg-slate-50 text-[17px]">
-              🇯🇵
-            </span>
+                  </div>
 
-            <div>
+                </div>
 
-              <div className="text-[11px] font-black text-slate-800">
-                Tokyo
-              </div>
-
-              <div className="mt-0.5 text-[8.5px] font-bold text-slate-500">
-                Tokyo Market
-              </div>
-
-            </div>
-
-          </div>
-
-          {/* =================================================
-              SYDNEY CARD
-          ================================================== */}
-          <div className="absolute bottom-[25px] left-[5px] z-40 flex min-w-[153px] items-center gap-2.5 rounded-[15px] border border-slate-200 bg-white/95 px-3 py-2.5 shadow-[0_10px_26px_rgba(15,23,42,0.09)] backdrop-blur">
-
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-slate-200 bg-slate-50 text-[17px]">
-              🇦🇺
-            </span>
-
-            <div>
-
-              <div className="text-[11px] font-black text-slate-800">
-                Sydney
-              </div>
-
-              <div className="mt-0.5 text-[8.5px] font-bold text-slate-500">
-                Sydney Market
-              </div>
+              ))}
 
             </div>
 
@@ -691,1078 +1195,1673 @@ export default function MarketHoursPage() {
 
         </div>
 
-      </div>
-
-    </div>
-
-    {/* =====================================================
-        MOBILE HERO
-    ====================================================== */}
-    <div className="lg:hidden">
-
-      <div className="text-center">
-
-        <span className="inline-flex items-center gap-2 rounded-full border border-brand-100 bg-white px-3 py-1.5 text-[9px] font-black text-brand-600 shadow-sm">
-
-          <span className="relative flex h-2 w-2">
-
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-40" />
-
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-
-          </span>
-
-          Live global market status
-
-        </span>
-
-        <h1 className="mx-auto mt-3 max-w-[400px] text-[32px] font-black leading-[1.12] tracking-[-0.035em] text-[#07111f] sm:text-[40px]">
-
-          Global Market Hours
-
-          <span className="mt-1 block text-brand-600">
-            In Your Local Time
-          </span>
-
-        </h1>
-
-        <p className="mx-auto mt-3 max-w-[540px] text-[12px] font-semibold leading-6 text-slate-600 sm:text-[14px] sm:leading-7">
-
-          See which major markets are open now and view opening and closing times automatically in your device's local time zone.
-
-        </p>
-
-      </div>
-
-      {/* =====================================================
-          MOBILE MARKET CLOCK
-      ====================================================== */}
-      <div className="relative mx-auto mt-5 max-w-[410px] overflow-hidden rounded-[22px] border border-brand-100 bg-white/85 p-4 shadow-[0_12px_32px_rgba(30,91,184,0.09)] backdrop-blur">
-
-        <div className="flex items-center justify-between gap-3">
-
-          <div className="flex items-center gap-3">
-
-            {/* MOBILE 24H ICON */}
-            <div className="relative flex h-[58px] w-[58px] shrink-0 items-center justify-center rounded-full border border-brand-200 bg-brand-50">
-
-              <div className="absolute inset-[6px] rounded-full border border-dashed border-brand-200" />
-
-              <span
-                dir="ltr"
-                className="relative z-10 text-[15px] font-black text-brand-600"
-              >
-                24H
-              </span>
-
-              <span className="absolute right-[4px] top-[9px] h-2 w-2 rounded-full border border-white bg-emerald-500" />
-
-            </div>
-
-            <div className="text-left">
-
-              <div className="text-[13px] font-black text-slate-900">
-                Global Market Clock
-              </div>
-
-              <div className="mt-1 text-[9px] font-semibold text-slate-500">
-                Track major markets across time zones
-              </div>
-
-            </div>
-
-          </div>
-
-          <span className="text-[19px]">
-            🌐
-          </span>
-
-        </div>
-
-        {/* MOBILE MARKETS */}
-        <div className="mt-4 grid grid-cols-4 gap-2">
-
-          {[
-            ["🇺🇸", "NY", "New York"],
-            ["🇬🇧", "LDN", "London"],
-            ["🇯🇵", "TYO", "Tokyo"],
-            ["🇦🇺", "SYD", "Sydney"],
-          ].map(([flag, code, city]) => (
-
-            <div
-              key={code}
-              className="rounded-[12px] border border-slate-200 bg-white px-1.5 py-2.5 text-center shadow-sm"
-            >
-
-              <div className="text-[17px]">
-                {flag}
-              </div>
-
-              <div className="mt-1 text-[8px] font-black text-slate-700">
-                {city}
-              </div>
-
-              <div className="mt-0.5 text-[6.5px] font-bold text-slate-400">
-                {code}
-              </div>
-
-            </div>
-
-          ))}
-
-        </div>
-
-      </div>
-
-      {/* =====================================================
-          MOBILE FEATURES
-      ====================================================== */}
-      <div className="mx-auto mt-3 grid max-w-[410px] grid-cols-2 gap-2">
-
-        {[
-          "Your local time",
-          "Live status",
-          "DST aware",
-          "Open countdown",
-        ].map((item) => (
-
-          <span
-            key={item}
-            className="flex min-h-[40px] items-center justify-center gap-1.5 rounded-[11px] border border-white bg-white/90 px-2 text-center text-[9px] font-black text-slate-600 shadow-sm"
-          >
-
-            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-emerald-50 text-[8px] text-emerald-600">
-              ✓
-            </span>
-
-            {item}
-
-          </span>
-
-        ))}
-
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-
-      {/* TOOL */}
-      <section className="mx-auto w-full max-w-[1520px] px-4 py-5 sm:px-6 sm:py-7 lg:px-8 lg:py-8 xl:px-10">
-        <MarketHoursToolEN />
       </section>
 
       {/* =====================================================
-    QUICK MARKET TIMES
-====================================================== */}
-<section className="mx-auto w-full max-w-[1520px] px-4 pb-5 sm:px-6 sm:pb-7 lg:px-8 xl:px-10">
+          02 — INTERACTIVE MARKET HOURS TOOL
+      ====================================================== */}
 
-  <div className="overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-[0_14px_42px_rgba(15,23,42,0.05)]">
+      <section
+        id="market-hours-tool"
+        className={`${containerClass} scroll-mt-24 py-4 sm:py-6`}
+      >
 
-    {/* =====================================================
-    MOBILE VERSION
-====================================================== */}
-<div className="md:hidden">
+        <MarketHoursToolEN />
 
-  {/* MOBILE HEADER */}
-  <div className="border-b border-slate-100 bg-gradient-to-r from-[#f7fbff] via-white to-[#edf5ff] px-4 py-4">
+      </section>
 
-    <span className="inline-flex rounded-full border border-brand-100 bg-white px-3 py-1 text-[9px] font-black text-brand-600 shadow-sm">
-      Regular Trading Hours
-    </span>
+      {/* =====================================================
+          03 — QUICK FOREX ANSWER
+      ====================================================== */}
 
-    <h2 className="mt-2.5 text-[23px] font-black leading-[1.2] text-[#07111f]">
-      When Do Global Markets Open?
-    </h2>
+      <section className={`${containerClass} pb-4 sm:pb-6`}>
 
-    <p className="mt-2 text-[11px] font-semibold leading-6 text-slate-600">
-      Regular exchange hours shown in each market's local time, with live conversion available above.
-    </p>
+        <div className={panelClass}>
 
-  </div>
+          <div className="grid lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
 
-  {/* MARKET ROWS */}
-  <div className="divide-y divide-slate-100">
+            {/* EXPLANATION */}
 
-    {quickMarkets.map((item) => {
+            <div className="p-5 sm:p-7 lg:p-8">
 
-      const code =
-        item.title === "US Stock Market"
-          ? "US"
-          : item.title === "London Market"
-          ? "GB"
-          : item.title === "Tokyo Market"
-          ? "JP"
-          : "AU";
+              <span className="inline-flex items-center gap-2 text-[11px] font-black text-brand-600">
 
-      return (
-        <article
-          key={item.title}
-          className="flex items-center justify-between gap-3 px-4 py-3.5"
-        >
+                <span className="h-4 w-[3px] rounded-full bg-brand-500" />
 
-          {/* MARKET INFO */}
-          <div className="flex min-w-0 items-center gap-3">
+                Weekly Forex Trading Hours
 
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] border border-slate-200 bg-slate-50 text-[10px] font-black text-slate-700">
-              {code}
-            </span>
-
-            <div className="min-w-0">
-
-              <h3 className="truncate text-[13px] font-black text-slate-900">
-                {item.title}
-              </h3>
-
-              <p
-                dir="ltr"
-                className="mt-0.5 truncate text-left text-[8px] font-bold text-slate-400"
-              >
-                {item.subtitle}
-              </p>
-
-            </div>
-
-          </div>
-
-          {/* TIME */}
-          <div className="shrink-0 text-left">
-
-            <div
-              dir="ltr"
-              className="whitespace-nowrap text-[14px] font-black tracking-[-0.02em] text-brand-600"
-            >
-              {item.time}
-            </div>
-
-            <div className="mt-1 text-[9px] font-bold text-slate-500">
-              {item.zone}
-            </div>
-
-          </div>
-
-        </article>
-      );
-    })}
-
-  </div>
-
-  {/* MOBILE NOTE */}
-  <div className="border-t border-amber-100 bg-amber-50/70 px-4 py-2.5 text-[9px] font-semibold leading-5 text-amber-900">
-    Trading hours may differ on exchange holidays and scheduled early-close days.
-  </div>
-
-</div>
-
-    {/* =====================================================
-        DESKTOP / TABLET VERSION
-        Keep the current desktop/tablet layout
-    ====================================================== */}
-    <div className="hidden md:block">
-
-      <div className="border-b border-slate-100 bg-gradient-to-r from-[#f7fbff] via-white to-[#edf5ff] px-5 py-5 sm:px-7">
-
-        <span className="inline-flex rounded-full border border-brand-100 bg-white px-3 py-1 text-[10px] font-black text-brand-600 shadow-sm">
-          Regular Trading Hours
-        </span>
-
-        <h2 className="mt-3 text-[26px] font-black leading-tight text-[#07111f] sm:text-[34px]">
-          When Do Global Markets Open?
-        </h2>
-
-        <p className="mt-2 max-w-[900px] text-[13px] font-semibold leading-7 text-slate-600 sm:text-[14px]">
-          These are the regular trading hours in each exchange's local time. The live tool above converts them automatically to your current time zone.
-        </p>
-
-      </div>
-
-      <div className="grid md:grid-cols-2 xl:grid-cols-4">
-
-        {quickMarkets.map((item, index) => (
-
-          <article
-            key={item.title}
-            className={`p-5 sm:p-6 ${
-              index !== quickMarkets.length - 1
-                ? "border-b border-slate-100 xl:border-b-0 xl:border-r"
-                : ""
-            }`}
-          >
-
-            <div className="flex items-center gap-3">
-
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] border border-slate-200 bg-slate-50 text-[22px]">
-                {item.flag}
               </span>
 
-              <div>
+              <h2 className={`mt-2 ${headingClass}`}>
 
-                <h3 className="text-[15px] font-black text-slate-900">
-                  {item.title}
-                </h3>
+                When Does the Forex Market Open and Close?
 
-                <p className="mt-0.5 text-[10px] font-bold text-slate-500">
-                  {item.subtitle}
-                </p>
-
-              </div>
-
-            </div>
-
-            <div
-              dir="ltr"
-              className="mt-5 text-left text-[20px] font-black tracking-[-0.02em] text-brand-600"
-            >
-              {item.time}
-            </div>
-
-            <div className="mt-1 text-[11px] font-bold text-slate-500">
-              {item.zone}
-            </div>
-
-          </article>
-
-        ))}
-
-      </div>
-
-      <div className="border-t border-amber-100 bg-amber-50/70 px-5 py-3.5 text-[11px] font-semibold leading-6 text-amber-900 sm:px-7">
-        Trading hours can change on exchange holidays and early-close sessions, so always confirm the official schedule on exceptional trading days.
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-
-      {/* MAIN EXPLANATION */}
-      <section className="mx-auto w-full max-w-[1520px] px-4 py-5 sm:px-6 sm:py-7 lg:px-8 xl:px-10">
-        <div className="grid gap-5 lg:grid-cols-[1.35fr_0.65fr]">
-          <article className="rounded-[28px] border border-slate-200 bg-white p-5 shadow-[0_14px_40px_rgba(15,23,42,0.045)] sm:p-7 lg:p-8">
-            <span className="inline-flex rounded-full border border-brand-100 bg-brand-50 px-3 py-1 text-[10px] font-black text-brand-600">
-              Trading Sessions
-            </span>
-
-            <h2 className="mt-3 text-[27px] font-black leading-[1.2] text-[#07111f] sm:text-[36px]">
-              What Are the Major Global Trading Sessions?
-            </h2>
-
-            <p className="mt-4 text-[14px] font-medium leading-8 text-slate-600 sm:text-[15px]">
-              Financial-market activity moves across time zones throughout the day, from Asia to Europe and then North America. In forex, traders commonly refer to the Sydney, Tokyo, London and New York sessions as the major regional trading periods.
-            </p>
-
-            <p className="mt-3 text-[14px] font-medium leading-8 text-slate-600 sm:text-[15px]">
-              Knowing which session is active helps put price action into context. Some periods are quieter, while liquidity and volatility can increase when major sessions overlap or when important economic data is released.
-            </p>
-
-            <div className="mt-6 rounded-[20px] border border-amber-100 bg-amber-50/60 p-4 sm:p-5">
-              <div className="text-[13px] font-black text-amber-900">
-                Important distinction
-              </div>
-
-              <p className="mt-1.5 text-[12px] font-semibold leading-6 text-amber-900/80 sm:text-[13px]">
-                The New York forex session is not the same thing as the official trading hours of NYSE and Nasdaq. Exchange hours and forex-session activity should be treated as separate concepts.
-              </p>
-            </div>
-
-            <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {[
-                ["01", "Sydney", "Pacific trading session"],
-                ["02", "Tokyo", "Asian trading session"],
-                ["03", "London", "European trading session"],
-                ["04", "New York", "North American session"],
-              ].map(([num, title, desc]) => (
-                <div
-                  key={title}
-                  className="rounded-[18px] border border-slate-200 bg-[#fbfdff] p-4"
-                >
-                  <span className="text-[10px] font-black text-brand-500">
-                    {num}
-                  </span>
-
-                  <h3 className="mt-1.5 text-[14px] font-black text-slate-900">
-                    {title}
-                  </h3>
-
-                  <p className="mt-1 text-[10px] font-semibold leading-5 text-slate-500">
-                    {desc}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </article>
-
-          <aside className="overflow-hidden rounded-[28px] border border-brand-100 bg-[linear-gradient(145deg,#edf5ff_0%,#f9fbff_100%)] shadow-[0_14px_36px_rgba(30,91,184,0.05)]">
-            <div className="border-b border-brand-100 px-5 py-5 sm:px-6">
-              <span className="text-[24px]">⚡</span>
-
-              <h2 className="mt-2 text-[23px] font-black text-[#07111f]">
-                Why Do Market Hours Matter?
               </h2>
 
-              <p className="mt-1 text-[11px] font-semibold leading-6 text-slate-500">
-                Trading conditions can change significantly throughout the day.
+              <p className={`mt-3 ${paragraphClass}`}>
+
+                The foreign exchange market operates
+                nearly 24 hours a day, five days a week.
+                The conventional trading week begins
+                on Sunday evening in New York and
+                continues across international financial
+                centres until Friday evening.
+
               </p>
+
+              <p className={`mt-3 ${paragraphClass}`}>
+
+                Local opening and closing times vary
+                according to your location and seasonal
+                clock changes. The interactive tool
+                automatically converts these schedules
+                to your selected time zone.
+
+              </p>
+
+              <a
+                href="#market-hours-tool"
+                className="mt-4 inline-flex items-center gap-2 text-[12px] font-black text-brand-600 hover:underline"
+              >
+
+                Check Forex Market Status
+
+                <SmallIcon
+                  name="arrow"
+                  className="!h-4 !w-4"
+                />
+
+              </a>
+
             </div>
 
-            <div className="space-y-5 p-5 sm:p-6">
+            {/* WEEKLY REFERENCE HOURS */}
+
+            <div className="border-t border-brand-100 bg-[#f2f7fd] p-4 sm:p-6 lg:border-l lg:border-t-0">
+
+              <div className="mb-3 text-[11px] font-black text-slate-500">
+
+                Reference Schedule — New York Time
+
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+
+                <div className="rounded-[17px] border border-emerald-200 bg-white p-3 text-center sm:p-5">
+
+                  <div className="flex items-center justify-center gap-1.5 text-[11px] font-black text-emerald-700">
+
+                    <span className="h-2 w-2 rounded-full bg-emerald-500" />
+
+                    Market Opens
+
+                  </div>
+
+                  <div className="mt-3 text-[27px] font-black tabular-nums text-emerald-700 sm:text-[34px]">
+
+                    17:00
+
+                  </div>
+
+                  <div className="mt-2 text-[12px] font-black text-[#102747]">
+
+                    Sunday
+
+                  </div>
+
+                </div>
+
+                <div className="rounded-[17px] border border-slate-200 bg-white p-3 text-center sm:p-5">
+
+                  <div className="flex items-center justify-center gap-1.5 text-[11px] font-black text-slate-600">
+
+                    <span className="h-2 w-2 rounded-full bg-slate-400" />
+
+                    Market Closes
+
+                  </div>
+
+                  <div className="mt-3 text-[27px] font-black tabular-nums text-brand-600 sm:text-[34px]">
+
+                    17:00
+
+                  </div>
+
+                  <div className="mt-2 text-[12px] font-black text-[#102747]">
+
+                    Friday
+
+                  </div>
+
+                </div>
+
+              </div>
+
+              <div className="mt-3 rounded-xl border border-blue-100 bg-white/80 px-3 py-3 text-[11px] font-medium leading-6 text-slate-500">
+
+                These are conventional reference hours.
+                Actual execution times may differ by
+                broker, financial instrument, public
+                holiday or scheduled trading interruption.
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* =====================================================
+          04 — FOREX TRADING SESSIONS
+      ====================================================== */}
+
+      <section
+        id="forex-sessions"
+        className={`${containerClass} scroll-mt-24 py-4 sm:py-6`}
+      >
+
+        <div className={panelClass}>
+
+          <SectionHeader
+            eyebrow="Foreign Exchange Market"
+            title="The Four Major Forex Trading Sessions"
+            description="Forex activity moves between four major international financial centres. Explore the characteristics and conventional local trading hours of each session."
+          />
+
+          <div className="grid grid-cols-1 gap-3 p-3 sm:grid-cols-2 sm:p-5 xl:grid-cols-4">
+
+            {forexSessions.map((session, index) => (
+
+              <article
+                key={session.id}
+                className="relative flex min-w-0 flex-col overflow-hidden rounded-[18px] border border-slate-200 bg-[#fbfdff] p-4 sm:p-5"
+              >
+
+                <div
+                  className="absolute inset-x-0 top-0 h-[4px]"
+                  style={{
+                    backgroundColor: session.color,
+                  }}
+                />
+
+                <div className="flex items-center justify-between gap-3">
+
+                  <div className="flex h-[54px] w-[76px] shrink-0 items-center justify-center rounded-[13px] border border-slate-200 bg-white shadow-sm">
+
+                    <CountryFlag
+                      flag={session.flag}
+                      className="h-[34px] w-[51px]"
+                    />
+
+                  </div>
+
+                  <span className="text-[24px] font-black leading-none text-slate-200">
+
+                    {String(index + 1).padStart(2, "0")}
+
+                  </span>
+
+                </div>
+
+                <h3 className="mt-4 text-[18px] font-black text-[#102747]">
+
+                  {session.name}
+
+                </h3>
+
+                <div className="mt-1 text-[10px] font-bold text-slate-500">
+
+                  {session.english} · {session.region}
+
+                </div>
+
+                <div className="mt-4 rounded-[13px] border border-slate-200 bg-white p-3 text-center">
+
+                  <div
+                    className="text-[21px] font-black tabular-nums"
+                    style={{
+                      color: session.color,
+                    }}
+                  >
+
+                    {session.open} – {session.close}
+
+                  </div>
+
+                  <div className="mt-1 text-[10px] font-bold text-slate-500">
+
+                    {session.timezone}
+
+                  </div>
+
+                </div>
+
+                <p className="mt-4 text-[12px] font-medium leading-7 text-slate-600">
+
+                  {session.description}
+
+                </p>
+
+                <p className="mb-4 mt-3 flex-1 text-[11px] leading-7 text-slate-500">
+
+                  {session.characteristics}
+
+                </p>
+
+                <div className="border-t border-slate-200 pt-3">
+
+                  <div className="mb-2 text-[10px] font-bold text-slate-500">
+
+                    Associated Currency Pairs
+
+                  </div>
+
+                  <div className="flex flex-wrap gap-1.5">
+
+                    {session.pairs.map((pair) => (
+
+                      <span
+                        key={pair}
+                        className="rounded-md border border-blue-100 bg-[#edf4fc] px-2 py-1 text-[10px] font-black text-brand-600"
+                      >
+
+                        {pair}
+
+                      </span>
+
+                    ))}
+
+                  </div>
+
+                </div>
+
+              </article>
+
+            ))}
+
+          </div>
+
+          <div className="border-t border-slate-100 bg-[#f8fafc] px-4 py-3 text-[11px] font-medium leading-6 text-slate-500 sm:px-6">
+
+            Forex sessions represent conventional
+            periods of market activity, not formal
+            exchange opening and closing hours.
+            Associated currency pairs are examples,
+            not recommendations or indications of
+            potential profitability.
+
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* =====================================================
+          05 — SESSION OVERLAPS & MARKET LIQUIDITY
+      ====================================================== */}
+
+      <section className={`${containerClass} py-4 sm:py-6`}>
+
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+
+          {/* SESSION OVERLAP */}
+
+          <article className={`${panelClass} p-5 sm:p-7`}>
+
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-blue-100 bg-brand-50 text-brand-600">
+
+              <SmallIcon name="layers" />
+
+            </div>
+
+            <h2 className={`mt-4 ${headingClass}`}>
+
+              What Are Forex Session Overlaps?
+
+            </h2>
+
+            <p className={`mt-3 ${paragraphClass}`}>
+
+              A forex session overlap occurs when
+              two major regional trading sessions
+              are active at the same time. These
+              periods can bring together financial
+              institutions and market participants
+              from different regions.
+
+            </p>
+
+            <div className="mt-5 rounded-[17px] border border-blue-100 bg-[#f3f7fd] p-4">
+
+              <div className="flex flex-wrap items-center justify-center gap-3">
+
+                <div className="flex items-center gap-2 rounded-xl border border-blue-100 bg-white px-3 py-2">
+
+                  <CountryFlag
+                    flag="gb"
+                    className="h-[24px] w-[36px]"
+                  />
+
+                  <span className="text-[13px] font-black text-[#102747]">
+
+                    London
+
+                  </span>
+
+                </div>
+
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-blue-100 text-[15px] font-black text-brand-600">
+
+                  +
+
+                </span>
+
+                <div className="flex items-center gap-2 rounded-xl border border-blue-100 bg-white px-3 py-2">
+
+                  <CountryFlag
+                    flag="us"
+                    className="h-[24px] w-[36px]"
+                  />
+
+                  <span className="text-[13px] font-black text-[#102747]">
+
+                    New York
+
+                  </span>
+
+                </div>
+
+              </div>
+
+              <div className="mt-4 space-y-2.5">
+
+                <div className="relative h-6 rounded-lg bg-white">
+
+                  <div className="absolute left-0 top-0 flex h-full w-[70%] items-center justify-center rounded-lg bg-[#2563eb] text-[10px] font-black text-white">
+
+                    London Session
+
+                  </div>
+
+                </div>
+
+                <div className="relative h-6 rounded-lg bg-white">
+
+                  <div className="absolute right-0 top-0 flex h-full w-[65%] items-center justify-center rounded-lg bg-[#6366f1] text-[10px] font-black text-white">
+
+                    New York Session
+
+                  </div>
+
+                </div>
+
+              </div>
+
+              <div className="mt-3 text-center text-[11px] font-black text-brand-600">
+
+                Session Overlap — Illustrative Diagram
+
+              </div>
+
+            </div>
+
+            <p className={`mt-4 ${paragraphClass}`}>
+
+              The London–New York overlap is an
+              important period of forex activity
+              because European and North American
+              financial centres are active together.
+              The market hours tool displays the
+              calculated overlap for the current day
+              in your selected time zone.
+
+            </p>
+
+          </article>
+
+          {/* LIQUIDITY FACTORS */}
+
+          <article className={`${panelClass} p-5 sm:p-7`}>
+
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-blue-100 bg-brand-50 text-brand-600">
+
+              <SmallIcon name="chart" />
+
+            </div>
+
+            <h2 className="mt-4 text-[23px] font-black leading-[1.35] text-[#102747] sm:text-[28px]">
+
+              Why Do Trading Hours Matter?
+
+            </h2>
+
+            <div className="mt-5 space-y-3">
+
               {[
                 {
-                  title: "Liquidity",
-                  text: "Market depth and trading activity can rise when major financial centres are open.",
+                  title: "Market Liquidity",
+
+                  text:
+                    "Liquidity may increase as more financial institutions participate during overlapping sessions.",
                 },
+
                 {
-                  title: "Volatility",
-                  text: "Price moves can accelerate during session overlaps and major economic releases.",
+                  title: "Price Volatility",
+
+                  text:
+                    "Price movements can accelerate during active sessions and major economic releases.",
                 },
+
                 {
-                  title: "Spreads",
-                  text: "Bid-ask spreads can vary with liquidity, volatility and overall market conditions.",
+                  title: "Spreads and Trading Costs",
+
+                  text:
+                    "Bid-ask spreads vary with liquidity, volatility, financial instruments and broker conditions.",
                 },
+
                 {
-                  title: "Strategy timing",
-                  text: "Some trading approaches are better suited to active sessions than quieter periods.",
+                  title: "Execution and Slippage",
+
+                  text:
+                    "Execution prices may differ from expected prices during volatile market conditions.",
                 },
-              ].map((item) => (
-                <div key={item.title} className="flex items-start gap-3.5">
-                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-500 text-[11px] font-black text-white shadow-sm">
-                    ✓
+
+                {
+                  title: "Weekend Price Gaps",
+
+                  text:
+                    "Prices may reopen at different levels following the weekend or an extended market closure.",
+                },
+              ].map((item, index) => (
+
+                <div
+                  key={item.title}
+                  className="flex items-start gap-3 rounded-[13px] border border-slate-100 bg-[#f8fafc] p-3"
+                >
+
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#eaf2fd] text-[11px] font-black text-brand-600">
+
+                    {String(index + 1).padStart(2, "0")}
+
+                  </span>
+
+                  <div className="min-w-0">
+
+                    <h3 className="text-[13px] font-black text-[#102747]">
+
+                      {item.title}
+
+                    </h3>
+
+                    <p className="mt-1 text-[11px] leading-6 text-slate-600 sm:text-[12px]">
+
+                      {item.text}
+
+                    </p>
+
+                  </div>
+
+                </div>
+
+              ))}
+
+            </div>
+
+          </article>
+
+        </div>
+
+      </section>
+
+      {/* =====================================================
+          06 — GLOBAL STOCK EXCHANGE HOURS
+      ====================================================== */}
+
+      <section
+        id="stock-exchanges"
+        className={`${containerClass} scroll-mt-24 py-4 sm:py-6`}
+      >
+
+        <div className={panelClass}>
+
+          <SectionHeader
+            eyebrow="Global Equity Markets"
+            title="Global Stock Exchange Trading Hours"
+            description="Official stock exchange trading hours differ from conventional forex sessions. The following schedules show regular trading hours in each exchange's local time zone."
+          />
+
+          <div className="grid grid-cols-1 gap-3 p-3 sm:grid-cols-2 sm:p-5 xl:grid-cols-4">
+
+            {stockExchanges.map((market) => (
+
+              <article
+                key={market.name}
+                className="flex min-w-0 flex-col rounded-[16px] border border-slate-200 bg-[#fbfdff] p-3 sm:p-5"
+              >
+
+                <div className="flex h-[44px] w-[62px] items-center justify-center rounded-xl border border-slate-200 bg-white shadow-sm sm:h-[52px] sm:w-[74px]">
+
+                  <CountryFlag
+                    flag={market.flag}
+                    className="h-[25px] w-[38px] sm:h-[32px] sm:w-[48px]"
+                  />
+
+                </div>
+
+                <h3 className="mt-2 text-[14px] font-black leading-6 text-[#102747] sm:text-[17px]">
+
+                  {market.name}
+
+                </h3>
+
+                <p className="mt-1 min-h-[32px] text-[10px] font-semibold leading-5 text-slate-500 sm:text-[11px]">
+
+                  {market.english}
+
+                </p>
+
+                <div className="mt-3 grid grid-cols-2 gap-2">
+
+                  <div className="rounded-lg border border-emerald-100 bg-emerald-50/70 p-2 text-center sm:p-3">
+
+                    <div className="text-[10px] font-bold text-emerald-700">
+
+                      Opens
+
+                    </div>
+
+                    <div className="mt-1 text-[18px] font-black tabular-nums text-emerald-700 sm:text-[22px]">
+
+                      {market.open}
+
+                    </div>
+
+                  </div>
+
+                  <div className="rounded-lg border border-slate-200 bg-slate-50 p-2 text-center sm:p-3">
+
+                    <div className="text-[10px] font-bold text-slate-600">
+
+                      Closes
+
+                    </div>
+
+                    <div className="mt-1 text-[18px] font-black tabular-nums text-brand-600 sm:text-[22px]">
+
+                      {market.close}
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+                <div className="mt-3 text-center text-[10px] font-bold text-slate-500">
+
+                  {market.timezone} Local Time
+
+                </div>
+
+                <p className="mb-3 mt-2 flex-1 text-center text-[10px] leading-5 text-slate-500 sm:text-[11px]">
+
+                  {market.note}
+
+                </p>
+
+                <a
+                  href={market.source}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="border-t border-slate-100 pt-3 text-center text-[10px] font-black text-brand-600 hover:underline"
+                >
+
+                  Official Source ↗
+
+                </a>
+
+              </article>
+
+            ))}
+
+          </div>
+
+          <div className="border-t border-amber-100 bg-amber-50/70 px-4 py-3 text-[11px] font-medium leading-6 text-amber-900 sm:px-6">
+
+            These schedules exclude pre-market and
+            after-hours trading, auctions, public
+            holidays and exceptional early closures.
+
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* =====================================================
+          07 — FOREX VS STOCKS VS GOLD
+      ====================================================== */}
+
+      <section className={`${containerClass} py-4 sm:py-6`}>
+
+        <div className={panelClass}>
+
+          <SectionHeader
+            eyebrow="Understanding Financial Markets"
+            title="Forex vs Stock Market vs Gold Trading Hours"
+            description="Financial instruments do not necessarily follow the same trading schedule, even when offered through the same trading platform."
+          />
+
+          <div className="grid gap-3 p-3 sm:p-5 lg:grid-cols-3">
+
+            {[
+              {
+                name: "Forex Market",
+                english: "Foreign Exchange",
+                hours: "Approximately 24/5",
+                icon: "globe",
+
+                text:
+                  "A decentralised global market where currency trading activity moves across international financial centres, with weekly opening and closing times and possible broker-specific interruptions.",
+
+                href: "#market-hours-tool",
+                action: "View Forex Market Hours",
+              },
+
+              {
+                name: "Stock Markets",
+                english: "Global Stock Exchanges",
+                hours: "Defined Trading Sessions",
+                icon: "chart",
+
+                text:
+                  "Stock exchanges operate according to official local schedules that vary by market and can change during public holidays, early closures and different trading phases.",
+
+                href: "#stock-exchanges",
+                action: "View Stock Exchange Hours",
+              },
+
+              {
+                name: "Gold Market",
+                english: "Gold / XAUUSD",
+                hours: "Instrument-Specific Hours",
+                icon: "clock",
+
+                text:
+                  "Gold trading schedules vary across futures, CFDs and other financial products, often including daily trading interruptions or different weekly opening and closing times.",
+
+                href: "/en/articles/best-time-to-trade-gold",
+                action: "Best Time to Trade Gold",
+              },
+            ].map((item) => (
+
+              <article
+                key={item.name}
+                className="flex min-w-0 flex-col rounded-[17px] border border-slate-200 bg-[#fbfdff] p-4 sm:p-5"
+              >
+
+                <div className="flex items-center gap-3">
+
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-blue-100 bg-brand-50 text-brand-600">
+
+                    <SmallIcon name={item.icon} />
+
                   </span>
 
                   <div>
-                    <h3 className="text-[14px] font-black text-slate-900">
-                      {item.title}
+
+                    <h3 className="text-[17px] font-black text-[#102747]">
+
+                      {item.name}
+
                     </h3>
 
-                    <p className="mt-1 text-[11px] font-medium leading-6 text-slate-600">
-                      {item.text}
+                    <p className="mt-0.5 text-[10px] font-bold text-slate-500">
+
+                      {item.english}
+
                     </p>
+
                   </div>
+
                 </div>
-              ))}
-            </div>
-          </aside>
+
+                <div className="mt-4 rounded-xl bg-[#edf4fc] px-3 py-3 text-center text-[15px] font-black text-brand-600">
+
+                  {item.hours}
+
+                </div>
+
+                <p className="mb-4 mt-3 flex-1 text-[12px] leading-7 text-slate-600">
+
+                  {item.text}
+
+                </p>
+
+                <Link
+                  href={item.href}
+                  className="flex items-center justify-between gap-2 border-t border-slate-200 pt-3 text-[11px] font-black text-brand-600 hover:underline"
+                >
+
+                  {item.action}
+
+                  <SmallIcon
+                    name="arrow"
+                    className="!h-4 !w-4"
+                  />
+
+                </Link>
+
+              </article>
+
+            ))}
+
+          </div>
+
         </div>
+
       </section>
 
       {/* =====================================================
-    US MARKET INTENT
-====================================================== */}
-<section className="mx-auto w-full max-w-[1520px] px-4 py-5 sm:px-6 sm:py-7 lg:px-8 xl:px-10">
+          08 — US STOCK MARKET HOURS
+      ====================================================== */}
 
-  {/* MOBILE — KEEP COMPACT */}
-  <article className="relative overflow-hidden rounded-[28px] border border-slate-200 bg-white p-5 shadow-[0_14px_42px_rgba(15,23,42,0.045)] sm:p-7 lg:hidden">
+      <section className={`${containerClass} py-4 sm:py-6`}>
 
-    <div className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-brand-100/50 blur-3xl" />
+        <div className={panelClass}>
 
-    <div className="relative">
+          <div className="grid lg:grid-cols-[minmax(0,1fr)_350px]">
 
-      <span className="inline-flex rounded-full border border-brand-100 bg-brand-50 px-3 py-1 text-[10px] font-black text-brand-600">
-        US Stock Market
-      </span>
+            <article className="p-5 sm:p-7 lg:p-8">
 
-      <h2 className="mt-3 text-[27px] font-black leading-[1.2] text-[#07111f]">
-        What Time Does the US Stock Market Open in My Time Zone?
-      </h2>
+              <span className="inline-flex items-center gap-2 text-[11px] font-black text-brand-600">
 
-      <p className="mt-4 text-[14px] font-medium leading-8 text-slate-600">
-        Regular trading on the New York Stock Exchange
-        <strong className="font-black text-slate-800"> NYSE </strong>
-        and
-        <strong className="font-black text-slate-800"> Nasdaq </strong>
-        runs from 9:30 AM to 4:00 PM New York time on normal trading days.
-      </p>
+                <CountryFlag
+                  flag="us"
+                  className="h-[20px] w-[30px]"
+                />
 
-      <p className="mt-3 text-[14px] font-medium leading-8 text-slate-600">
-        The live tool above converts those hours to your local time automatically, so you do not need to calculate the difference from New York manually.
-      </p>
+                United States Equity Markets
 
-      <div className="mt-5 grid gap-3">
-
-        {[
-          {
-            country: "United Kingdom",
-            text: "See NYSE and Nasdaq hours converted automatically to London time, including seasonal clock changes.",
-          },
-          {
-            country: "Europe",
-            text: "Convert US market hours to your local European time zone without relying on a fixed UTC offset.",
-          },
-          {
-            country: "Canada",
-            text: "Toronto, Vancouver and other Canadian time zones are handled using the time zone reported by your browser.",
-          },
-        ].map((item) => (
-
-          <div
-            key={item.country}
-            className="rounded-[18px] border border-brand-100 bg-brand-50/50 p-4"
-          >
-            <div className="text-[12px] font-black text-brand-700">
-              {item.country}
-            </div>
-
-            <p className="mt-1 text-[11px] font-semibold leading-6 text-slate-600">
-              {item.text}
-            </p>
-          </div>
-
-        ))}
-
-      </div>
-
-    </div>
-
-  </article>
-
-  {/* DESKTOP — STRONG VERSION */}
-  <article className="relative hidden overflow-hidden rounded-[30px] border border-slate-200 bg-white shadow-[0_18px_50px_rgba(15,23,42,0.05)] lg:block">
-
-    {/* DECORATION */}
-    <div className="pointer-events-none absolute -left-32 -top-36 h-[420px] w-[420px] rounded-full bg-brand-100/60 blur-[90px]" />
-
-    <div className="pointer-events-none absolute -right-24 bottom-[-140px] h-[320px] w-[320px] rounded-full bg-sky-100/60 blur-[90px]" />
-
-    <div className="relative grid grid-cols-[1.25fr_0.75fr]">
-
-      {/* CONTENT */}
-      <div className="p-8 xl:p-10">
-
-        <span className="inline-flex rounded-full border border-brand-100 bg-brand-50 px-3.5 py-1.5 text-[10px] font-black text-brand-600">
-          US Stock Market
-        </span>
-
-        <h2 className="mt-4 max-w-[900px] text-[36px] font-black leading-[1.18] tracking-[-0.02em] text-[#07111f] xl:text-[40px]">
-          What Time Does the US Stock Market Open in My Time Zone?
-        </h2>
-
-        <p className="mt-5 max-w-[950px] text-[15px] font-medium leading-8 text-slate-600">
-          Regular trading on
-          <strong className="font-black text-slate-900"> NYSE </strong>
-          and
-          <strong className="font-black text-slate-900"> Nasdaq </strong>
-          runs from 9:30 AM to 4:00 PM New York time on normal trading days. These are the standard core-session hours for US-listed stocks on the two major exchanges.
-        </p>
-
-        <p className="mt-3 max-w-[950px] text-[15px] font-medium leading-8 text-slate-600">
-          For traders outside New York, the local opening time can shift during the year because regions change their clocks on different dates. The tool uses your browser's time zone instead of a fixed offset, which keeps the conversion accurate through daylight-saving transitions.
-        </p>
-
-        <div className="mt-6 grid grid-cols-3 gap-3">
-
-          {[
-            {
-              country: "🇬🇧 United Kingdom",
-              title: "Converted to London time",
-              text: "The tool calculates the New York–London difference automatically, including DST transition weeks.",
-            },
-            {
-              country: "🇪🇺 Europe",
-              title: "Your European time zone",
-              text: "The displayed US open and close times adjust automatically as time-zone rules change during the year.",
-            },
-            {
-              country: "🇨🇦 Canada",
-              title: "Based on your city",
-              text: "Toronto, Vancouver and other cities are calculated using their actual IANA time zones rather than one Canada-wide offset.",
-            },
-          ].map((item) => (
-
-            <div
-              key={item.country}
-              className="rounded-[20px] border border-brand-100 bg-[linear-gradient(145deg,#f8fbff_0%,#eef5ff_100%)] p-5"
-            >
-              <div className="text-[12px] font-black text-brand-700">
-                {item.country}
-              </div>
-
-              <h3 className="mt-2 text-[15px] font-black text-slate-900">
-                {item.title}
-              </h3>
-
-              <p className="mt-2 text-[11px] font-medium leading-6 text-slate-600">
-                {item.text}
-              </p>
-            </div>
-
-          ))}
-
-        </div>
-
-      </div>
-
-      {/* SIDE INFO */}
-      <aside className="border-l border-slate-100 bg-[linear-gradient(160deg,#f9fbff_0%,#eef5ff_100%)] p-8 xl:p-10">
-
-        <div className="flex h-full flex-col justify-center">
-
-          <span className="text-[28px]">
-            🇺🇸
-          </span>
-
-          <div className="mt-4 text-[11px] font-black text-brand-600">
-            Regular trading hours
-          </div>
-
-          <div
-            dir="ltr"
-            className="mt-2 text-left text-[30px] font-black tracking-[-0.03em] text-[#07111f]"
-          >
-            9:30 AM
-          </div>
-
-          <div className="mt-1 text-[11px] font-bold text-slate-500">
-            Market open
-          </div>
-
-          <div className="my-5 h-px bg-brand-100" />
-
-          <div
-            dir="ltr"
-            className="text-left text-[30px] font-black tracking-[-0.03em] text-[#07111f]"
-          >
-            4:00 PM
-          </div>
-
-          <div className="mt-1 text-[11px] font-bold text-slate-500">
-            Market close
-          </div>
-
-          <div className="mt-6 rounded-[16px] border border-amber-100 bg-amber-50/70 p-4">
-
-            <div className="text-[11px] font-black text-amber-900">
-              Daylight-saving time matters
-            </div>
-
-            <p className="mt-1 text-[10px] font-semibold leading-5 text-amber-900/80">
-              Your local opening time can change during the year even though the official New York trading session remains 9:30 AM–4:00 PM.
-            </p>
-
-          </div>
-
-        </div>
-
-      </aside>
-
-    </div>
-
-  </article>
-
-</section>
-
-
-{/* =====================================================
-    HOW TO USE
-====================================================== */}
-<section className="mx-auto w-full max-w-[1520px] px-4 py-5 sm:px-6 sm:py-7 lg:px-8 xl:px-10">
-
-  {/* MOBILE — KEEP CURRENT COMPACT DESIGN */}
-  <div className="overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-[0_14px_40px_rgba(15,23,42,0.045)] lg:hidden">
-
-    <div className="border-b border-slate-100 bg-gradient-to-r from-[#f8fbff] via-white to-[#eef5ff] px-5 py-5">
-
-      <h2 className="text-[26px] font-black text-[#07111f]">
-        How Does the Market Hours Tool Work?
-      </h2>
-
-      <p className="mt-2 text-[13px] font-semibold leading-7 text-slate-600">
-        No country selector or manual time-zone calculation is required.
-      </p>
-
-    </div>
-
-    <div>
-
-      {[
-        {
-          n: "01",
-          title: "Detect your time zone",
-          text: "The tool reads the IANA time zone reported by your browser, such as Europe/London or America/Toronto.",
-        },
-        {
-          n: "02",
-          title: "Convert each market",
-          text: "Each exchange is calculated using its real time zone instead of a fixed hour difference.",
-        },
-        {
-          n: "03",
-          title: "Show live market status",
-          text: "You can immediately see whether a market is open or closed and which market is next to open.",
-        },
-        {
-          n: "04",
-          title: "Calculate the countdown",
-          text: "The tool displays the next opening or closing event and the remaining time until it occurs.",
-        },
-      ].map((item, index) => (
-
-        <article
-          key={item.n}
-          className={`p-4 ${
-            index !== 3
-              ? "border-b border-slate-100"
-              : ""
-          }`}
-        >
-
-          <div className="flex items-center gap-3">
-
-            <span className="inline-flex h-9 min-w-9 shrink-0 items-center justify-center rounded-[11px] bg-brand-50 px-2 text-[10px] font-black text-brand-600 ring-1 ring-brand-100">
-              {item.n}
-            </span>
-
-            <h3 className="text-[15px] font-black text-slate-900">
-              {item.title}
-            </h3>
-
-          </div>
-
-          <p className="mt-2.5 pr-12 text-[11px] font-medium leading-6 text-slate-600">
-            {item.text}
-          </p>
-
-        </article>
-
-      ))}
-
-    </div>
-
-  </div>
-
-  {/* DESKTOP — STRONG VERSION */}
-  <div className="hidden overflow-hidden rounded-[30px] border border-slate-200 bg-white shadow-[0_16px_46px_rgba(15,23,42,0.045)] lg:block">
-
-    <div className="grid grid-cols-[0.72fr_1.28fr]">
-
-      {/* INTRO */}
-      <div className="border-r border-slate-100 bg-[linear-gradient(145deg,#eef5ff_0%,#f9fbff_100%)] p-8 xl:p-10">
-
-        <span className="inline-flex rounded-full border border-brand-100 bg-white px-3 py-1 text-[10px] font-black text-brand-600 shadow-sm">
-          How it works
-        </span>
-
-        <h2 className="mt-4 text-[34px] font-black leading-[1.2] text-[#07111f] xl:text-[38px]">
-          How Does the Market Hours Tool Work?
-        </h2>
-
-        <p className="mt-4 text-[14px] font-medium leading-8 text-slate-600">
-          The tool is designed to work automatically: no country selection, UTC conversion or manual time-zone arithmetic is required.
-        </p>
-
-        <div className="mt-6 rounded-[18px] border border-brand-100 bg-white p-4">
-
-          <div className="text-[11px] font-black text-brand-700">
-            What you get
-          </div>
-
-          <p className="mt-1 text-[11px] font-semibold leading-6 text-slate-600">
-            Within seconds you can see which market is open, the next market event and the remaining time in your own time zone.
-          </p>
-
-        </div>
-
-      </div>
-
-      {/* STEPS */}
-      <div className="grid grid-cols-2">
-
-        {[
-          {
-            n: "01",
-            title: "Detect the browser time zone",
-            text: "The browser-reported IANA time zone is used without requiring precise GPS location access.",
-          },
-          {
-            n: "02",
-            title: "Apply each exchange time zone",
-            text: "Each market is calculated in its own real time zone, which avoids errors caused by daylight-saving changes.",
-          },
-          {
-            n: "03",
-            title: "Show live market status",
-            text: "The current open or closed state is calculated together with the next scheduled opening or closing time.",
-          },
-          {
-            n: "04",
-            title: "Calculate the countdown",
-            text: "A live countdown shows how long remains until the next open or close without manual calculation.",
-          },
-        ].map((item, index) => (
-
-          <article
-            key={item.n}
-            className={`relative p-7 xl:p-8 ${
-              index === 0 || index === 1
-                ? "border-b border-slate-100"
-                : ""
-            } ${
-              index === 0 || index === 2
-                ? "border-r border-slate-100"
-                : ""
-            }`}
-          >
-
-            <div className="flex items-center gap-3">
-
-              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[13px] bg-brand-50 text-[11px] font-black text-brand-600 ring-1 ring-brand-100">
-                {item.n}
               </span>
 
-              <h3 className="text-[17px] font-black text-slate-900">
-                {item.title}
-              </h3>
+              <h2 className={`mt-3 ${headingClass}`}>
+
+                What Time Does the US Stock Market Open in My Time Zone?
+
+              </h2>
+
+              <p className={`mt-4 ${paragraphClass}`}>
+
+                Regular trading on the New York Stock
+                Exchange and Nasdaq normally begins
+                at 9:30 AM and ends at 4:00 PM
+                New York time on scheduled trading days.
+
+              </p>
+
+              <p className={`mt-3 ${paragraphClass}`}>
+
+                For international traders, local
+                opening and closing times depend
+                on the selected time zone. These
+                times may change when the United
+                States and other countries enter
+                or leave daylight saving time on
+                different dates.
+
+              </p>
+
+              <p className={`mt-3 ${paragraphClass}`}>
+
+                Select the Global Stock Exchanges
+                tab above and choose your country
+                or city to view the next scheduled
+                opening or closing time in your
+                local time zone.
+
+              </p>
+
+              <a
+                href="#market-hours-tool"
+                className="mt-5 inline-flex min-h-[43px] items-center justify-center gap-2 rounded-xl bg-brand-600 px-5 text-[12px] font-black text-white transition hover:bg-brand-700"
+              >
+
+                Check US Stock Market Hours
+
+                <SmallIcon
+                  name="arrow"
+                  className="!h-4 !w-4"
+                />
+
+              </a>
+
+            </article>
+
+            {/* INTERNATIONAL EXAMPLES */}
+
+            <aside className="border-t border-blue-100 bg-[#f1f6fd] p-4 sm:p-6 lg:border-l lg:border-t-0">
+
+              <div className="text-[12px] font-black text-[#102747]">
+
+                US Market Hours in London
+
+              </div>
+
+              <p className="mt-1 text-[11px] leading-6 text-slate-500">
+
+                Regular US equity trading hours
+                converted to United Kingdom time.
+
+              </p>
+
+              <div className="mt-4 space-y-3">
+
+                <div className="rounded-[15px] border border-slate-200 bg-white p-4">
+
+                  <div className="flex items-center gap-2 text-[11px] font-black text-brand-600">
+
+                    <CountryFlag
+                      flag="gb"
+                      className="h-[19px] w-[29px]"
+                    />
+
+                    Normal UK / US Clock Alignment
+
+                  </div>
+
+                  <div className="mt-3 text-center text-[24px] font-black tabular-nums text-[#102747]">
+
+                    14:30 – 21:00
+
+                  </div>
+
+                </div>
+
+                <div className="rounded-[15px] border border-slate-200 bg-white p-4">
+
+                  <div className="flex items-center gap-2 text-[11px] font-black text-brand-600">
+
+                    <SmallIcon
+                      name="clock"
+                      className="!h-4 !w-4"
+                    />
+
+                    DST Transition Weeks
+
+                  </div>
+
+                  <div className="mt-3 text-center text-[24px] font-black tabular-nums text-[#102747]">
+
+                    13:30 – 20:00
+
+                  </div>
+
+                </div>
+
+              </div>
+
+              <p className="mt-3 text-[10px] leading-6 text-slate-500">
+
+                Transition-week examples reflect
+                periods when the US observes daylight
+                saving time while the UK remains on
+                standard time. Holiday schedules and
+                early closures are excluded.
+
+              </p>
+
+            </aside>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* =====================================================
+          09 — DAYLIGHT SAVING TIME
+      ====================================================== */}
+
+      <section className={`${containerClass} py-4 sm:py-6`}>
+
+        <div className={panelClass}>
+
+          <SectionHeader
+            eyebrow="International Time Zones"
+            title="How Does Daylight Saving Time Affect Trading Hours?"
+            description="A market's local trading schedule may remain unchanged while its opening and closing times shift for traders in other time zones."
+          />
+
+          <div className="grid grid-cols-1 gap-3 p-3 sm:grid-cols-2 sm:p-5 xl:grid-cols-4">
+
+            {[
+              {
+                flag: "us",
+                name: "United States",
+                summer: "UTC−4",
+                winter: "UTC−5",
+
+                text:
+                  "New York observes daylight saving and standard time according to the US calendar.",
+              },
+
+              {
+                flag: "gb",
+                name: "United Kingdom",
+                summer: "UTC+1",
+                winter: "UTC+0",
+
+                text:
+                  "The UK changes its clocks on different dates from the United States.",
+              },
+
+              {
+                flag: "jp",
+                name: "Japan",
+                summer: "UTC+9",
+                winter: "UTC+9",
+
+                text:
+                  "Japan does not currently observe daylight saving time.",
+              },
+
+              {
+                flag: "au",
+                name: "Australia — Sydney",
+                summer: "UTC+11",
+                winter: "UTC+10",
+
+                text:
+                  "Sydney observes daylight saving time during the Southern Hemisphere summer.",
+              },
+            ].map((item) => (
+
+              <article
+                key={item.name}
+                className="rounded-[15px] border border-slate-200 bg-[#fbfdff] p-4"
+              >
+
+                <div className="flex items-center gap-2">
+
+                  <CountryFlag
+                    flag={item.flag}
+                    className="h-[23px] w-[35px]"
+                  />
+
+                  <h3 className="text-[13px] font-black text-[#102747]">
+
+                    {item.name}
+
+                  </h3>
+
+                </div>
+
+                <div className="mt-4 grid grid-cols-2 gap-2">
+
+                  <div className="rounded-lg bg-amber-50 p-3 text-center">
+
+                    <div className="text-[10px] font-bold text-amber-700">
+
+                      Summer
+
+                    </div>
+
+                    <div className="mt-1.5 text-[15px] font-black text-amber-800">
+
+                      {item.summer}
+
+                    </div>
+
+                  </div>
+
+                  <div className="rounded-lg bg-blue-50 p-3 text-center">
+
+                    <div className="text-[10px] font-bold text-blue-700">
+
+                      Winter
+
+                    </div>
+
+                    <div className="mt-1.5 text-[15px] font-black text-brand-600">
+
+                      {item.winter}
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+                <p className="mt-3 text-[11px] leading-6 text-slate-500">
+
+                  {item.text}
+
+                </p>
+
+              </article>
+
+            ))}
+
+          </div>
+
+          <div className="border-t border-blue-100 bg-[#f3f7fd] px-4 py-4 sm:px-6">
+
+            <p className="text-[12px] font-medium leading-7 text-slate-600">
+
+              The Broker Alarab market hours tool
+              uses recognised IANA time zone identifiers,
+              including{" "}
+
+              <bdi className="font-bold text-brand-600">
+
+                America/New_York
+
+              </bdi>
+
+              {" "}and{" "}
+
+              <bdi className="font-bold text-brand-600">
+
+                Europe/London
+
+              </bdi>
+
+              , instead of fixed year-round hour
+              differences. Trading schedules are
+              calculated using the relevant calendar
+              date and available time zone rules.
+
+            </p>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* =====================================================
+          10 — BROKER COMPARISON LINKS
+      ====================================================== */}
+
+      <section className={`${containerClass} py-4 sm:py-6`}>
+
+        <div className="relative overflow-hidden rounded-[24px] border border-brand-100 bg-[linear-gradient(135deg,#eef5ff_0%,#ffffff_100%)] shadow-[0_12px_35px_rgba(30,91,184,0.05)]">
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-brand-100/70 blur-[75px]"
+          />
+
+          <div className="relative grid items-center gap-5 p-5 sm:p-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] lg:p-8">
+
+            <div>
+
+              <span className="inline-flex items-center gap-2 text-[11px] font-black text-brand-600">
+
+                <SmallIcon
+                  name="shield"
+                  className="!h-4 !w-4"
+                />
+
+                Forex Broker Comparisons
+
+              </span>
+
+              <h2 className={`mt-3 ${headingClass}`}>
+
+                Compare Forex Brokers and Trading Conditions
+
+              </h2>
+
+              <p className={`mt-3 ${paragraphClass}`}>
+
+                Trading hours, spreads, execution
+                conditions and daily maintenance
+                periods may vary between forex brokers.
+
+                Review available financial instruments,
+                regulatory permissions, account
+                specifications and trading costs
+                before selecting a provider.
+
+              </p>
 
             </div>
 
-            <p className="mt-4 text-[12px] font-medium leading-7 text-slate-600">
-              {item.text}
-            </p>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
 
-          </article>
+              {[
+                {
+                  title: "Forex Broker Reviews",
+                  href: "/en/brokers",
+                  icon: "chart",
+                },
 
-        ))}
+                {
+                  title: "Compare Forex Brokers",
+                  href: "/en/compare",
+                  icon: "layers",
+                },
 
-      </div>
+                {
+                  title: "Lowest Spread Forex Brokers",
+                  href: "/en/lowest-spread-brokers",
+                  icon: "calculator",
+                },
 
-    </div>
+                {
+                  title: "Verify Broker Licences",
+                  href: "/en/licenses#license-search",
+                  icon: "shield",
+                },
+              ].map((item) => (
 
-  </div>
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="group flex min-h-[65px] min-w-0 items-center justify-between gap-3 rounded-[13px] border border-blue-100 bg-white p-3 text-[12px] font-black text-[#102747] shadow-sm transition hover:border-brand-300 hover:text-brand-600"
+                >
 
-</section>
+                  <span className="flex min-w-0 items-center gap-2">
 
+                    <SmallIcon
+                      name={item.icon}
+                      className="shrink-0 text-brand-600"
+                    />
 
-{/* =====================================================
-    INTERNAL LINKS
-====================================================== */}
-<section className="mx-auto w-full max-w-[1520px] px-4 py-5 sm:px-6 sm:py-7 lg:px-8 xl:px-10">
+                    {item.title}
 
-  {/* MOBILE — KEEP CURRENT DESIGN */}
-  <div className="rounded-[28px] border border-slate-200 bg-white p-5 shadow-[0_12px_32px_rgba(15,23,42,0.035)] lg:hidden">
+                  </span>
 
-    <span className="inline-flex rounded-full border border-brand-100 bg-brand-50 px-3 py-1 text-[10px] font-black text-brand-600">
-      Keep Learning
-    </span>
+                  <SmallIcon
+                    name="arrow"
+                    className="!h-4 !w-4 shrink-0 text-brand-600 transition-transform group-hover:translate-x-1"
+                  />
 
-    <h2 className="mt-3 text-[26px] font-black text-[#07111f]">
-      Tools and Guides to Use Next
-    </h2>
+                </Link>
 
-    <div className="mt-5 grid gap-3">
+              ))}
 
-      <Link
-        href="/en/strategies/price-action"
-        className="group rounded-[20px] border border-slate-200 bg-[#fbfdff] p-5 transition duration-300 hover:border-brand-200 hover:bg-brand-50/30"
-      >
-        <div className="text-[15px] font-black text-slate-900">
-          Price Action Trading Strategy
-        </div>
+            </div>
 
-        <p className="mt-2 text-[11px] font-medium leading-6 text-slate-600">
-          Learn how to read price structure, trends, support and resistance before making a trading decision.
-        </p>
-
-        <div className="mt-3 text-[10px] font-black text-brand-600">
-          Read the guide →
-        </div>
-      </Link>
-
-      <Link
-        href="/en/tools/risk-calculator"
-        className="group rounded-[20px] border border-slate-200 bg-[#fbfdff] p-5 transition duration-300 hover:border-brand-200 hover:bg-brand-50/30"
-      >
-        <div className="text-[15px] font-black text-slate-900">
-          Risk Calculator
-        </div>
-
-        <p className="mt-2 text-[11px] font-medium leading-6 text-slate-600">
-          Calculate your planned trade risk before deciding position size.
-        </p>
-
-        <div className="mt-3 text-[10px] font-black text-brand-600">
-          Open calculator →
-        </div>
-      </Link>
-
-      <Link
-        href="/en/learn-trading"
-        className="group rounded-[20px] border border-slate-200 bg-[#fbfdff] p-5 transition duration-300 hover:border-brand-200 hover:bg-brand-50/30"
-      >
-        <div className="text-[15px] font-black text-slate-900">
-          Learn Trading
-        </div>
-
-        <p className="mt-2 text-[11px] font-medium leading-6 text-slate-600">
-          Build from trading fundamentals into risk management, market mechanics and strategy.
-        </p>
-
-        <div className="mt-3 text-[10px] font-black text-brand-600">
-          Start learning →
-        </div>
-      </Link>
-
-    </div>
-
-  </div>
-
-  {/* DESKTOP — STRONG VERSION */}
-  <div className="hidden overflow-hidden rounded-[30px] border border-slate-200 bg-white shadow-[0_16px_44px_rgba(15,23,42,0.04)] lg:block">
-
-    <div className="border-b border-slate-100 bg-gradient-to-r from-[#f7fbff] via-white to-[#edf5ff] px-8 py-6">
-
-      <div className="flex items-end justify-between gap-8">
-
-        <div>
-
-          <span className="inline-flex rounded-full border border-brand-100 bg-white px-3 py-1 text-[10px] font-black text-brand-600 shadow-sm">
-            Keep Learning
-          </span>
-
-          <h2 className="mt-3 text-[34px] font-black text-[#07111f]">
-            Useful Trading Tools and Guides
-          </h2>
-
-          <p className="mt-2 max-w-[850px] text-[13px] font-semibold leading-7 text-slate-600">
-            Market hours tell you when activity is likely to occur. Price analysis, position sizing and risk management help you decide how — or whether — to trade it.
-          </p>
-
-        </div>
-
-        <span className="hidden text-[36px] xl:block">
-          📚
-        </span>
-
-      </div>
-
-    </div>
-
-    <div className="grid grid-cols-3 gap-4 p-6 xl:p-7">
-
-      <Link
-        href="/en/strategies/price-action"
-        className="group relative overflow-hidden rounded-[22px] border border-slate-200 bg-[#fbfdff] p-6 transition duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-[0_14px_32px_rgba(30,91,184,0.08)]"
-      >
-
-        <div className="absolute left-0 top-0 h-full w-[4px] bg-brand-500 opacity-0 transition group-hover:opacity-100" />
-
-        <span className="flex h-11 w-11 items-center justify-center rounded-[13px] bg-brand-50 text-[20px]">
-          📈
-        </span>
-
-        <h3 className="mt-4 text-[18px] font-black text-slate-900 group-hover:text-brand-600">
-          Price Action Trading Strategy
-        </h3>
-
-        <p className="mt-2 text-[12px] font-medium leading-7 text-slate-600">
-          Understand price action, trend structure, support and resistance instead of relying on session timing alone.
-        </p>
-
-        <div className="mt-5 inline-flex items-center gap-2 text-[11px] font-black text-brand-600">
-          Read the guide
-          <span>→</span>
-        </div>
-
-      </Link>
-
-      <Link
-        href="/en/tools/risk-calculator"
-        className="group relative overflow-hidden rounded-[22px] border border-slate-200 bg-[#fbfdff] p-6 transition duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-[0_14px_32px_rgba(30,91,184,0.08)]"
-      >
-
-        <div className="absolute left-0 top-0 h-full w-[4px] bg-brand-500 opacity-0 transition group-hover:opacity-100" />
-
-        <span className="flex h-11 w-11 items-center justify-center rounded-[13px] bg-brand-50 text-[20px]">
-          🛡️
-        </span>
-
-        <h3 className="mt-4 text-[18px] font-black text-slate-900 group-hover:text-brand-600">
-          Risk Calculator
-        </h3>
-
-        <p className="mt-2 text-[12px] font-medium leading-7 text-slate-600">
-          Set trade risk and position size before entry so fast market conditions do not create unintended exposure.
-        </p>
-
-        <div className="mt-5 inline-flex items-center gap-2 text-[11px] font-black text-brand-600">
-          Open calculator
-          <span>→</span>
-        </div>
-
-      </Link>
-
-      <Link
-        href="/en/learn-trading"
-        className="group relative overflow-hidden rounded-[22px] border border-slate-200 bg-[#fbfdff] p-6 transition duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-[0_14px_32px_rgba(30,91,184,0.08)]"
-      >
-
-        <div className="absolute left-0 top-0 h-full w-[4px] bg-brand-500 opacity-0 transition group-hover:opacity-100" />
-
-        <span className="flex h-11 w-11 items-center justify-center rounded-[13px] bg-brand-50 text-[20px]">
-          🎓
-        </span>
-
-        <h3 className="mt-4 text-[18px] font-black text-slate-900 group-hover:text-brand-600">
-          Learn Trading
-        </h3>
-
-        <p className="mt-2 text-[12px] font-medium leading-7 text-slate-600">
-          Move from understanding market hours into trading basics, margin, leverage and risk management in a structured path.
-        </p>
-
-        <div className="mt-5 inline-flex items-center gap-2 text-[11px] font-black text-brand-600">
-          Start learning
-          <span>→</span>
-        </div>
-
-      </Link>
-
-    </div>
-
-  </div>
-
-</section>
-
-      {/* FAQ */}
-      <section className="mx-auto w-full max-w-[1520px] px-4 pb-12 pt-5 sm:px-6 sm:pb-16 sm:pt-7 lg:px-8 xl:px-10">
-        <div className="w-full">
-          <div className="text-center">
-            <span className="inline-flex rounded-full border border-brand-100 bg-brand-50 px-3 py-1 text-[10px] font-black text-brand-600">
-              Frequently Asked Questions
-            </span>
-
-            <h2 className="mt-3 text-[28px] font-black leading-tight text-[#07111f] sm:text-[38px]">
-              Global Market Hours FAQ
-            </h2>
-
-            <p className="mx-auto mt-2 max-w-[720px] text-[12px] font-semibold leading-6 text-slate-500 sm:text-[13px]">
-              Clear answers about stock-market opening times, daylight-saving changes and forex trading sessions.
-            </p>
           </div>
 
-          <div className="mt-6 space-y-3">
+        </div>
+
+      </section>
+
+      {/* =====================================================
+          11 — RELATED ARTICLES
+      ====================================================== */}
+
+      <section className={`${containerClass} py-4 sm:py-6`}>
+
+        <div className={panelClass}>
+
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 bg-[#f8fbff] px-4 py-5 sm:px-6 sm:py-6">
+
+            <div>
+
+              <span className="text-[11px] font-black text-brand-600">
+
+                Broker Alarab Research & Guides
+
+              </span>
+
+              <h2 className={`mt-2 ${headingClass}`}>
+
+                Explore Related Market Research and Trading Guides
+
+              </h2>
+
+              <p className="mt-2 text-[12px] leading-6 text-slate-500">
+
+                Understand the relationship between
+                trading sessions, economic events,
+                market liquidity and price movements.
+
+              </p>
+
+            </div>
+
+            <Link
+              href="/en/articles"
+              className="inline-flex items-center gap-2 text-[12px] font-black text-brand-600 hover:underline"
+            >
+
+              View All Articles
+
+              <SmallIcon
+                name="arrow"
+                className="!h-4 !w-4"
+              />
+
+            </Link>
+
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 p-3 sm:grid-cols-2 sm:p-5 xl:grid-cols-4">
+
+            {relatedArticles.map((article) => (
+
+              <ResourceCard
+                key={article.href}
+                title={article.title}
+                description={article.description}
+                href={article.href}
+                icon={article.icon}
+                label={article.label}
+                action="Read Article"
+              />
+
+            ))}
+
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* =====================================================
+          12 — RELATED TRADING TOOLS
+      ====================================================== */}
+
+      <section className={`${containerClass} py-4 sm:py-6`}>
+
+        <div className={panelClass}>
+
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 bg-[#f8fbff] px-4 py-5 sm:px-6">
+
+            <div>
+
+              <span className="text-[11px] font-black text-brand-600">
+
+                Trading Resources
+
+              </span>
+
+              <h2 className={`mt-2 ${headingClass}`}>
+
+                Trading Tools to Manage Your Positions
+
+              </h2>
+
+            </div>
+
+            <Link
+              href="/en/tools"
+              className="inline-flex items-center gap-2 text-[12px] font-black text-brand-600 hover:underline"
+            >
+
+              Explore All Trading Tools
+
+              <SmallIcon
+                name="arrow"
+                className="!h-4 !w-4"
+              />
+
+            </Link>
+
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 p-3 sm:grid-cols-2 sm:p-5 xl:grid-cols-4">
+
+            {relatedTools.map((tool) => (
+
+              <ResourceCard
+                key={tool.href}
+                title={tool.title}
+                description={tool.description}
+                href={tool.href}
+                icon={tool.icon}
+                action="View Details"
+              />
+
+            ))}
+
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* =====================================================
+          13 — FREQUENTLY ASKED QUESTIONS
+      ====================================================== */}
+
+      <section
+        id="faq"
+        className={`${containerClass} scroll-mt-24 py-4 sm:py-6`}
+      >
+
+        <div className={panelClass}>
+
+          <SectionHeader
+            eyebrow="Frequently Asked Questions"
+            title="Forex Market Hours and Global Trading Sessions FAQ"
+            description="Answers to common questions about forex opening and closing times, international trading sessions, local time zones and daylight saving adjustments."
+          />
+
+          <div className="grid items-start gap-3 p-3 sm:p-5 lg:grid-cols-2">
+
             {faqItems.map((item) => (
+
               <details
                 key={item.question}
-                className="group overflow-hidden rounded-[20px] border border-slate-200 bg-white shadow-[0_6px_20px_rgba(15,23,42,0.035)]"
+                className="group min-w-0 overflow-hidden rounded-[14px] border border-slate-200 bg-[#fbfdff] transition hover:border-blue-200"
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-4 py-4.5 text-[13px] font-black text-slate-900 sm:px-6 sm:py-5 sm:text-[15px]">
-                  <span>{item.question}</span>
 
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-[15px] font-black text-brand-600 transition group-open:rotate-45">
-                    +
+                <summary className="flex min-h-[65px] cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-[13px] font-black leading-6 text-[#102747] [&::-webkit-details-marker]:hidden sm:text-[14px]">
+
+                  <span>
+
+                    {item.question}
+
                   </span>
+
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-[18px] font-bold text-brand-600 transition-transform group-open:rotate-45">
+
+                    +
+
+                  </span>
+
                 </summary>
 
-                <div className="border-t border-slate-100 px-4 py-4 text-[12px] font-medium leading-7 text-slate-600 sm:px-6 sm:py-5 sm:text-[13px]">
+                <div className="border-t border-slate-100 bg-white px-4 py-4 text-[12px] font-medium leading-[2] text-slate-600 sm:text-[13px]">
+
                   {item.answer}
+
                 </div>
+
               </details>
+
             ))}
+
           </div>
+
         </div>
+
       </section>
+
+      {/* =====================================================
+          14 — METHODOLOGY & OFFICIAL SOURCES
+      ====================================================== */}
+
+      <section className={`${containerClass} py-4 sm:py-6`}>
+
+        <div className={panelClass}>
+
+          <SectionHeader
+            eyebrow="Accuracy & Transparency"
+            title="Market Hours Calculation Methodology and Sources"
+            description="Understand how trading schedules, local time conversions and market countdowns are calculated, together with the official reference sources."
+          />
+
+          <div className="grid items-stretch gap-4 p-4 sm:p-5 lg:grid-cols-2 lg:p-6">
+
+            {/* ===============================================
+                METHODOLOGY — LEFT COLUMN
+            ================================================ */}
+
+            <div className="flex min-w-0 flex-col">
+
+              <div className="mb-3 flex items-center gap-2">
+
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-blue-100 bg-blue-50 text-brand-600">
+
+                  <SmallIcon
+                    name="clock"
+                    className="!h-4 !w-4"
+                  />
+
+                </span>
+
+                <h3 className="text-[16px] font-black text-[#102747]">
+
+                  How Does the Market Hours Tool Work?
+
+                </h3>
+
+              </div>
+
+              <div className="flex flex-1 flex-col gap-2">
+
+                {[
+                  {
+                    title: "Automatic Time Zone Detection",
+
+                    text:
+                      "The tool detects your browser's time zone automatically and supports manual country selection.",
+                  },
+
+                  {
+                    title: "Trading Schedule Conversion",
+
+                    text:
+                      "Each market schedule is converted using the relevant calendar date and time zone.",
+                  },
+
+                  {
+                    title: "Market Status Calculation",
+
+                    text:
+                      "The current time is compared with conventional weekly and daily trading schedules.",
+                  },
+
+                  {
+                    title: "Opening and Closing Countdowns",
+
+                    text:
+                      "Countdowns show the remaining time until the next scheduled opening or closing event.",
+                  },
+
+                  {
+                    title: "Daylight Saving Adjustments",
+
+                    text:
+                      "Seasonal clock changes are handled using the time zone data available in your browser.",
+                  },
+                ].map((item, index) => (
+
+                  <div
+                    key={item.title}
+                    className="flex min-w-0 flex-1 items-center gap-3 rounded-[12px] border border-slate-100 bg-[#f5f8fc] px-3 py-2.5"
+                  >
+
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-brand-100 bg-white text-[11px] font-black text-brand-600">
+
+                      {String(index + 1).padStart(2, "0")}
+
+                    </span>
+
+                    <div className="min-w-0 flex-1">
+
+                      <h4 className="text-[12px] font-black leading-6 text-[#102747]">
+
+                        {item.title}
+
+                      </h4>
+
+                      <p className="text-[11px] font-medium leading-6 text-slate-500">
+
+                        {item.text}
+
+                      </p>
+
+                    </div>
+
+                  </div>
+
+                ))}
+
+              </div>
+
+            </div>
+
+            {/* ===============================================
+                OFFICIAL SOURCES — RIGHT COLUMN
+            ================================================ */}
+
+            <div className="flex min-w-0 flex-col">
+
+              <div className="mb-3 flex items-center gap-2">
+
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-blue-100 bg-blue-50 text-brand-600">
+
+                  <SmallIcon
+                    name="book"
+                    className="!h-4 !w-4"
+                  />
+
+                </span>
+
+                <h3 className="text-[16px] font-black text-[#102747]">
+
+                  Official Sources and References
+
+                </h3>
+
+              </div>
+
+              <div className="flex flex-1 flex-col gap-1.5">
+
+                {sources.map((source) => (
+
+                  <a
+                    key={source.url}
+                    href={source.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex min-w-0 flex-1 items-center justify-between gap-3 rounded-[10px] border border-slate-200 bg-white px-3 py-1.5 transition hover:border-brand-300 hover:bg-[#f8fbff]"
+                  >
+
+                    <div className="min-w-0 flex-1">
+
+                      <div className="break-words text-left text-[11px] font-black leading-5 text-brand-600">
+
+                        {source.name}
+
+                      </div>
+
+                      <p className="text-[10px] leading-5 text-slate-500">
+
+                        {source.description}
+
+                      </p>
+
+                    </div>
+
+                    <span
+                      aria-hidden="true"
+                      className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-blue-50 text-[13px] font-bold text-brand-600 transition group-hover:bg-blue-100"
+                    >
+
+                      ↗
+
+                    </span>
+
+                  </a>
+
+                ))}
+
+              </div>
+
+            </div>
+
+          </div>
+
+          {/* TOOL LIMITATIONS */}
+
+          <div className="border-t border-amber-100 bg-amber-50/60 px-4 py-4 sm:px-6">
+
+            <h3 className="text-[12px] font-black text-amber-900">
+
+              Tool Limitations and Schedule Accuracy
+
+            </h3>
+
+            <p className="mt-2 text-[11px] font-medium leading-6 text-amber-900/80 sm:text-[12px]">
+
+              This tool calculates market status from
+              regular trading schedules and is not
+              connected directly to brokers or
+              stock exchanges. Public holiday calendars,
+              exceptional closures, early closing sessions
+              and unexpected trading interruptions
+              are not currently included.
+
+              Actual trading hours may vary by
+              broker and financial instrument.
+              Always confirm the relevant official
+              trading schedule before opening a position.
+
+            </p>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* =====================================================
+          15 — BOTTOM NAVIGATION
+      ====================================================== */}
+
+      <section className={`${containerClass} pb-8 pt-4 sm:pb-12`}>
+
+        <div className="flex flex-col gap-4 rounded-[20px] border border-slate-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+
+          <div>
+
+            <div className="text-[15px] font-black text-[#102747]">
+
+              Broker Alarab
+
+            </div>
+
+            <p className="mt-1 text-[11px] leading-6 text-slate-500">
+
+              Independent broker reviews, trading tools,
+              educational guides and financial market research.
+
+            </p>
+
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+
+            <Link
+              href="/en/learn-trading"
+              className="flex min-h-[42px] flex-1 items-center justify-center rounded-xl border border-slate-200 bg-white px-4 text-[12px] font-black text-[#102747] transition hover:bg-slate-50"
+            >
+
+              Learn Trading
+
+            </Link>
+
+            <a
+              href="#market-hours-tool"
+              className="flex min-h-[42px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-brand-600 px-4 text-[12px] font-black text-white transition hover:bg-brand-700"
+            >
+
+              Back to Market Hours
+
+              <SmallIcon
+                name="clock"
+                className="!h-4 !w-4"
+              />
+
+            </a>
+
+          </div>
+
+        </div>
+
+      </section>
+
     </main>
   );
 }
