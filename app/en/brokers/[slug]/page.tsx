@@ -5,6 +5,14 @@ import { notFound } from "next/navigation";
 import BrokerRelatedComparisons from "../../../components/BrokerRelatedComparisons";
 import BrokerTopAlternatives from "../../../components/BrokerTopAlternatives";
 
+type BrokerAdditionalFeature = {
+  id: string;
+  icon?: string | null;
+  title: string;
+  description: string;
+  availability?: string | null;
+  note?: string | null;
+};
 
 type Broker = {
   id: number;
@@ -106,6 +114,12 @@ type Broker = {
   regulation_summary_en: string | null;
   fund_protection_en: string | null;
   safety_factors_en: string | null;
+
+    additional_features_ar: BrokerAdditionalFeature[] | null;
+  additional_features_en: BrokerAdditionalFeature[] | null;
+
+  risk_warning_ar: string | null;
+  risk_warning_en: string | null;
 
   complaints: BrokerComplaint[] | null;
 };
@@ -2644,6 +2658,38 @@ const platformSummary = isNaga
     broker.platform_details_en ||
     null;
 
+// Additional broker products and features
+const allAdditionalFeatures = Array.isArray(
+  broker.additional_features_en
+)
+  ? broker.additional_features_en.filter(
+      (feature) =>
+        feature &&
+        typeof feature.title === "string" &&
+        feature.title.trim().length > 0 &&
+        typeof feature.description === "string" &&
+        feature.description.trim().length > 0
+    )
+  : [];
+
+// MT5 details belong to the existing platforms section.
+const mt5Feature = allAdditionalFeatures.find(
+  (feature) => feature.id === "metatrader-5"
+);
+
+// All remaining features appear in the additional section.
+const additionalFeatures = allAdditionalFeatures.filter(
+  (feature) => feature.id !== "metatrader-5"
+);
+
+const hasAdditionalFeatures =
+  additionalFeatures.length > 0;
+
+const riskWarning =
+  typeof broker.risk_warning_en === "string"
+    ? broker.risk_warning_en.trim()
+    : "";
+
 const regulationBodies = splitText(
   broker.regulation
 );
@@ -3156,9 +3202,18 @@ return (
           : []),
 
         {
-          label: "Platforms",
-          href: "#platforms",
-        },
+  label: "Platforms",
+  href: "#platforms",
+},
+
+...(hasAdditionalFeatures
+  ? [
+      {
+        label: "Products & Features",
+        href: "#additional-features",
+      },
+    ]
+  : []),
 
         {
           label: "Final Verdict",
@@ -3584,9 +3639,18 @@ return (
         : []),
 
       {
-        label: "Platforms",
-        href: "#platforms",
+  label: "Platforms",
+  href: "#platforms",
+},
+
+...(hasAdditionalFeatures
+  ? [
+      {
+        label: "Products & Features",
+        href: "#additional-features",
       },
+    ]
+  : []),
       {
         label: "Final Verdict",
         href: "#verdict",
@@ -5006,6 +5070,34 @@ className={`order-5 col-span-2 hidden min-w-0 items-start justify-between gap-4 
               </summary>
             </details>
 
+{/* Additional MetaTrader 5 information */}
+{mt5Feature && (
+  <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-left md:mt-5 md:p-5">
+    <h3 className="mb-2 text-sm font-extrabold text-slate-950 md:text-base">
+      {mt5Feature.title}
+    </h3>
+
+    <p className="text-sm leading-7 text-slate-700">
+      {mt5Feature.description}
+    </p>
+
+    {mt5Feature.availability?.trim() && (
+      <div className="mt-3 text-xs leading-6 text-slate-600 md:text-sm">
+        <strong className="text-brand-600">
+          Availability:
+        </strong>{" "}
+        {mt5Feature.availability}
+      </div>
+    )}
+
+    {mt5Feature.note?.trim() && (
+      <p className="mt-2 text-xs leading-6 text-slate-500">
+        {mt5Feature.note}
+      </p>
+    )}
+  </div>
+)}
+
             {/* Available Trading Tools */}
             {platformTools.length > 0 && (
               <div className="mt-4 border-t border-slate-100 pt-3 md:mt-5 md:pt-4">
@@ -5066,6 +5158,159 @@ className={`order-5 col-span-2 hidden min-w-0 items-start justify-between gap-4 
     );
   })()}
 </SectionCard>
+
+{/* Additional Products and Features */}
+{hasAdditionalFeatures && (
+  <SectionCard
+    id="additional-features"
+    title={`Additional Products & Features at ${broker.name_en || broker.name}`}
+    subtitle="Explore the additional products, trading tools and services offered by the broker, including their availability by region and regulatory entity."
+  >
+    <div dir="ltr" className="space-y-4 text-left">
+      {additionalFeatures.map((feature, index) => (
+        <article
+          key={`${feature.id || "feature"}-${index}`}
+          className="overflow-hidden rounded-2xl border border-slate-200 bg-white"
+        >
+          {/* Feature header */}
+          <div className="flex items-center gap-3 border-b border-slate-100 bg-slate-50/70 px-4 py-3.5 md:px-5 md:py-4">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brand-100 bg-white text-brand-600">
+              {feature.icon === "chart-no-axes-combined" ? (
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="h-5 w-5"
+                  aria-hidden="true"
+                >
+                  <path d="M3 3v18h18" />
+                  <path d="m7 15 4-4 4 3 5-7" />
+                </svg>
+              ) : feature.icon === "shield" ? (
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="h-5 w-5"
+                  aria-hidden="true"
+                >
+                  <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              ) : feature.icon === "sparkles" ? (
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="h-5 w-5"
+                  aria-hidden="true"
+                >
+                  <path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z" />
+                </svg>
+              ) : feature.icon === "chart-pie" ? (
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="h-5 w-5"
+                  aria-hidden="true"
+                >
+                  <path d="M21 12a9 9 0 1 1-9-9v9Z" />
+                  <path d="M15 3.5V9h5.5A9 9 0 0 0 15 3.5Z" />
+                </svg>
+              ) : feature.icon === "bot" ? (
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="h-5 w-5"
+                  aria-hidden="true"
+                >
+                  <rect
+                    x="4"
+                    y="7"
+                    width="16"
+                    height="13"
+                    rx="3"
+                  />
+                  <path d="M12 3v4M2 12v4M22 12v4M9 13v2M15 13v2" />
+                </svg>
+              ) : (
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="h-5 w-5"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 8h.01M12 11v5" />
+                </svg>
+              )}
+            </div>
+
+            <h3 className="min-w-0 text-[15px] font-extrabold leading-7 text-slate-950 md:text-lg">
+              {feature.title}
+            </h3>
+          </div>
+
+          {/* Feature content */}
+          <div className="space-y-3 p-4 md:space-y-4 md:p-5">
+            <p className="whitespace-pre-line break-words text-sm leading-8 text-slate-700 md:text-base">
+              {feature.description}
+            </p>
+
+            {/* Regional availability */}
+            {feature.availability?.trim() && (
+              <div className="rounded-xl border border-brand-100 bg-blue-50/50 px-3.5 py-2.5">
+                <p className="text-xs leading-6 text-slate-700 md:text-sm">
+                  <strong className="text-brand-600">
+                    Availability:
+                  </strong>{" "}
+                  {feature.availability}
+                </p>
+              </div>
+            )}
+
+            {/* Important product notes */}
+            {feature.note?.trim() && (
+              <div className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50/80 px-3.5 py-3">
+                <span
+                  aria-hidden="true"
+                  className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-slate-300 text-xs font-bold text-slate-500"
+                >
+                  i
+                </span>
+
+                <p className="min-w-0 whitespace-pre-line break-words text-xs leading-6 text-slate-600 md:text-[13px] md:leading-7">
+                  {feature.note}
+                </p>
+              </div>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </SectionCard>
+)}
 
 {/* Final Verdict */}
 <SectionCard title="Final Verdict" id="verdict">
@@ -5222,22 +5467,22 @@ className={`order-5 col-span-2 hidden min-w-0 items-start justify-between gap-4 
         )}
       </div>
 
-      {/* Capital.com ONLY - Short Risk Warning */}
-      {broker.slug === "capital-com" && (
-        <div
-          className="mt-3 rounded-xl border border-amber-200 bg-amber-50/60 px-4 py-3 text-left"
-        >
-          <p className="text-[12px] leading-6 text-slate-700 md:text-[13px]">
-            <strong className="text-amber-800">
-              Risk Warning:{" "}
-            </strong>
-            65%-89% of retail investor accounts lose money when trading
-            CFDs with Capital.com Group. You should consider whether
-            you understand how CFDs work and whether you can afford
-            to take the high risk of losing your money.
-          </p>
-        </div>
-      )}
+      {/* Broker Specific Risk Warning */}
+{(riskWarning || broker.slug === "capital-com") && (
+  <div
+    dir="ltr"
+    className="mt-3 rounded-xl border border-amber-200 bg-amber-50/60 px-4 py-3 text-left"
+  >
+    <p className="whitespace-pre-line break-words text-[12px] leading-6 text-slate-700 md:text-[13px]">
+      <strong className="text-amber-800">
+        Risk Warning:{" "}
+      </strong>
+
+      {riskWarning ||
+        "65%-89% of retail investor accounts lose money when trading CFDs with Capital.com Group. You should consider whether you understand how CFDs work and whether you can afford to take the high risk of losing your money."}
+    </p>
+  </div>
+)}
 
     </div>
 
@@ -5387,22 +5632,20 @@ className={`order-5 col-span-2 hidden min-w-0 items-start justify-between gap-4 
 </div>
 
 
-{/* Capital.com ONLY - Long Risk Warning */}
-{broker.slug === "capital-com" && (
+{/* Broker Specific Long Risk Warning */}
+{(riskWarning || broker.slug === "capital-com") && (
   <div
+    dir="ltr"
     className="mt-4 rounded-xl border border-amber-200 bg-amber-50/50 px-4 py-4 text-left md:px-5"
   >
     <h2 className="mb-2 text-sm font-extrabold text-amber-900">
-      Capital.com Risk Warning
+      <bdi>{broker.name_en || broker.name}</bdi>{" "}
+      Risk Warning
     </h2>
 
-    <p className="text-[13px] leading-7 text-slate-700 md:text-sm">
-      CFDs are complex instruments and come with a high risk of losing
-      money rapidly due to leverage. Depending on the company, between
-      65%-89% of retail investor accounts lose money when trading CFDs
-      with Capital.com Group. You should consider whether you
-      understand how CFDs work and whether you can afford to take the
-      high risk of losing your money.
+    <p className="whitespace-pre-line break-words text-[13px] leading-7 text-slate-700 md:text-sm">
+      {riskWarning ||
+        "CFDs are complex instruments and come with a high risk of losing money rapidly due to leverage. Depending on the company, between 65%-89% of retail investor accounts lose money when trading CFDs with Capital.com Group. You should consider whether you understand how CFDs work and whether you can afford to take the high risk of losing your money."}
     </p>
   </div>
 )}
