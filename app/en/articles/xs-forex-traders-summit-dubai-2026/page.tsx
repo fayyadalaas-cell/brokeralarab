@@ -35,13 +35,13 @@ const HERO_IMAGE = "/articles/DSC08091.jpg";
 
 const ARTICLE = {
   title:
-    "XS.com Wins Three Awards at Forex Traders Summit Dubai 2026",
+  "XS.com Wins Three Awards at Dubai Forex Summit 2026",
 
-  seoTitle:
-    "XS.com Wins Three Awards at Forex Traders Summit Dubai 2026",
+seoTitle:
+  "XS.com Wins Three Awards at Dubai Forex Summit 2026",
 
-  shortTitle:
-    "XS.com Wins Three Awards in Dubai",
+shortTitle:
+  "XS.com Wins Three Awards in Dubai",
 
   description:
     "XS.com received three awards at Forex Traders Summit Dubai 2026, including Most Trusted Global Brand, during the event organised by Smart Vision on November 24–25.",
@@ -597,7 +597,7 @@ const officialStatements = [
     initials: "XS",
 
     summary:
-      "Hammad described the three awards as recognition of the company's global and regional brand presence. He highlighted the contribution of employees, clients and business partners, while reaffirming the company's intention to continue investing in its services.",
+      "We are extremely proud to have received these three prestigious awards at Forex Traders Summit Dubai 2026. What makes this achievement particularly special is that it reflects XS.com from three different perspectives: the trust associated with our global brand, our popularity across the Middle East and North Africa, and the preference for our services in Asia. Each award holds significant value in its own right, and receiving all three together is a great honour. This achievement is attributed to our exceptional team, our clients and our partners, who continue to place their trust in us. We will continue investing in the areas that matter most to them and working to ensure that our services consistently meet their expectations.",
 
     color: "#139e83",
 
@@ -614,7 +614,7 @@ const officialStatements = [
     initials: "SV",
 
     summary:
-      "The chairman of Smart Vision highlighted the significance of receiving recognition across global, regional and Asian award categories at a single event. He also congratulated the XS.com team on its three awards.",
+      "We are delighted to recognise XS.com with three prestigious awards at Forex Traders Summit Dubai 2026. Receiving recognition across global, regional and Asian award categories during the same event is a notable achievement that reflects the company's position within the international brokerage industry. We congratulate the XS.com team on these well-deserved awards and look forward to its continued contribution to the development of the trading industry.",
 
     color: "#176ac8",
 
@@ -668,7 +668,7 @@ function OfficialStatements() {
 
             <div className="mb-3 text-[11px] font-black text-[#176ac8]">
 
-              Statement Summary
+              Official Statement
 
             </div>
 
@@ -686,8 +686,9 @@ function OfficialStatements() {
 
       <p className="text-center text-[11px] leading-6 text-slate-500">
 
-        Paraphrased summaries of statements included
-        in the press release issued by XS.com.
+        Statements translated from the Arabic press
+release provided by XS.com, with minor
+editorial adjustments for clarity.
 
       </p>
 
@@ -1276,43 +1277,67 @@ export default async function XSForexTradersSummitDubai2026PageEN() {
         />
       }
 
-      introduction={
+            introduction={
 
         <>
 
           <Paragraph>
 
-            International multi-asset broker{" "}
+            International multi-asset financial
+            services and fintech group{" "}
 
             <Link
               href={LINKS.broker}
               className="font-bold text-[#176ac8] hover:underline"
             >
-
               XS.com
-
             </Link>
 
-            {" "}has announced that it received three
-            awards at Forex Traders Summit Dubai 2026,
-            held on November 24 and 25 at Festival
+            {" "}has announced that it received
+            three awards at Forex Traders Summit
+            Dubai 2026, organised by Smart Vision
+            on November 24 and 25 at Festival
             Arena Dubai in the United Arab Emirates.
 
           </Paragraph>
 
           <Paragraph>
 
-            Organised by Smart Vision, the event
-            concluded with an awards ceremony
-            recognising companies across multiple
-            categories within the financial services
-            and online trading industry.
+            The summit concluded with an official
+            awards ceremony during which XS.com
+            was named Most Trusted Global Brand,
+            alongside receiving the Most Popular
+            Broker in MENA and Preferred Broker
+            in Asia awards, adding three new
+            industry recognitions to its portfolio
+            of international achievements.
 
-            According to the company&apos;s announcement
-            provided on November 30, 2026, XS.com
-            received recognition across global, Middle
-            Eastern, North African and Asian award
-            categories.
+          </Paragraph>
+
+          <Paragraph>
+
+            According to the company&apos;s press
+            release provided on November 30, 2026,
+            the event also offered opportunities
+            for XS.com representatives to engage
+            with financial services professionals,
+            industry leaders and business partners,
+            while discussing technological
+            developments and potential cooperation
+            across international trading markets.
+
+          </Paragraph>
+
+          <Paragraph>
+
+            In this report, Broker Alarab examines
+            the three awards, the company&apos;s
+            participation in the Dubai summit,
+            statements from its management and the
+            event organiser, and the broader
+            significance of international financial
+            exhibitions within the global brokerage
+            industry.
 
           </Paragraph>
 
@@ -1322,7 +1347,7 @@ export default async function XSForexTradersSummitDubai2026PageEN() {
 
     >
 
-      {/* =====================================================
+            {/* =====================================================
           SECTION 1
           XS AWARDS
       ====================================================== */}
@@ -1339,31 +1364,171 @@ export default async function XSForexTradersSummitDubai2026PageEN() {
 
         <Paragraph>
 
-          XS.com received three awards during the
-          closing ceremony of Forex Traders Summit
-          Dubai 2026.
+          The closing ceremony of Forex Traders
+          Summit Dubai 2026 saw XS.com receive
+          three awards across distinct categories,
+          recognising its international brand
+          presence, position within the Middle
+          East and North African region, and
+          presence across Asian financial markets.
 
-          The awards covered the company&apos;s global
-          brand recognition and its presence across
-          regional and Asian financial markets.
+          According to the company&apos;s announcement,
+          the triple recognition represented one
+          of the highlights of its participation
+          in the two-day financial exhibition.
 
         </Paragraph>
 
         <XSAwardsShowcase />
 
+        <SubHeading>
+
+          Most Trusted Global Brand
+
+        </SubHeading>
+
         <Paragraph>
 
-          The awards were announced as part of the
-          company&apos;s post-event press release,
-          which also highlighted its meetings with
-          industry professionals and business partners
-          during the two-day exhibition.
+          XS.com received the Most Trusted Global
+          Brand award, presented by the event
+          organiser within a category recognising
+          international brands operating in the
+          financial services and online trading
+          industries.
 
         </Paragraph>
 
+        <Paragraph>
+
+          In its press release, the company
+          described the award as recognition of
+          its efforts in reliability, transparency
+          and adherence to professional standards,
+          forming part of its broader strategy
+          to strengthen its brand presence across
+          international financial markets.
+
+        </Paragraph>
+
+        <Paragraph>
+
+          For international brokerage companies,
+          maintaining a consistent brand identity
+          across multiple jurisdictions involves
+          addressing different regulatory
+          requirements, client expectations and
+          operational challenges.
+
+        </Paragraph>
+
+        <SubHeading>
+
+          Most Popular Broker in MENA
+
+        </SubHeading>
+
+        <Paragraph>
+
+          XS.com also received the Most Popular
+          Broker in MENA award, recognising its
+          presence within the Middle East and
+          North Africa, a region that represents
+          an important market for many international
+          financial services and brokerage companies.
+
+        </Paragraph>
+
+        <Paragraph>
+
+          According to XS.com, this recognition
+          highlights its established relationships
+          with regional trading communities,
+          clients and business partners.
+
+          Participation in financial exhibitions
+          and industry conferences provides
+          international brokers with opportunities
+          to maintain direct engagement with these
+          communities.
+
+        </Paragraph>
+
+        <Paragraph>
+
+          Regional brokerage services may involve
+          localised customer support, language
+          accessibility, suitable payment methods
+          and trading conditions adapted to
+          individual markets, subject to applicable
+          regulatory requirements.
+
+        </Paragraph>
+
+        <SubHeading>
+
+          Preferred Broker in Asia
+
+        </SubHeading>
+
+        <Paragraph>
+
+          The third award received by XS.com
+          was Preferred Broker in Asia, completing
+          a series of recognitions covering three
+          distinct geographical categories during
+          the same financial industry event.
+
+        </Paragraph>
+
+        <Paragraph>
+
+          The company stated that the award
+          reflects its growing presence within
+          Asian markets and supports its broader
+          objectives of developing services,
+          expanding strategic partnerships and
+          exploring additional international
+          business opportunities.
+
+        </Paragraph>
+
+        <Paragraph>
+
+          Asian financial markets encompass
+          diverse regulatory environments,
+          trading communities and technological
+          ecosystems, requiring international
+          financial services providers to consider
+          the specific characteristics of each
+          market in which they operate.
+
+        </Paragraph>
+
+        <Note
+
+          title="Understanding Forex Broker Industry Awards"
+
+          tone="blue"
+
+        >
+
+          These awards represent recognition
+          presented by the event organiser.
+          They should not be interpreted as
+          independent verification of a broker&apos;s
+          financial security, regulatory status
+          or suitability for individual investors.
+
+          Traders should always verify the relevant
+          legal entity, financial licences and
+          applicable trading conditions before
+          selecting a brokerage provider.
+
+        </Note>
+
       </ArticleSection>
 
-      {/* =====================================================
+            {/* =====================================================
           SECTION 2
           XS PARTICIPATION
       ====================================================== */}
@@ -1380,29 +1545,32 @@ export default async function XSForexTradersSummitDubai2026PageEN() {
 
         <Paragraph>
 
-          During the summit, representatives of
-          XS.com met with financial services
-          professionals, industry participants and
-          business partners to discuss developments
-          across the international trading industry.
+          The participation of XS.com at Forex
+          Traders Summit Dubai 2026 extended
+          beyond the awards ceremony, encompassing
+          meetings and discussions with financial
+          services professionals, industry leaders,
+          brokerage representatives and business
+          partners from different markets.
 
         </Paragraph>
 
         <Paragraph>
 
-          According to the company&apos;s statement,
-          the exhibition also provided an opportunity
-          to present its multi-asset trading services,
-          technology infrastructure and institutional
-          capabilities, while exploring potential
-          business partnerships across international
-          markets.
+          According to the company&apos;s press
+          release, the exhibition provided an
+          opportunity to exchange perspectives
+          on developments within the global
+          trading industry, while presenting
+          its multi-asset trading solutions,
+          institutional infrastructure and
+          financial technology capabilities.
 
         </Paragraph>
 
         <SubHeading>
 
-          Key Areas of Participation
+          Key Areas of XS.com Participation
 
         </SubHeading>
 
@@ -1410,19 +1578,115 @@ export default async function XSForexTradersSummitDubai2026PageEN() {
 
           items={[
 
-            "Engagement with international financial services professionals.",
+            "Presentation of the company's multi-asset trading solutions.",
 
-            "Presentation of multi-asset trading solutions.",
+            "Introduction to its trading technology and institutional infrastructure.",
 
             "Discussions surrounding technological developments in online brokerage.",
 
-            "Exploration of regional and international business partnerships.",
+            "Engagement with traders and financial services professionals across regional and international markets.",
 
-            "Participation in the event's closing awards ceremony.",
+            "Exploration of commercial cooperation and strategic business partnerships.",
+
+            "Identification of evolving client requirements across international trading markets.",
+
+            "Participation in the official awards ceremony at the conclusion of the summit.",
 
           ]}
 
         />
+
+        <SubHeading>
+
+          Financial Technology and the Evolution of Trading Services
+
+        </SubHeading>
+
+        <Paragraph>
+
+          The company&apos;s participation comes
+          at a time when the international
+          brokerage industry continues to
+          experience technological developments,
+          particularly in areas such as electronic
+          trading infrastructure, liquidity
+          provision, platform performance and
+          access to financial markets.
+
+        </Paragraph>
+
+        <Paragraph>
+
+          Traders increasingly consider a range
+          of factors when selecting a brokerage
+          provider, including execution quality,
+          transaction costs, platform stability,
+          available financial instruments and
+          customer support.
+
+          These factors remain important areas
+          of competition within the international
+          online trading industry.
+
+        </Paragraph>
+
+        <Paragraph>
+
+          In its announcement, XS.com stated
+          that it continues to focus on developing
+          its trading environment by combining
+          financial technology, institutional
+          liquidity, trading conditions and
+          professional customer support.
+
+          These statements reflect the company&apos;s
+          stated approach to developing its
+          financial services and trading
+          infrastructure.
+
+        </Paragraph>
+
+        <SubHeading>
+
+          Strengthening Regional and International Partnerships
+
+        </SubHeading>
+
+        <Paragraph>
+
+          Forex Traders Summit Dubai 2026 also
+          provided XS.com with an opportunity
+          to engage with regional financial
+          market participants and explore
+          potential cooperation with institutions,
+          industry professionals and business
+          partners.
+
+        </Paragraph>
+
+        <Paragraph>
+
+          International financial exhibitions
+          provide a setting in which brokerage
+          companies can exchange market insights,
+          discuss emerging client requirements
+          and identify potential opportunities
+          for commercial and technological
+          collaboration.
+
+        </Paragraph>
+
+        <Paragraph>
+
+          According to XS.com, participation
+          in these events forms part of its
+          broader efforts to develop its services,
+          expand strategic partnerships and
+          explore new international opportunities,
+          while responding to the evolving needs
+          of traders across global financial markets.
+
+        </Paragraph>
 
       </ArticleSection>
 
@@ -1528,99 +1792,339 @@ export default async function XSForexTradersSummitDubai2026PageEN() {
 
       </ArticleSection>
 
-      {/* =====================================================
+            {/* =====================================================
           SECTION 5
-          ABOUT XS AND BROKER REVIEW
+          ABOUT XS AND EDITORIAL ANALYSIS
       ====================================================== */}
 
       <ArticleSection
 
         id="about-xs"
 
-        eyebrow="About the Broker"
+        eyebrow="Company Profile and Editorial Analysis"
 
-        title="About XS.com and Independent Broker Review"
+        title="About XS.com and the Significance of Its International Industry Presence"
 
       >
 
         <Paragraph>
 
           XS.com is an international multi-asset
-          brokerage group offering access to a
-          range of financial markets, including
-          currencies, precious metals, indices,
-          equities, energy and other instruments.
+          brokerage and financial technology
+          group providing trading-related
+          services across a range of financial
+          markets.
 
-          Product availability depends on the
-          legal entity providing the service and
-          the client&apos;s country of residence.
+          According to the corporate information
+          included in its press release, the
+          group was established in Australia
+          in 2010 and has since developed its
+          presence within the international
+          financial services, fintech and
+          online trading industries.
 
         </Paragraph>
+
+        <Paragraph>
+
+          The group provides services to traders,
+          investors, financial institutions
+          and brokerage companies, with access
+          to various financial instruments and
+          markets depending on the relevant
+          legal entity, regulatory framework
+          and geographical location of the client.
+
+        </Paragraph>
+
+        <SubHeading>
+
+          Financial Markets and Trading Instruments Available at XS.com
+
+        </SubHeading>
+
+        <ArticleList
+
+          items={[
+
+            "Foreign exchange markets (Forex).",
+
+            "Precious metals, including gold and silver.",
+
+            "International stock market indices.",
+
+            "Equities and equity-related financial instruments.",
+
+            "Energy markets, including oil and natural gas.",
+
+            "Commodity-related trading instruments.",
+
+            "Cryptocurrency-related instruments, where available.",
+
+          ]}
+
+        />
+
+        <Paragraph>
+
+          The availability of financial instruments,
+          trading accounts, leverage and other
+          trading conditions may vary depending
+          on the country of residence and the
+          legal entity responsible for providing
+          brokerage services.
+
+          Traders should therefore review the
+          specific terms applicable to their
+          accounts rather than assume that all
+          products and services are available
+          globally under identical conditions.
+
+        </Paragraph>
+
+        <SubHeading>
+
+          What Does the Triple Recognition Mean for XS.com?
+
+        </SubHeading>
+
+        <Paragraph>
+
+          From Broker Alarab&apos;s editorial
+          perspective, receiving awards across
+          three distinct geographical categories
+          during a single international financial
+          event provides an opportunity to
+          examine the company&apos;s brand
+          positioning and its strategy for
+          engaging with different markets.
+
+        </Paragraph>
+
+        <Paragraph>
+
+          The global brand award relates to
+          the company&apos;s international
+          positioning, while the Middle East
+          and North Africa award focuses on
+          its regional presence.
+
+          The Asian award adds a further
+          geographical dimension to the
+          recognition received during the
+          Dubai summit.
+
+        </Paragraph>
+
+        <Paragraph>
+
+          The Middle East and North African
+          region remains an important area
+          of competition among international
+          brokerage companies seeking to
+          develop services that address local
+          client requirements.
+
+          These requirements may include
+          multilingual customer support,
+          accessible payment methods,
+          transparent trading conditions and
+          effective communication with regional
+          trading communities.
+
+        </Paragraph>
+
+        <Paragraph>
+
+          However, the performance and suitability
+          of a financial services provider
+          should not be assessed solely on the
+          basis of industry awards, marketing
+          activities or participation in
+          international exhibitions.
+
+        </Paragraph>
+
+        <Paragraph>
+
+          A comprehensive broker evaluation
+          should also consider financial
+          regulation, the legal entity providing
+          services, trading costs, execution
+          quality, transparency of account
+          conditions, payment procedures and
+          customer support.
+
+          Industry recognition can provide
+          additional context regarding a
+          company&apos;s activities, but it
+          does not replace these fundamental
+          evaluation criteria.
+
+        </Paragraph>
+
+        <SubHeading>
+
+          About Smart Vision — The Event Organiser
+
+        </SubHeading>
+
+        <Paragraph>
+
+          Smart Vision is a company specialising
+          in financial exhibitions, international
+          conferences, professional training and
+          skills development programmes related
+          to domestic and global financial markets.
+
+        </Paragraph>
+
+        <Paragraph>
+
+          Its activities bring together financial
+          services providers, brokerage companies,
+          technology providers and market
+          professionals, providing opportunities
+          for industry networking, knowledge
+          exchange and discussions surrounding
+          developments within the financial sector.
+
+        </Paragraph>
+
+        <Paragraph>
+
+          Readers interested in learning more
+          about the exhibition, its venue and
+          organiser can visit our dedicated
+          listing for{" "}
+
+          <Link
+            href={LINKS.event}
+            className="font-bold text-[#176ac8] hover:underline"
+          >
+            Forex Traders Expo &amp; Summit Dubai 2026
+          </Link>
+
+          {" "}within the Broker Alarab international
+          financial events directory.
+
+        </Paragraph>
+
+        <SubHeading>
+
+          The Role of International Forex Exhibitions
+
+        </SubHeading>
+
+        <Paragraph>
+
+          Financial exhibitions and trading
+          conferences offer brokerage companies
+          opportunities to present their services,
+          discuss technological developments
+          and maintain relationships with
+          industry participants.
+
+          For traders and financial market
+          professionals, these events can also
+          provide exposure to different service
+          providers, trading technologies and
+          developments within the industry.
+
+        </Paragraph>
+
+        <Paragraph>
+
+          Broker Alarab maintains a dedicated{" "}
+
+          <Link
+            href={LINKS.events}
+            className="font-bold text-[#176ac8] hover:underline"
+          >
+            international forex exhibitions and conferences directory
+          </Link>
+
+          {" "}covering financial industry events
+          across multiple countries and regions.
+
+        </Paragraph>
+
+        <SubHeading>
+
+          XS.com Independent Broker Review
+
+        </SubHeading>
 
         <Paragraph>
 
           Broker Alarab provides an independent
-          review of XS.com covering its financial
-          licences, trading account types,
-          platforms, trading conditions, fees
-          and available payment methods.
+          evaluation of XS.com covering the
+          principal factors that traders may
+          consider when assessing a brokerage
+          provider.
+
+          The review includes financial regulation,
+          legal entities, available trading
+          accounts, trading platforms, spreads,
+          commissions, deposit and withdrawal
+          methods, and customer support.
 
         </Paragraph>
 
-        <Note
-          title="Industry Awards and Independent Broker Ratings"
-          tone="blue"
-        >
-
-          The awards mentioned in this article
-          were presented by the event organiser.
-
-          Industry awards should not be interpreted
-          as proof of regulatory authorisation,
-          financial security or suitability for
-          individual traders.
-
-          Receiving an award does not automatically
-          change a broker&apos;s independent rating
-          on Broker Alarab.
-
-        </Note>
-
         <Paragraph>
 
-          International traders should verify the
-          regulatory status of the specific legal
-          entity offering services in their country
-          before opening an account.
-
-          Our{" "}
+          Traders seeking to verify the regulatory
+          status of a brokerage company can
+          also use our{" "}
 
           <Link
             href={LINKS.licenses}
             className="font-bold text-[#176ac8] hover:underline"
           >
-
             forex broker licence verification tool
-
           </Link>
 
-          {" "}and{" "}
+          {" "}or explore our{" "}
 
           <Link
             href={LINKS.compare}
             className="font-bold text-[#176ac8] hover:underline"
           >
-
             independent forex broker comparisons
-
           </Link>
 
-          {" "}provide additional resources for evaluating
-          available brokerage services.
+          {" "}to evaluate differences in account
+          conditions, financial regulation,
+          available services and trading costs.
 
         </Paragraph>
 
         <XSBrokerReviewCard broker={broker} />
+
+        <Note
+
+          title="Trading Risk Warning"
+
+          tone="amber"
+
+        >
+
+          Trading leveraged financial products,
+          including contracts for difference
+          (CFDs), involves a high level of risk
+          and may result in the loss of your
+          entire invested capital.
+
+          These products may not be suitable
+          for all traders or investors.
+          Before opening a trading account,
+          individuals should ensure that they
+          understand the associated risks,
+          applicable trading conditions and
+          regulatory protections provided by
+          the relevant legal entity.
+
+        </Note>
 
       </ArticleSection>
 
