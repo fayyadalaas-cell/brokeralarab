@@ -3594,7 +3594,7 @@ function RelatedSilverResearch() {
       href: LINKS.fedGold,
 
       image:
-        "/articles/gold-reaction-fed-decisions.webp",
+        "/articles/gold-fed-decisions-hero.webp",
     },
     {
       title:
@@ -3606,7 +3606,7 @@ function RelatedSilverResearch() {
       href: LINKS.goldCrashes,
 
       image:
-        "/articles/gold-price-crashes-history.webp",
+        "/articles/gold-crashes-hero-updated.webp",
     },
   ];
 
