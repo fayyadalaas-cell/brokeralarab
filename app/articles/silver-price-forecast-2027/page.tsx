@@ -1392,33 +1392,33 @@ function BankAnalysisCards() {
           className="overflow-hidden rounded-[15px] border border-[#dce6ef] bg-white"
         >
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e3eaf1] bg-[#f1f5f9] p-4 sm:p-5">
+          <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-2.5 border-b border-[#e3eaf1] bg-[#f1f5f9] p-3 sm:flex sm:flex-wrap sm:justify-between sm:gap-3 sm:p-5">
 
-            <div>
+            <div className="min-w-0">
 
               <h3
                 dir="ltr"
-                className="text-[17px] font-black text-[#102747] sm:text-[21px]"
+                className="!m-0 text-right text-[14px] font-black leading-6 text-[#102747] sm:text-[21px]"
               >
                 {bank.name}
               </h3>
 
-              <div className="mt-1 text-[10px] font-bold text-slate-500">
+              <div className="mt-1 text-[10px] font-bold leading-5 text-slate-500">
                 {bank.country} | {bank.date}
               </div>
 
             </div>
 
-            <div className="rounded-lg border border-blue-100 bg-white px-4 py-3 text-center">
+            <div className="flex min-h-[85px] min-w-0 flex-col items-center justify-center rounded-lg border border-blue-100 bg-white px-2 py-3 text-center sm:min-h-0 sm:px-4">
 
               <div
                 dir="ltr"
-                className="text-[23px] font-black text-[#176ac8]"
+                className="whitespace-nowrap text-[19px] font-black text-[#176ac8] sm:text-[23px]"
               >
                 {bank.target}
               </div>
 
-              <div className="mt-1 text-[10px] font-bold text-slate-500">
+              <div className="mt-1 text-[10px] font-bold leading-5 text-slate-500">
                 {bank.period}
               </div>
 
@@ -2804,44 +2804,48 @@ function GulfSilverCountryCards() {
               src={`https://flagcdn.com/${market.code === "SAR" ? "sa" : "ae"}.svg`}
               alt={`علم ${market.country}`}
               loading="lazy"
-              className="!m-0 !h-8 !w-12 rounded-sm object-cover"
+              className="!m-0 !h-8 !w-12 shrink-0 rounded-sm object-cover"
             />
 
             <h3 className="text-[15px] font-black text-[#102747]">
-  توقعات الفضة في {market.country} 2027
-</h3>
+              توقعات الفضة في {market.country} 2027
+            </h3>
 
           </div>
 
-          <div className="space-y-3 p-4">
+          <div className="space-y-2.5 p-3 sm:space-y-3 sm:p-4">
 
             {[60, 70, 80].map((target) => (
 
               <div
                 key={target}
-                className="flex items-center justify-between gap-3 rounded-lg border border-slate-100 bg-[#f8fafc] p-3"
+                className="grid grid-cols-2 items-stretch gap-0 rounded-lg border border-slate-100 bg-[#f8fafc] p-3 sm:flex sm:items-center sm:justify-between sm:gap-3"
               >
 
-                <div>
+                {/* GLOBAL SILVER PRICE */}
+
+                <div className="flex min-w-0 flex-col items-center justify-center border-l border-[#dce6ef] pl-2 text-center sm:block sm:border-0 sm:pl-0 sm:text-right">
 
                   <div
                     dir="ltr"
-                    className="text-[12px] font-black text-[#102747]"
+                    className="text-[23px] font-black leading-8 tabular-nums text-[#102747] sm:text-[12px]"
                   >
                     {formatUSD(target, 0)}
                   </div>
 
-                  <div className="mt-1 text-[10px] text-slate-500">
+                  <div className="mt-1 text-[11px] font-medium leading-5 text-slate-600 sm:text-[10px] sm:font-normal sm:text-slate-500">
                     سعر الأونصة العالمي
                   </div>
 
                 </div>
 
-                <div className="text-left">
+                {/* LOCAL SILVER PRICE */}
+
+                <div className="flex min-w-0 flex-col items-center justify-center pr-2 text-center sm:block sm:pr-0 sm:text-left">
 
                   <div
                     dir="ltr"
-                    className="text-[17px] font-black text-[#176ac8]"
+                    className="text-[23px] font-black leading-8 tabular-nums text-[#176ac8] sm:text-[17px]"
                   >
                     {formatNumber(
                       calculateSilverKilo(
@@ -2853,7 +2857,7 @@ function GulfSilverCountryCards() {
                     )}
                   </div>
 
-                  <div className="mt-1 text-[10px] text-slate-500">
+                  <div className="mt-1 text-[11px] font-medium leading-5 text-slate-600 sm:text-[10px] sm:font-normal sm:text-slate-500">
                     {market.currency} / كيلو 999
                   </div>
 
@@ -3085,23 +3089,163 @@ function SilverBrokerShowcase({
   return (
     <aside className="!my-8 overflow-hidden rounded-[18px] border border-[#dce6ef] bg-white">
 
-      <div className="bg-gradient-to-l from-[#102747] to-[#3a526a] px-4 py-5 text-white sm:px-6">
+      {/* SECTION HEADER */}
+
+      <div className="bg-gradient-to-l from-[#102747] to-[#3a526a] px-4 py-4 text-white sm:px-6 sm:py-5">
 
         <span className="text-[11px] font-black text-slate-300">
           دليل شركات تداول المعادن
         </span>
 
-        <h3 className="mt-2 text-[19px] font-black leading-9 sm:text-[25px]">
+        <h3 className="mt-2 text-[17px] font-black leading-8 sm:text-[25px] sm:leading-9">
           شركات تداول الفضة XAGUSD
         </h3>
 
-        <p className="mt-2 text-[12px] leading-7 text-slate-200 sm:text-[13px]">
+        <p className="mt-2 text-[11px] leading-6 text-slate-200 sm:text-[13px] sm:leading-7">
           قارن الحسابات والتراخيص وتكاليف تداول الفضة قبل اختيار الوسيط المناسب.
         </p>
 
       </div>
 
-      <div className="grid grid-cols-2 items-stretch gap-2.5 bg-[#f5f8fc] p-3 lg:grid-cols-4 lg:gap-3 lg:p-4">
+      {/* ==========================================
+    MOBILE BROKER CARDS
+    MOBILE ONLY
+========================================== */}
+
+<div className="space-y-2 bg-[#f5f8fc] p-2 sm:hidden">
+
+  {brokers.map((broker) => {
+
+    const name =
+      broker.name_en ||
+      broker.name ||
+      broker.slug;
+
+    const accountUrl =
+      getSafeAccountUrl(
+        broker.real_account_url
+      );
+
+    return (
+
+      <div
+        key={broker.slug}
+        className="overflow-hidden rounded-[12px] border border-[#dce6ef] bg-white p-2.5 shadow-sm"
+      >
+
+        {/* LOGO AND RATING */}
+
+        <div className="flex items-center justify-between gap-2">
+
+          <Link
+            href={`/brokers/${broker.slug}`}
+            className="flex h-[78px] min-w-0 flex-1 items-center justify-center overflow-hidden"
+          >
+
+            {broker.logo ? (
+
+              <div className="relative flex h-[78px] w-full items-center justify-center">
+
+                <img
+                  src={broker.logo}
+                  alt={`شعار شركة ${name}`}
+                  loading="lazy"
+                  className="!m-0 !block !h-[74px] !w-[165px] !max-w-full !rounded-none object-contain"
+                  style={{
+                    transform:
+                      broker.slug === "oneroyal"
+                        ? "scale(1.20)"
+                        : "scale(1.85)",
+                  }}
+                />
+
+              </div>
+
+            ) : (
+
+              <span
+                dir="ltr"
+                className="text-[19px] font-black text-[#102747]"
+              >
+                {name}
+              </span>
+
+            )}
+
+          </Link>
+
+          {/* RATING */}
+
+          <div className="flex h-[57px] w-[76px] shrink-0 flex-col items-center justify-center rounded-lg border border-blue-100 bg-[#edf4fc]">
+
+            <div
+              dir="ltr"
+              className="flex items-center justify-center gap-1"
+            >
+
+              <span className="text-[20px] font-black leading-none tabular-nums text-[#176ac8]">
+
+                {broker.rating != null
+                  ? Number(broker.rating).toFixed(2)
+                  : "—"}
+
+              </span>
+
+              <span className="text-[15px] text-amber-500">
+                ★
+              </span>
+
+            </div>
+
+            <span className="mt-1 text-[10px] font-medium text-slate-500">
+              من 5
+            </span>
+
+          </div>
+
+        </div>
+
+        {/* ACTION BUTTONS */}
+
+        <div className="mt-1.5 grid grid-cols-2 gap-2">
+
+          {accountUrl && (
+
+            <a
+              href={accountUrl}
+              target="_blank"
+              rel="noopener noreferrer sponsored nofollow"
+              className="flex min-h-[39px] items-center justify-center rounded-lg bg-[#176ac8] px-2 py-2 text-center text-[12px] font-black text-white transition hover:bg-[#1058a9]"
+            >
+              فتح حساب
+            </a>
+
+          )}
+
+          <Link
+            href={`/brokers/${broker.slug}`}
+            className={`flex min-h-[39px] items-center justify-center rounded-lg border border-[#176ac8] bg-white px-2 py-2 text-center text-[12px] font-black text-[#176ac8] ${
+              !accountUrl ? "col-span-2" : ""
+            }`}
+          >
+            تقييم الشركة
+          </Link>
+
+        </div>
+
+      </div>
+
+    );
+  })}
+
+</div>
+
+      {/* ==========================================
+          DESKTOP AND TABLET BROKER CARDS
+          ORIGINAL DESIGN
+      ========================================== */}
+
+      <div className="hidden grid-cols-2 items-stretch gap-2.5 bg-[#f5f8fc] p-3 sm:grid lg:grid-cols-4 lg:gap-3 lg:p-4">
 
         {brokers.map((broker) => {
 
@@ -3175,9 +3319,11 @@ function SilverBrokerShowcase({
                   dir="ltr"
                   className="text-[23px] font-black leading-none tabular-nums text-[#176ac8] sm:text-[29px]"
                 >
+
                   {broker.rating != null
                     ? Number(broker.rating).toFixed(2)
                     : "—"}
+
                 </span>
 
                 <span className="text-[10px] font-bold text-slate-500">
@@ -3241,6 +3387,8 @@ function SilverBrokerShowcase({
         })}
 
       </div>
+
+      {/* DISCLOSURE */}
 
       <div className="border-t border-[#dce6ef] bg-[#f8fafc] px-4 py-3 text-[10px] leading-6 text-slate-500 sm:text-[11px]">
 
