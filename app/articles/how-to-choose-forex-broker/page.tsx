@@ -145,7 +145,7 @@ const LINKS = {
     "/tools/market-hours",
 
   saudiLegal:
-    "/articles/forex-legal-saudi-arabia",
+    "/articles/is-forex-trading-legal-in-saudi-arabia",
 };
 
 /* =========================================================
