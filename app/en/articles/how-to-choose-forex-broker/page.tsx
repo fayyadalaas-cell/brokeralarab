@@ -71,8 +71,8 @@ const ARTICLE = {
   description:
     "Learn how to choose the best forex broker using 10 essential criteria, including regulation, spreads, commissions, account types, trading platforms, funding methods and execution quality.",
 
-  subcategory:
-    "Brokers & Trading Accounts",
+    subcategory:
+    "Trading Guides",
 
   author:
     "Broker Alarab Editorial Team",
