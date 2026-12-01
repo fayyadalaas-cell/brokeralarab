@@ -1014,44 +1014,55 @@ const countries = [
   {
     name: "السعودية",
     code: "sa",
+    href: "/best-brokers/saudi-arabia",
   },
   {
     name: "الكويت",
     code: "kw",
+    href: "/best-brokers/kuwait",
   },
   {
     name: "الإمارات",
     code: "ae",
+    href: "/best-brokers/uae",
   },
   {
     name: "قطر",
     code: "qa",
+    href: "/best-brokers/qatar",
   },
   {
     name: "عُمان",
     code: "om",
+    href: "/best-brokers/oman",
   },
   {
     name: "البحرين",
     code: "bh",
+    href: "/best-brokers/bahrain",
   },
   {
     name: "الأردن",
     code: "jo",
+    href: "/best-brokers/jordan",
   },
   {
     name: "مصر",
     code: "eg",
+    href: "/best-brokers/egypt",
   },
   {
     name: "العراق",
     code: "iq",
+    href: "/best-brokers/iraq",
   },
 ];
 
 function CountriesShowcase() {
   return (
     <aside className="!my-7 overflow-hidden rounded-[17px] border border-[#dce6ef] bg-white">
+
+      {/* HEADER */}
 
       <div className="border-b border-slate-200 bg-[#f5f8fc] p-4 sm:p-5">
 
@@ -1073,7 +1084,7 @@ function CountriesShowcase() {
 
             <p className="!mb-0 mt-1 text-[11px] leading-6 text-slate-500">
 
-              تختلف أهلية فتح الحساب وشروط التداول بين الدول.
+              اختر دولة إقامتك لاستعراض أفضل شركات التداول المتاحة فيها.
 
             </p>
 
@@ -1083,13 +1094,17 @@ function CountriesShowcase() {
 
       </div>
 
+      {/* CLICKABLE COUNTRY CARDS */}
+
       <div className="grid grid-cols-3 gap-2 p-3 sm:gap-3 sm:p-5">
 
         {countries.map((country) => (
 
-          <div
+          <Link
             key={country.code}
-            className="flex min-w-0 flex-col items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white p-2.5 text-center sm:p-4"
+            href={country.href}
+            aria-label={`أفضل شركات التداول في ${country.name}`}
+            className="group flex min-w-0 cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white p-2.5 text-center !no-underline transition-all duration-200 hover:border-blue-400 hover:bg-[#edf4fc] hover:shadow-md sm:p-4"
           >
 
             <img
@@ -1098,29 +1113,31 @@ function CountriesShowcase() {
               loading="lazy"
               width={45}
               height={30}
-              className="!m-0 !h-[25px] !w-[38px] rounded-[4px] border border-slate-100 object-contain shadow-sm sm:!h-[32px] sm:!w-[48px]"
+              className="!m-0 !h-[25px] !w-[38px] rounded-[4px] border border-slate-100 object-contain shadow-sm transition-transform duration-200 group-hover:scale-110 sm:!h-[32px] sm:!w-[48px]"
             />
 
-            <span className="text-[11px] font-black leading-6 text-[#102747] sm:text-[14px]">
+            <span className="text-[11px] font-black leading-6 text-[#102747] transition-colors group-hover:text-[#176ac8] sm:text-[14px]">
 
               {country.name}
 
             </span>
 
-          </div>
+          </Link>
 
         ))}
 
       </div>
 
+      {/* ALL COUNTRIES BUTTON */}
+
       <div className="px-3 pb-3 sm:px-5 sm:pb-5">
 
         <Link
           href={LINKS.bestBrokers}
-          className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#176ac8] px-3 text-center text-[12px] font-black !text-white no-underline hover:bg-[#1058a9] sm:text-[13px]"
+          className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#176ac8] px-3 text-center text-[12px] font-black !text-white no-underline transition hover:bg-[#1058a9] sm:text-[13px]"
         >
 
-          استعرض شركات التداول حسب دولة إقامتك
+          استعرض أفضل شركات التداول في جميع الدول
 
           <ArrowLeft size={16} />
 

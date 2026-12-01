@@ -1008,34 +1008,57 @@ function BrokerShowcase({
 
 const countries = [
   {
-    name: "United Kingdom",
-    code: "gb",
+    name: "Vietnam",
+    code: "vn",
+    href: "/en/best-brokers/vietnam",
   },
   {
-    name: "Australia",
-    code: "au",
-  },
-  {
-    name: "Singapore",
-    code: "sg",
-  },
-  {
-    name: "South Africa",
-    code: "za",
+    name: "Indonesia",
+    code: "id",
+    href: "/en/best-brokers/indonesia",
   },
   {
     name: "Malaysia",
     code: "my",
+    href: "/en/best-brokers/malaysia",
   },
   {
-    name: "United Arab Emirates",
-    code: "ae",
+    name: "United Kingdom",
+    code: "gb",
+    href: "/en/best-brokers/united-kingdom",
+  },
+  {
+    name: "Australia",
+    code: "au",
+    href: "/en/best-brokers/australia",
+  },
+  {
+    name: "South Africa",
+    code: "za",
+    href: "/en/best-brokers/south-africa",
+  },
+  {
+    name: "Singapore",
+    code: "sg",
+    href: "/en/best-brokers/singapore",
+  },
+  {
+    name: "Ghana",
+    code: "gh",
+    href: "/en/best-brokers/ghana",
+  },
+  {
+    name: "Nigeria",
+    code: "ng",
+    href: "/en/best-brokers/nigeria",
   },
 ];
 
 function CountriesShowcase() {
   return (
     <aside className="!my-7 overflow-hidden rounded-[17px] border border-[#dce6ef] bg-white">
+
+      {/* HEADER */}
 
       <div className="border-b border-slate-200 bg-[#f5f8fc] p-4 sm:p-5">
 
@@ -1057,8 +1080,7 @@ function CountriesShowcase() {
 
             <p className="!mb-0 mt-1 text-[11px] leading-6 text-slate-500">
 
-              Broker availability and account conditions
-              vary between international markets.
+              Select your country to explore the best forex brokers available in your market.
 
             </p>
 
@@ -1068,13 +1090,17 @@ function CountriesShowcase() {
 
       </div>
 
+      {/* CLICKABLE COUNTRY CARDS */}
+
       <div className="grid grid-cols-3 gap-2 p-3 sm:gap-3 sm:p-5">
 
         {countries.map((country) => (
 
-          <div
+          <Link
             key={country.code}
-            className="flex min-w-0 flex-col items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white p-2.5 text-center sm:p-4"
+            href={country.href}
+            aria-label={`Best forex brokers in ${country.name}`}
+            className="group flex min-w-0 cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white p-2.5 text-center !no-underline transition-all duration-200 hover:border-blue-400 hover:bg-[#edf4fc] hover:shadow-md sm:p-4"
           >
 
             <img
@@ -1083,29 +1109,31 @@ function CountriesShowcase() {
               loading="lazy"
               width={45}
               height={30}
-              className="!m-0 !h-[25px] !w-[38px] rounded-[4px] border border-slate-100 object-contain shadow-sm sm:!h-[32px] sm:!w-[48px]"
+              className="!m-0 !h-[25px] !w-[38px] rounded-[4px] border border-slate-100 object-contain shadow-sm transition-transform duration-200 group-hover:scale-110 sm:!h-[32px] sm:!w-[48px]"
             />
 
-            <span className="text-[11px] font-black leading-5 text-[#102747] sm:text-[14px] sm:leading-6">
+            <span className="text-[11px] font-black leading-5 text-[#102747] transition-colors group-hover:text-[#176ac8] sm:text-[14px] sm:leading-6">
 
               {country.name}
 
             </span>
 
-          </div>
+          </Link>
 
         ))}
 
       </div>
 
+      {/* ALL COUNTRIES BUTTON */}
+
       <div className="px-3 pb-3 sm:px-5 sm:pb-5">
 
         <Link
           href={LINKS.bestBrokers}
-          className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#176ac8] px-3 text-center text-[12px] font-black !text-white no-underline hover:bg-[#1058a9] sm:text-[13px]"
+          className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#176ac8] px-3 text-center text-[12px] font-black !text-white no-underline transition hover:bg-[#1058a9] sm:text-[13px]"
         >
 
-          Explore Forex Brokers by Country
+          Explore Forex Brokers in All Countries
 
           <ArrowRight size={16} />
 
