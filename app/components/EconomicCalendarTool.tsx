@@ -1783,7 +1783,7 @@ const [showAllMobileEvents, setShowAllMobileEvents] =
 
         {weekDays.length > 0 && (
 
-          <div className="border-b border-slate-200 bg-white px-2.5 py-2 sm:px-4">
+          <div className="hidden border-b border-slate-200 bg-white px-2.5 py-2 sm:px-4 md:block">
 
             <div className="grid w-full min-w-0 grid-cols-7 gap-1 sm:gap-2">
 

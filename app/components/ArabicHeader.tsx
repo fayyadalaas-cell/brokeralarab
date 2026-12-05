@@ -1781,19 +1781,34 @@ useEffect(() => {
           <div className="space-y-3">
 
             {/* =========================================
-                TECHNICAL ANALYSIS
-            ========================================== */}
+    ECONOMIC CALENDAR & TECHNICAL ANALYSIS
+========================================== */}
 
-            <FeaturedLink
-              item={{
-                label: "التحليل الفني للأسواق المالية",
-                description:
-                  "تحليل الذهب والفضة والعملات والمؤشرات الفنية",
-                href: "/technical-analysis",
-                icon: ChartCandlestick,
-              }}
-              onClose={closeMenus}
-            />
+<div className="grid gap-2 sm:grid-cols-2">
+
+  <FeaturedLink
+    item={{
+      label: "التقويم الاقتصادي",
+      description:
+        "الأخبار الاقتصادية والتوقعات والنتائج",
+      href: "/tools/economic-calendar",
+      icon: CalendarDays,
+    }}
+    onClose={closeMenus}
+  />
+
+  <FeaturedLink
+    item={{
+      label: "التحليل الفني",
+      description:
+        "تحليلات الذهب والعملات والأسواق",
+      href: "/technical-analysis",
+      icon: ChartCandlestick,
+    }}
+    onClose={closeMenus}
+  />
+
+</div>
 
             {/* =========================================
                 GLOBAL MARKET DATA

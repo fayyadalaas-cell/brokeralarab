@@ -1994,19 +1994,34 @@ export default function EnglishHeader({
           <div className="space-y-3">
 
             {/* =========================================
-                TECHNICAL ANALYSIS
-            ========================================== */}
+    ECONOMIC CALENDAR & TECHNICAL ANALYSIS
+========================================== */}
 
-            <FeaturedLink
-              item={{
-                label: "Financial Market Technical Analysis",
-                description:
-                  "Technical analysis of gold, silver, currencies and technical indicators",
-                href: "/en/technical-analysis",
-                icon: ChartCandlestick,
-              }}
-              onClose={closeMenus}
-            />
+<div className="grid gap-2 sm:grid-cols-2">
+
+  <FeaturedLink
+    item={{
+      label: "Economic Calendar",
+      description:
+        "Economic events, forecasts and actual results",
+      href: "/en/tools/economic-calendar",
+      icon: CalendarDays,
+    }}
+    onClose={closeMenus}
+  />
+
+  <FeaturedLink
+    item={{
+      label: "Technical Analysis",
+      description:
+        "Gold, forex and financial market analysis",
+      href: "/en/technical-analysis",
+      icon: ChartCandlestick,
+    }}
+    onClose={closeMenus}
+  />
+
+</div>
 
             {/* =========================================
                 GLOBAL MARKET DATA
