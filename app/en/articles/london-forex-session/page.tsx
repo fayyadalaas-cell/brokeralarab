@@ -461,7 +461,11 @@ function DataTable({
                 <th
                   key={index}
                   scope="col"
-                  className="break-words px-2 py-3 !text-center align-middle font-black leading-6 text-[#173c68] sm:px-4 sm:py-3.5"
+                  className={`break-words px-2 py-3 align-middle font-black leading-6 text-[#173c68] sm:px-4 sm:py-3.5 ${
+  index === 0
+    ? "!text-left !pl-4 sm:!pl-8"
+    : "!text-center"
+}`}
                 >
 
                   {header}
@@ -809,7 +813,7 @@ function LondonHoursTable() {
 
         <div
           key={item.code}
-          className="flex min-w-0 items-center justify-center gap-2"
+          className="flex min-w-0 items-center justify-start gap-3 pl-2 text-left sm:pl-4"
         >
 
           <CountryFlag
@@ -817,7 +821,7 @@ function LondonHoursTable() {
             name={item.country}
           />
 
-          <div className="min-w-0">
+          <div className="min-w-0 text-left">
 
             <div className="font-black leading-5">
 
@@ -1295,7 +1299,7 @@ function CurrencyPairsTable() {
 
         <div
           key={pair.symbol}
-          className="flex flex-col items-center gap-1.5"
+          className="flex flex-col items-start gap-1.5 pl-2 text-left sm:pl-4"
         >
 
           <div
