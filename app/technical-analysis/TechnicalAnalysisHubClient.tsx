@@ -2452,6 +2452,17 @@ const [mobileZonesOpen, setMobileZonesOpen] = useState(false);
 const [mobilePivotOpen, setMobilePivotOpen] = useState(false);
 const [symbol, setSymbol] = useState("XAUUSDc");
 
+const openInstrumentAnalysis = (instrumentSymbol: string) => {
+  setSymbol(instrumentSymbol);
+
+  document
+    .getElementById("technical-overview")
+    ?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+};
+
 useEffect(() => {
   let cancelled = false;
   let running = false;
@@ -3301,37 +3312,40 @@ const [heatmapExpanded, setHeatmapExpanded] = useState(false);
     <div className="mt-3 grid grid-cols-2 gap-2 sm:mt-4">
 
       {[
-        {
-          label: "الذهب",
-          symbol: "XAU/USD",
-          href: "/technical-analysis/gold",
-          type: "gold",
-        },
-        {
-          label: "الفضة",
-          symbol: "XAG/USD",
-          href: "/technical-analysis/silver",
-          type: "silver",
-        },
-        {
-          label: "اليورو / دولار",
-          symbol: "EUR/USD",
-          href: "/technical-analysis/eur-usd",
-          type: "euro",
-        },
-        {
-          label: "الجنيه / دولار",
-          symbol: "GBP/USD",
-          href: "/technical-analysis/gbp-usd",
-          type: "pound",
-        },
-      ].map((market) => (
+  {
+    label: "الذهب",
+    symbol: "XAU/USD",
+    instrumentSymbol: "XAUUSDc",
+    type: "gold",
+  },
+  {
+    label: "الفضة",
+    symbol: "XAG/USD",
+    instrumentSymbol: "XAGUSDc",
+    type: "silver",
+  },
+  {
+    label: "اليورو / دولار",
+    symbol: "EUR/USD",
+    instrumentSymbol: "EURUSDc",
+    type: "euro",
+  },
+  {
+    label: "الجنيه / دولار",
+    symbol: "GBP/USD",
+    instrumentSymbol: "GBPUSDc",
+    type: "pound",
+  },
+].map((market) => (
 
-        <Link
-          key={market.symbol}
-          href={market.href}
-          className="group flex min-w-0 items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.08] p-1.5 transition hover:border-cyan-300/40 hover:bg-white/[0.15] sm:gap-2.5 sm:p-2.5"
-        >
+  <button
+    key={market.symbol}
+    type="button"
+    onClick={() =>
+      openInstrumentAnalysis(market.instrumentSymbol)
+    }
+    className="group flex min-w-0 items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.08] p-1.5 text-right transition hover:border-cyan-300/40 hover:bg-white/[0.15] sm:gap-2.5 sm:p-2.5"
+  >
 
           {/* CUSTOM MARKET ICON */}
           <div
@@ -3442,13 +3456,13 @@ const [heatmapExpanded, setHeatmapExpanded] = useState(false);
           </div>
 
           <ArrowUpLeft
-            size={16}
-            className="hidden shrink-0 text-blue-200/60 transition group-hover:text-cyan-300 sm:block"
-          />
+  size={16}
+  className="hidden shrink-0 text-blue-200/60 transition group-hover:text-cyan-300 sm:block"
+/>
 
-        </Link>
+</button>
 
-      ))}
+))}
 
     </div>
 
@@ -6053,11 +6067,22 @@ return (
                       scope="row"
                       className="sticky right-0 z-10 bg-white px-5 py-3 text-right group-hover:bg-[#f8fbff]"
                     >
-                      <Link
-                        href={`/technical-analysis/${instrument.slug}`}
-                        className="block"
-                        title={`التحليل الفني ${instrument.base}/${instrument.quote}`}
-                      >
+                      <button
+  type="button"
+  onClick={() => {
+    setSymbol(instrument.symbol);
+
+    document
+      .getElementById("technical-overview")
+      ?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+  }}
+  className="block w-full text-right"
+  title={`التحليل الفني ${instrument.base}/${instrument.quote}`}
+>
+  
                         <span
                           dir="ltr"
                           className="block text-right text-sm font-black text-[#10233f] hover:text-blue-700"
@@ -6070,7 +6095,7 @@ return (
                             ? instrument.name
                             : "تحليل زوج العملات"}
                         </span>
-                      </Link>
+                      </button>
                     </th>
 
                     {/* SEVEN TIMEFRAME CELLS */}
@@ -6181,10 +6206,20 @@ className={`flex min-h-[43px] w-full flex-col items-center justify-center rounde
 
                   <div className="min-w-0">
 
-                    <Link
-                      href={`/technical-analysis/${instrument.slug}`}
-                      className="block"
-                    >
+                    <button
+  type="button"
+  onClick={() => {
+    setSymbol(instrument.symbol);
+
+    document
+      .getElementById("technical-overview")
+      ?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+  }}
+  className="block w-full text-right"
+>
                       <h3
                         dir="ltr"
                         className="text-right text-[14px] font-black text-[#10233f]"
@@ -6197,7 +6232,7 @@ className={`flex min-h-[43px] w-full flex-col items-center justify-center rounde
                           ? instrument.name
                           : getInstrumentArabicName(instrument)}
                       </p>
-                    </Link>
+                    </button>
 
                   </div>
 
@@ -6285,13 +6320,16 @@ className={`flex min-h-[43px] w-full flex-col items-center justify-center rounde
                     اضغط على الفريم لعرض التحليل
                   </span>
 
-                  <Link
-                    href={`/technical-analysis/${instrument.slug}`}
-                    className="inline-flex items-center gap-1 text-[10px] font-black text-blue-700"
-                  >
-                    التفاصيل
-                    <ArrowLeft size={12} />
-                  </Link>
+                  <button
+  type="button"
+  onClick={() =>
+    openInstrumentAnalysis(instrument.symbol)
+  }
+  className="inline-flex items-center gap-1 text-[10px] font-black text-blue-700"
+>
+  التفاصيل
+  <ArrowLeft size={12} />
+</button>
 
                 </div>
 
@@ -7344,13 +7382,16 @@ className={`flex min-h-[43px] w-full flex-col items-center justify-center rounde
                     آخر حساب: {dateText(data.row?.calculated_at_utc)}
                   </p>
 
-                 <Link
-  href={`/technical-analysis/${instrument.slug}`}
+                 <button
+  type="button"
+  onClick={() =>
+    openInstrumentAnalysis(instrument.symbol)
+  }
   className="inline-flex items-center justify-center gap-1 text-[10px] font-black text-blue-700 hover:underline sm:mt-2 sm:text-xs"
 >
   التحليل التفصيلي
   <ArrowLeft size={12} />
-</Link>
+</button>
 
                 </div>
 

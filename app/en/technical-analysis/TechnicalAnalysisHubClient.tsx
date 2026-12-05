@@ -2650,6 +2650,27 @@ export default function TechnicalAnalysisHub({
 
   const [symbol, setSymbol] = useState("XAUUSDc");
 
+function openInstrumentAnalysis(nextSymbol: string) {
+  setSymbol(nextSymbol);
+
+  document
+    .getElementById("technical-overview")
+    ?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+}
+
+function openInstrumentBySlug(slug: string) {
+  const instrument = INSTRUMENTS.find(
+    (item) => item.slug === slug
+  );
+
+  if (instrument) {
+    openInstrumentAnalysis(instrument.symbol);
+  }
+}
+
   // ====================================================
   // LIVE MT5 QUOTES — READ ONLY FROM SUPABASE
   // ====================================================
@@ -3341,106 +3362,109 @@ export default function TechnicalAnalysisHub({
 
         {/* FEATURED MARKET LINKS */}
 
-        <div className="mt-3 grid grid-cols-2 gap-2 sm:mt-4">
+<div className="mt-3 grid grid-cols-2 gap-2 sm:mt-4">
 
-          {[
-            {
-              label: "Gold",
-              symbol: "XAU/USD",
-              href: "/en/technical-analysis/gold",
-              type: "gold",
-              mark: "Au",
-            },
-            {
-              label: "Silver",
-              symbol: "XAG/USD",
-              href: "/en/technical-analysis/silver",
-              type: "silver",
-              mark: "Ag",
-            },
-            {
-              label: "Euro / US Dollar",
-              symbol: "EUR/USD",
-              href: "/en/technical-analysis/eur-usd",
-              type: "euro",
-              mark: "€",
-            },
-            {
-              label: "British Pound / US Dollar",
-              symbol: "GBP/USD",
-              href: "/en/technical-analysis/gbp-usd",
-              type: "pound",
-              mark: "£",
-            },
-          ].map((market) => (
+  {[
+    {
+      label: "Gold",
+      symbol: "XAU/USD",
+      instrumentSymbol: "XAUUSDc",
+      type: "gold",
+      mark: "Au",
+    },
+    {
+      label: "Silver",
+      symbol: "XAG/USD",
+      instrumentSymbol: "XAGUSDc",
+      type: "silver",
+      mark: "Ag",
+    },
+    {
+      label: "Euro / US Dollar",
+      symbol: "EUR/USD",
+      instrumentSymbol: "EURUSDc",
+      type: "euro",
+      mark: "€",
+    },
+    {
+      label: "British Pound / US Dollar",
+      symbol: "GBP/USD",
+      instrumentSymbol: "GBPUSDc",
+      type: "pound",
+      mark: "£",
+    },
+  ].map((market) => (
 
-            <Link
-              key={market.symbol}
-              href={market.href}
-              className="group flex min-w-0 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.08] p-2 transition hover:border-cyan-300/40 hover:bg-white/[0.15] sm:p-2.5"
-            >
+    <button
+      key={market.symbol}
+      type="button"
+      onClick={() =>
+        openInstrumentAnalysis(market.instrumentSymbol)
+      }
+      className="group flex min-w-0 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.08] p-2 text-left transition hover:border-cyan-300/40 hover:bg-white/[0.15] sm:p-2.5"
+    >
 
-              <div
-                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border text-lg font-black shadow-inner sm:h-11 sm:w-11 sm:rounded-xl ${
-                  market.type === "gold"
-                    ? "border-amber-200 bg-gradient-to-br from-[#fff5ce] to-[#f5c755] text-amber-900"
-                    : market.type === "silver"
-                    ? "border-slate-200 bg-gradient-to-br from-white to-[#c5d1e0] text-slate-700"
-                    : market.type === "euro"
-                    ? "border-blue-200 bg-gradient-to-br from-[#eff6ff] to-[#bad8ff] text-blue-700"
-                    : "border-indigo-200 bg-gradient-to-br from-[#f1f2ff] to-[#c7ceff] text-indigo-700"
-                }`}
-              >
-                {market.mark}
-              </div>
+      <span
+        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border text-lg font-black shadow-inner sm:h-11 sm:w-11 sm:rounded-xl ${
+          market.type === "gold"
+            ? "border-amber-200 bg-gradient-to-br from-[#fff5ce] to-[#f5c755] text-amber-900"
+            : market.type === "silver"
+            ? "border-slate-200 bg-gradient-to-br from-white to-[#c5d1e0] text-slate-700"
+            : market.type === "euro"
+            ? "border-blue-200 bg-gradient-to-br from-[#eff6ff] to-[#bad8ff] text-blue-700"
+            : "border-indigo-200 bg-gradient-to-br from-[#f1f2ff] to-[#c7ceff] text-indigo-700"
+        }`}
+      >
+        {market.mark}
+      </span>
 
-              <div className="min-w-0 flex-1">
+      <span className="block min-w-0 flex-1">
 
-                <p className="truncate text-[11px] font-black text-white sm:text-xs">
-                  {market.label}
-                </p>
+        <span className="block truncate text-[11px] font-black text-white sm:text-xs">
+          {market.label}
+        </span>
 
-                <p
-  dir="ltr"
-  className="mt-0.5 text-[10px] font-semibold text-blue-200/80"
->
-  {market.symbol}
-</p>
+        <span
+          dir="ltr"
+          className="mt-0.5 block text-[10px] font-semibold text-blue-200/80"
+        >
+          {market.symbol}
+        </span>
 
-              </div>
+      </span>
 
-              <ArrowLeft
-                size={13}
-                className="shrink-0 rotate-180 text-blue-200/60 transition group-hover:text-white"
-              />
+      <ArrowLeft
+        size={13}
+        className="shrink-0 rotate-180 text-blue-200/60 transition group-hover:text-white"
+      />
 
-            </Link>
+    </button>
 
-          ))}
+  ))}
 
-        </div>
+</div>
 
-        {/* MARKET COUNT */}
+{/* MARKET COUNT */}
 
-        <div className="mt-4 flex items-center justify-between gap-2 border-t border-white/10 pt-3">
+<div className="mt-4 flex items-center justify-between gap-2 border-t border-white/10 pt-3">
 
-          <span className="text-[11px] text-slate-300">
-            Gold, Silver &amp; 42 Forex Pairs
-          </span>
+  <span className="text-[11px] text-slate-300">
+    Gold, Silver &amp; 42 Forex Pairs
+  </span>
 
-          <a
-            href="#scanner"
-            className="inline-flex items-center gap-2 text-xs font-black text-[#66c8ff] hover:text-white"
-          >
-            View All Markets
-            <ArrowLeft size={15} className="rotate-180" />
-          </a>
+  <a
+    href="#scanner"
+    className="inline-flex items-center gap-2 text-xs font-black text-[#66c8ff] hover:text-white"
+  >
+    View All Markets
+    <ArrowLeft size={15} className="rotate-180" />
+  </a>
 
-        </div>
+</div>
 
-      </div>
+</div>
 
-    </div>
+</div>
 
     {/* ====================================================
         FEATURED BROKERS — ENGLISH LTR
@@ -4613,24 +4637,25 @@ const mobileVisibleMarkets = showEveryMarket
         { label: "USD/CHF", slug: "usd-chf", mark: "Fr" },
         { label: "USD/CAD", slug: "usd-cad", mark: "C$" },
       ].map((market) => (
-        <Link
-          key={market.slug}
-          href={`/en/technical-analysis/${market.slug}`}
-          className="group flex min-h-[34px] min-w-0 items-center gap-2 rounded-lg border border-white/15 bg-white/10 px-2.5 py-1.5 transition hover:bg-white/20"
-        >
-          <span className="flex h-6 min-w-6 shrink-0 items-center justify-center rounded-md bg-[#2664b6] px-1 text-[10px] font-black text-white">
-            {market.mark}
-          </span>
+        <button
+  key={market.slug}
+  type="button"
+  onClick={() => openInstrumentBySlug(market.slug)}
+  className="group flex min-h-[34px] min-w-0 items-center gap-2 rounded-lg border border-white/15 bg-white/10 px-2.5 py-1.5 text-left transition hover:bg-white/20"
+>
+  <span className="flex h-6 min-w-6 shrink-0 items-center justify-center rounded-md bg-[#2664b6] px-1 text-[10px] font-black text-white">
+    {market.mark}
+  </span>
 
-          <span className="min-w-0 flex-1 truncate text-[10px] font-extrabold text-white sm:text-[11px]">
-            {market.label}
-          </span>
+  <span className="min-w-0 flex-1 truncate text-[10px] font-extrabold text-white sm:text-[11px]">
+    {market.label}
+  </span>
 
-          <ArrowUpLeft
-            size={12}
-            className="shrink-0 rotate-90 text-blue-200/70 transition group-hover:text-white"
-          />
-        </Link>
+  <ArrowUpLeft
+    size={12}
+    className="shrink-0 rotate-90 text-blue-200/70 transition group-hover:text-white"
+  />
+</button>
       ))}
     </div>
   </div>
@@ -5926,24 +5951,25 @@ const mobileVisibleMarkets = showEveryMarket
                       scope="row"
                       className="sticky left-0 z-10 bg-white px-5 py-3 text-left group-hover:bg-[#f8fbff]"
                     >
-                      <Link
-                        href={`/en/technical-analysis/${instrument.slug}`}
-                        className="block"
-                        title={`${instrument.base}/${instrument.quote} Technical Analysis`}
-                      >
-                        <span
-                          dir="ltr"
-                          className="block text-left text-sm font-black text-[#10233f] hover:text-blue-700"
-                        >
-                          {instrument.base}/{instrument.quote}
-                        </span>
+                      <button
+  type="button"
+  onClick={() => openInstrumentAnalysis(instrument.symbol)}
+  className="block w-full text-left"
+  title={`${instrument.base}/${instrument.quote} Technical Analysis`}
+>
+  <span
+    dir="ltr"
+    className="block text-left text-sm font-black text-[#10233f] hover:text-blue-700"
+  >
+    {instrument.base}/{instrument.quote}
+  </span>
 
-                        <span className="mt-1 block text-[11px] font-normal text-slate-500">
-                          {instrument.type === "metals"
-                            ? instrument.name
-                            : "Forex Currency Pair"}
-                        </span>
-                      </Link>
+  <span className="mt-1 block text-[11px] font-normal text-slate-500">
+    {instrument.type === "metals"
+      ? instrument.name
+      : "Forex Currency Pair"}
+  </span>
+</button>
                     </th>
 
                     {/* SEVEN TIMEFRAME CELLS */}
@@ -6049,24 +6075,25 @@ const mobileVisibleMarkets = showEveryMarket
                 <div className="flex items-center justify-between gap-2 border-b border-slate-100 px-3 py-3">
 
                   <div className="min-w-0">
-                    <Link
-                      href={`/en/technical-analysis/${instrument.slug}`}
-                      className="block"
-                    >
-                      <h3
-                        dir="ltr"
-                        className="text-left text-[14px] font-black text-[#10233f]"
-                      >
-                        {instrument.base}/{instrument.quote}
-                      </h3>
+  <button
+    type="button"
+    onClick={() => openInstrumentAnalysis(instrument.symbol)}
+    className="block w-full text-left"
+  >
+    <span
+      dir="ltr"
+      className="block text-left text-[14px] font-black text-[#10233f]"
+    >
+      {instrument.base}/{instrument.quote}
+    </span>
 
-                      <p className="mt-0.5 truncate text-[10px] text-slate-500">
-                        {instrument.type === "metals"
-                          ? instrument.name
-                          : getInstrumentArabicName(instrument)}
-                      </p>
-                    </Link>
-                  </div>
+    <span className="mt-0.5 block truncate text-[10px] text-slate-500">
+      {instrument.type === "metals"
+        ? instrument.name
+        : getInstrumentArabicName(instrument)}
+    </span>
+  </button>
+</div>
 
                   <span className="shrink-0 rounded-md bg-blue-50 px-2 py-1 text-[10px] font-bold text-blue-700">
                     7 Timeframes
@@ -6152,16 +6179,19 @@ const mobileVisibleMarkets = showEveryMarket
                     Select a timeframe to view its analysis
                   </span>
 
-                  <Link
-                    href={`/en/technical-analysis/${instrument.slug}`}
-                    className="inline-flex items-center gap-1 text-[10px] font-black text-blue-700"
-                  >
-                    Details
-                    <ArrowLeft
-                      size={12}
-                      className="rotate-180"
-                    />
-                  </Link>
+                  <button
+  type="button"
+  onClick={() =>
+    openInstrumentAnalysis(instrument.symbol)
+  }
+  className="inline-flex items-center gap-1 text-[10px] font-black text-blue-700"
+>
+  Details
+  <ArrowLeft
+    size={12}
+    className="rotate-180"
+  />
+</button>
 
                 </div>
               </article>
@@ -7167,16 +7197,19 @@ const mobileVisibleMarkets = showEveryMarket
                     {dateText(data.row?.calculated_at_utc)}
                   </p>
 
-                  <Link
-                    href={`/en/technical-analysis/${instrument.slug}`}
-                    className="inline-flex items-center justify-center gap-1 text-[10px] font-black text-blue-700 hover:underline sm:mt-2 sm:text-xs"
-                  >
-                    Detailed Analysis
-                    <ArrowLeft
-                      size={12}
-                      className="rotate-180"
-                    />
-                  </Link>
+                  <button
+  type="button"
+  onClick={() =>
+    openInstrumentAnalysis(instrument.symbol)
+  }
+  className="inline-flex items-center justify-center gap-1 text-[10px] font-black text-blue-700 hover:underline sm:mt-2 sm:text-xs"
+>
+  Detailed Analysis
+  <ArrowLeft
+    size={12}
+    className="rotate-180"
+  />
+</button>
                 </div>
               </article>
             ))}
