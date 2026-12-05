@@ -808,7 +808,34 @@ const countryPagesEN: MetadataRoute.Sitemap =
   );
 
 
+  /* =====================================================
+     ECONOMIC CALENDAR — AR / EN
+  ===================================================== */
 
+  const economicCalendarPages: MetadataRoute.Sitemap = [
+    {
+      url: `${BASE_URL}/tools/economic-calendar`,
+      lastModified: new Date("2026-12-05T00:00:00.000Z"),
+      alternates: {
+        languages: {
+          ar: `${BASE_URL}/tools/economic-calendar`,
+          en: `${BASE_URL}/en/tools/economic-calendar`,
+          "x-default": `${BASE_URL}/en/tools/economic-calendar`,
+        },
+      },
+    },
+    {
+      url: `${BASE_URL}/en/tools/economic-calendar`,
+      lastModified: new Date("2026-12-05T00:00:00.000Z"),
+      alternates: {
+        languages: {
+          ar: `${BASE_URL}/tools/economic-calendar`,
+          en: `${BASE_URL}/en/tools/economic-calendar`,
+          "x-default": `${BASE_URL}/en/tools/economic-calendar`,
+        },
+      },
+    },
+  ];
 
   const toolPages = TOOL_SLUGS.map((slug) => ({
     url: `${BASE_URL}/tools/${slug}`,
@@ -1375,6 +1402,9 @@ const countryPagesEN: MetadataRoute.Sitemap =
     // Editorial articles and category hubs
     ...articlePages,
     ...editorialHubPages,
+
+       // Economic calendar
+    ...economicCalendarPages,
 
     // Trading tools
     ...toolPages,
