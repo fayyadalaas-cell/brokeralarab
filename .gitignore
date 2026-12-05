@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Economic calendar temporary test files
+/calendar-*-preview.json
+/finance-calendar-preview.json
+/finance-calendar-raw-check.json
+/finance-calendar-test.json
