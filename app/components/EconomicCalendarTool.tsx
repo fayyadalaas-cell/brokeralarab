@@ -762,34 +762,38 @@ function MobileEventValues({
       key: "previous",
       label: ar ? "السابق" : "Previous",
       value: formatCalendarValue(event.previous),
-      color: "text-slate-600",
+      color: "text-[#25364d]",
     },
   ];
 
   return (
 
-    <div className="mt-2 grid w-full min-w-0 grid-cols-3 rounded-md bg-[#f3f6f9] py-2">
+    <div className="mt-2 grid w-full min-w-0 grid-cols-3 overflow-hidden rounded-lg border border-slate-200/80 bg-white/80">
 
       {values.map((item, index) => (
 
         <div
           key={item.key}
-          className={`flex min-w-0 flex-wrap items-center justify-center gap-x-1 gap-y-0.5 px-1 ${
+          className={`flex min-w-0 flex-col items-center justify-center gap-0.5 px-1.5 py-1.5 ${
             index > 0
-              ? "border-s border-slate-200"
+              ? "border-s border-slate-200/80"
               : ""
           }`}
         >
 
-          <span className="text-[10px] font-medium text-slate-500">
+          <span className="text-[10px] font-semibold leading-4 text-slate-500">
 
-            {item.label}:
+            {item.label}
 
           </span>
 
           <span
             dir="ltr"
-            className={`max-w-full break-all text-[13px] font-black leading-5 tabular-nums ${item.color}`}
+            className={`max-w-full break-words text-center text-[14px] font-black leading-5 tabular-nums ${
+              item.value === "—"
+                ? "text-slate-400"
+                : item.color
+            }`}
           >
 
             {item.value}
@@ -1608,6 +1612,126 @@ const [showAllMobileEvents, setShowAllMobileEvents] =
     );
   }
 
+    /* =======================================================
+     WEEK PRESENTATION & UPCOMING EVENT
+  ======================================================= */
+
+  const weeklyHighImpactCount = useMemo(
+    () =>
+      weeklyEvents.filter(
+        (event) => event.importance === 3
+      ).length,
+    [weeklyEvents]
+  );
+
+  const upcomingEvent = useMemo(() => {
+    if (now === null) return null;
+
+    return (
+      filteredEvents
+        .filter(
+          (event) =>
+            event.time_type === "scheduled" &&
+            event.event_datetime &&
+            Date.parse(event.event_datetime) > now
+        )
+        .sort(
+          (a, b) =>
+            Date.parse(a.event_datetime!) -
+            Date.parse(b.event_datetime!)
+        )[0] ?? null
+    );
+  }, [filteredEvents, now]);
+
+  const upcomingEventKey =
+    upcomingEvent?.event_key ?? null;
+
+    const weekRangeLabel = useMemo(() => {
+
+    if (!weekStart || !weekEnd) return "";
+
+    const start = new Date(
+      `${weekStart}T12:00:00Z`
+    );
+
+    const end = new Date(
+      `${weekEnd}T12:00:00Z`
+    );
+
+    const locale = ar
+      ? "ar-SA-u-ca-gregory-nu-latn"
+      : "en-GB";
+
+    const fullFormatter = new Intl.DateTimeFormat(
+      locale,
+      {
+        timeZone: "UTC",
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      }
+    );
+
+    if (!ar) {
+      return fullFormatter.formatRange(
+        start,
+        end
+      );
+    }
+
+    const sameYear =
+      start.getUTCFullYear() ===
+      end.getUTCFullYear();
+
+    const sameMonth =
+      sameYear &&
+      start.getUTCMonth() ===
+        end.getUTCMonth();
+
+    if (sameMonth) {
+
+      return `من ${start.getUTCDate()} إلى ${fullFormatter.format(end)}`;
+
+    }
+
+    if (sameYear) {
+
+      const shortFormatter =
+        new Intl.DateTimeFormat(locale, {
+          timeZone: "UTC",
+          day: "numeric",
+          month: "long",
+        });
+
+      return `من ${shortFormatter.format(start)} إلى ${fullFormatter.format(end)}`;
+
+    }
+
+    return `من ${fullFormatter.format(start)} إلى ${fullFormatter.format(end)}`;
+
+  }, [weekStart, weekEnd, ar]);
+
+  const displayedWeekPeriod: Period =
+    weekStart === lastWeekStart
+      ? "last_week"
+      : weekStart === nextWeekStart
+        ? "next_week"
+        : "week";
+
+    const weekHeading =
+    displayedWeekPeriod === "last_week"
+      ? ar
+        ? "أخبار الفوركس للأسبوع الماضي"
+        : "Last Week's Forex News"
+      : displayedWeekPeriod === "next_week"
+        ? ar
+          ? "أخبار الفوركس للأسبوع القادم"
+          : "Next Week's Forex News"
+        : ar
+          ? "أخبار الفوركس لهذا الأسبوع"
+          : "Forex News This Week";
+
+  
   /* =======================================================
      RENDER
   ======================================================= */
@@ -1623,70 +1747,184 @@ const [showAllMobileEvents, setShowAllMobileEvents] =
           MAIN ECONOMIC CALENDAR
       =============================================== */}
 
-      <section
+            <section
         id="economic-events-table"
-        className="w-full min-w-0 max-w-full scroll-mt-24 overflow-hidden rounded-xl border border-slate-200 bg-white"
+        className="w-full min-w-0 max-w-full scroll-mt-24 rounded-[16px] border border-slate-200 bg-white shadow-[0_12px_38px_rgba(15,23,42,0.065)] sm:rounded-[22px]"
       >
 
-        {/* =============================================
-            COMPACT TABLE HEADER
+                  {/* =============================================
+            PREMIUM WEEKLY CALENDAR HEADER
         ============================================= */}
 
-        <div className="border-b border-slate-200 px-3 py-2.5 sm:px-4">
+                {/* =============================================
+            MOBILE WEEKLY CALENDAR HEADER
+        ============================================= */}
 
-          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+        <div className="overflow-hidden rounded-t-[16px] border-b border-blue-100 bg-[linear-gradient(135deg,#ffffff_0%,#edf4fc_100%)] px-3 py-3 md:hidden">
 
-            <h2 className="flex min-w-0 items-center gap-1.5 text-[15px] font-black text-[#102747] sm:text-[19px]">
+          {/* WEEK TITLE AND DATE */}
+
+          <div className="text-center">
+
+            <h2 className="flex items-center justify-center gap-1.5 text-[16px] font-black leading-6 text-[#102747]">
 
               <CalendarIcon className="text-brand-600" />
 
-              {ar
-                ? "الأخبار الاقتصادية"
-                : "Economic Calendar"}
+              {weekHeading}
 
             </h2>
 
-            <span className="shrink-0 text-[11px] font-semibold text-slate-500">
+            <div className="mt-0.5 text-[16px] font-black leading-7 text-[#174b88]">
 
-              {filteredEvents.length}
+              {weekRangeLabel}
 
-              {" "}
+            </div>
 
-              {ar ? "حدث" : "events"}
+            {activeDay && (
 
-            </span>
+              <div className="mt-1 text-[11px] font-bold text-slate-600">
+
+                {formatDate(activeDay, ar)}
+
+              </div>
+
+            )}
 
           </div>
 
-          <div className="mt-2 flex min-w-0 flex-wrap items-center justify-between gap-2">
+          {/* COMPACT WEEKLY STATISTICS */}
 
-            <div className="text-[11px] font-semibold text-slate-600">
+          <div className="mt-2 flex items-center justify-center gap-3">
 
-              {activeDay ? (
+            <div className="flex items-center gap-1.5">
 
-                formatDate(activeDay, ar)
+              <span className="text-[16px] font-black tabular-nums text-[#174b88]">
 
-              ) : weekStart && weekEnd ? (
+                {weeklyEvents.length}
 
-                `${formatDate(
-                  weekStart,
-                  ar,
-                  true
-                )} — ${formatDate(
-                  weekEnd,
-                  ar,
-                  true
-                )} ${weekEnd.slice(0, 4)}`
+              </span>
 
-              ) : (
+              <span className="text-[11px] font-bold text-slate-600">
 
-                ar ? "التقويم الاقتصادي" : "Economic Calendar"
+                {ar ? "أحداث الأسبوع" : "Weekly events"}
+
+              </span>
+
+            </div>
+
+            <span className="h-4 w-px bg-blue-200" />
+
+            <div className="flex items-center gap-1.5">
+
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-rose-500" />
+
+              <span className="text-[16px] font-black tabular-nums text-rose-600">
+
+                {weeklyHighImpactCount}
+
+              </span>
+
+              <span className="text-[11px] font-bold text-slate-600">
+
+                {ar ? "أخبار مهمة" : "High impact"}
+
+              </span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        {/* =============================================
+            DESKTOP AND TABLET WEEKLY HEADER
+        ============================================= */}
+
+        <div className="relative hidden overflow-hidden rounded-t-[16px] border-b border-blue-200 bg-[linear-gradient(250deg,#ffffff_0%,#f4f8fd_55%,#e7f1fc_100%)] px-3 py-3 sm:rounded-t-[22px] sm:px-5 sm:py-4 md:block">
+
+          <div className="absolute inset-y-0 start-0 w-1 bg-gradient-to-b from-[#3185df] to-[#164b91]" />
+
+          <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
+
+            {/* WEEK TITLE */}
+
+            <div className="min-w-0 text-start md:ps-5 lg:ps-7">
+
+              <h2 className="flex items-center gap-2 text-[17px] font-black leading-[1.5] text-[#102747] sm:text-[22px] lg:text-[25px]">
+
+                <CalendarIcon className="text-brand-600" />
+
+                {weekHeading}
+
+              </h2>
+
+              <div className="mt-0.5 ps-6 text-[16px] font-black leading-7 text-brand-600 sm:text-[20px] lg:text-[23px]">
+
+  {weekRangeLabel}
+
+</div>
+
+              {activeDay && (
+
+                <div className="mt-1 text-[11px] font-bold text-slate-600">
+
+                  {ar ? "اليوم المختار: " : "Selected day: "}
+
+                  {formatDate(activeDay, ar)}
+
+                </div>
 
               )}
 
             </div>
 
-            <div className="flex min-w-0 max-w-full items-center gap-1.5">
+            {/* WEEKLY STATISTICS */}
+
+            <div className="flex shrink-0 items-center overflow-hidden rounded-xl border border-blue-100 bg-white shadow-[0_3px_12px_rgba(15,23,42,0.06)]">
+
+              <div className="min-w-[85px] px-3 py-2 text-center sm:min-w-[110px] sm:px-4">
+
+                <div className="text-[20px] font-black leading-7 tabular-nums text-brand-600 sm:text-[25px]">
+
+                  {weeklyEvents.length}
+
+                </div>
+
+                <div className="text-[10px] font-bold text-slate-600 sm:text-[11px]">
+
+                  {ar ? "أحداث الأسبوع" : "Weekly events"}
+
+                </div>
+
+              </div>
+
+              <div className="min-w-[85px] border-s border-slate-200 px-3 py-2 text-center sm:min-w-[110px] sm:px-4">
+
+                <div className="text-[20px] font-black leading-7 tabular-nums text-rose-600 sm:text-[25px]">
+
+                  {weeklyHighImpactCount}
+
+                </div>
+
+                <div className="flex items-center justify-center gap-1 text-[10px] font-bold text-slate-600 sm:text-[11px]">
+
+                  <span className="h-1.5 w-1.5 rounded-full bg-rose-500" />
+
+                  {ar ? "أخبار مهمة" : "High impact"}
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          {/* TIMEZONE & DATA UPDATE */}
+
+          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-blue-100 pt-2.5">
+
+            <div className="flex min-w-0 items-center gap-2 text-slate-600">
 
               <ClockIcon />
 
@@ -1698,24 +1936,19 @@ const [showAllMobileEvents, setShowAllMobileEvents] =
                 onChange={(event) =>
                   changeTimezone(event.target.value)
                 }
-                className={`${selectClass} !h-8 max-w-[160px] flex-1 !text-[11px] sm:max-w-[190px]`}
+                className={`${selectClass} !h-8 max-w-[180px] !text-[11px]`}
               >
 
                 <option value="auto">
 
-                  {ar
-                    ? "التوقيت المحلي"
-                    : "Local time"}
+                  {ar ? "التوقيت المحلي" : "Local time"}
 
                 </option>
 
                 {TIMEZONES.map(
                   ([zone, nameAr, nameEn]) => (
 
-                    <option
-                      key={zone}
-                      value={zone}
-                    >
+                    <option key={zone} value={zone}>
 
                       {ar ? nameAr : nameEn}
 
@@ -1728,7 +1961,7 @@ const [showAllMobileEvents, setShowAllMobileEvents] =
 
               <span
                 dir="ltr"
-                className="shrink-0 whitespace-nowrap text-[10px] font-bold tabular-nums text-brand-600"
+                className="shrink-0 text-[11px] font-black tabular-nums text-brand-600"
               >
 
                 {now === null
@@ -1739,53 +1972,96 @@ const [showAllMobileEvents, setShowAllMobileEvents] =
 
             </div>
 
+            {lastUpdated !== null && (
+
+              <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-semibold text-slate-600 sm:text-[11px]">
+
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
+
+                {ar
+                  ? "آخر تعديل للبيانات:"
+                  : "Data last changed:"}
+
+                <time
+                  dateTime={
+                    new Date(lastUpdated).toISOString()
+                  }
+                  className="font-bold text-slate-700"
+                >
+
+                  {formatDate(
+                    dateKey(lastUpdated, timezone),
+                    ar,
+                    true
+                  )}
+
+                  {" · "}
+
+                  {formatTime(lastUpdated, timezone)}
+
+                </time>
+
+              </div>
+
+            )}
+
           </div>
 
         </div>
 
-        {/* =============================================
+        
+
+                      {/* =============================================
             PERIOD SELECTOR
         ============================================= */}
 
-        <div className="border-b border-slate-200 bg-[#f8fafc] px-2.5 py-2 sm:px-4">
+        <div className="border-b border-slate-200 bg-[#f1f5f9] px-2 py-1.5 md:px-2.5 md:py-2.5 md:sm:px-5">
 
-          <div className="grid w-full min-w-0 grid-cols-3 gap-1.5">
+          <div className="grid w-full min-w-0 grid-cols-3 gap-1 rounded-lg border border-slate-200 bg-white p-1 md:gap-1.5 md:rounded-xl">
 
-            {periods.map((item) => (
+            {periods.map((item) => {
 
-              <button
-                key={item.value}
-                type="button"
-                aria-pressed={period === item.value}
-                onClick={() =>
-                  changePeriod(item.value)
-                }
-                className={`min-h-9 min-w-0 rounded-md px-1 py-1.5 text-[11px] font-bold leading-5 transition sm:text-[12px] lg:min-h-[42px] lg:text-[14px] ${
-                  period === item.value
-                    ? "bg-brand-600 text-white"
-                    : "text-slate-600 hover:bg-white hover:text-brand-600"
-                }`}
-              >
+              const active =
+                displayedWeekPeriod === item.value;
 
-                {item.label}
+              return (
 
-              </button>
+                <button
+                  key={item.value}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() =>
+                    changePeriod(item.value)
+                  }
+                  className={`min-h-8 min-w-0 rounded-md px-1 py-1.5 text-[11px] font-black leading-5 transition md:min-h-9 md:rounded-lg md:py-2 md:text-[13px] lg:min-h-[42px] lg:text-[14px] ${
+                    active
+                      ? "bg-[linear-gradient(135deg,#123967_0%,#2059a4_100%)] text-white shadow-[0_3px_10px_rgba(29,78,145,0.18)]"
+                      : "text-slate-600 hover:bg-blue-50 hover:text-brand-600"
+                  }`}
+                >
 
-            ))}
+                  {item.label}
+
+                </button>
+
+              );
+
+            })}
 
           </div>
 
         </div>
 
-        {/* =============================================
-            COMPACT WEEK DAYS — NO HORIZONTAL SCROLL
+                {/* =============================================
+            PREMIUM WEEK DAYS
+            DESKTOP AND TABLET ONLY
         ============================================= */}
 
         {weekDays.length > 0 && (
 
-          <div className="hidden border-b border-slate-200 bg-white px-2.5 py-2 sm:px-4 md:block">
+          <div className="hidden border-b border-slate-200 bg-[#f8fafc] px-3 py-2.5 sm:px-4 md:block">
 
-            <div className="grid w-full min-w-0 grid-cols-7 gap-1 sm:gap-2">
+            <div className="grid w-full min-w-0 grid-cols-7 gap-1.5 lg:gap-2">
 
               {weekDays.map((day) => {
 
@@ -1807,40 +2083,61 @@ const [showAllMobileEvents, setShowAllMobileEvents] =
                     key={day}
                     type="button"
                     aria-pressed={active}
-                    aria-label={
-                      formatDate(day, ar)
+                    aria-current={
+                      isToday ? "date" : undefined
                     }
-                    title={
-                      formatDate(day, ar)
-                    }
+                    aria-label={formatDate(day, ar)}
+                    title={formatDate(day, ar)}
                     onClick={() => {
 
-  setSelectedDay(day);
+                      if (active) {
 
-  setPeriod("day");
+                        setSelectedDay("");
 
-  setExpandedEvent(null);
+                        changePeriod(
+                          displayedWeekPeriod
+                        );
 
-  setShowAllMobileEvents(false);
+                        return;
 
-}}
+                      }
 
-                    
-                    className={`relative min-w-0 rounded-md border px-0.5 py-1.5 text-center transition sm:px-2 sm:py-2 ${
+                      setSelectedDay(day);
+
+                      setPeriod("day");
+
+                      setExpandedEvent(null);
+
+                      setShowAllMobileEvents(false);
+
+                    }}
+                    className={`relative min-w-0 overflow-hidden rounded-lg border px-1 py-2 text-center transition lg:px-2 ${
                       active
-                        ? "border-brand-500 bg-brand-50"
-                        : "border-slate-200 bg-white hover:border-blue-300"
+                        ? "border-brand-500 bg-brand-50 ring-1 ring-brand-500 shadow-sm"
+                        : isToday
+                          ? "border-blue-300 bg-[#eaf3ff] shadow-sm"
+                          : "border-slate-200 bg-white hover:border-blue-300 hover:bg-blue-50"
                     }`}
                   >
 
-                    <div className="truncate text-[9px] font-medium text-slate-500 sm:text-[11px]">
+                    {(active || isToday) && (
+
+                      <span className="absolute inset-x-0 top-0 h-[3px] bg-brand-500" />
+
+                    )}
+
+                    <div className={`truncate text-[11px] font-bold lg:text-[12px] ${
+                      active || isToday
+                        ? "text-brand-600"
+                        : "text-slate-600"
+                    }`}>
 
                       {formatWeekday(day, ar)}
 
                     </div>
 
-                    <div className={`mt-0.5 text-[15px] font-black leading-5 tabular-nums sm:text-[18px] ${
-                      active
+                    <div className={`mt-0.5 text-[19px] font-black leading-6 tabular-nums lg:text-[22px] ${
+                      active || isToday
                         ? "text-brand-600"
                         : "text-[#102747]"
                     }`}>
@@ -1849,33 +2146,39 @@ const [showAllMobileEvents, setShowAllMobileEvents] =
 
                     </div>
 
-                    <div className="mt-0.5 flex min-w-0 items-center justify-center gap-1">
+                    <div className="mt-1 flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5">
 
-                      {count.high > 0 && (
-
-                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-rose-500" />
-
-                      )}
-
-                      <span className="text-[9px] font-medium text-slate-500 sm:text-[10px]">
+                      <span className="text-[10px] font-semibold text-slate-500 lg:text-[11px]">
 
                         {count.total}
 
-                        <span className="hidden sm:inline">
+                        {" "}
+
+                        {ar ? "أخبار" : "events"}
+
+                      </span>
+
+                      {count.high > 0 && (
+
+                        <span className="inline-flex items-center gap-1 text-[9px] font-black text-rose-600 lg:text-[10px]">
+
+                          <span className="h-1.5 w-1.5 rounded-full bg-rose-500" />
+
+                          {count.high}
 
                           {" "}
 
-                          {ar ? "أخبار" : "events"}
+                          {ar ? "مهمة" : "high"}
 
                         </span>
 
-                      </span>
+                      )}
 
                     </div>
 
                     {isToday && (
 
-                      <span className="absolute end-1 top-1 h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                      <span className="absolute end-1.5 top-1.5 h-2 w-2 rounded-full bg-emerald-500" />
 
                     )}
 
@@ -2145,11 +2448,95 @@ const [showAllMobileEvents, setShowAllMobileEvents] =
 
         </div>
 
-        {/* =============================================
-            IMPORTANCE LEGEND
+                {/* =============================================
+            MOBILE TIMEZONE & LAST UPDATE
         ============================================= */}
 
-        <div className="hidden items-center justify-between gap-3 border-b border-slate-200 px-4 py-2 sm:flex">
+        <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-2 gap-y-1 border-b border-slate-200 bg-[#f8fafc] px-2.5 py-1.5 md:hidden">
+
+          <div className="flex min-w-0 items-center gap-1.5 text-slate-500">
+
+            <ClockIcon />
+
+            <select
+              aria-label={
+                ar ? "المنطقة الزمنية" : "Time zone"
+              }
+              value={selectedTimezone}
+              onChange={(event) =>
+                changeTimezone(event.target.value)
+              }
+              className="h-8 w-[110px] min-w-0 rounded-md border border-slate-200 bg-white px-1.5 text-[11px] font-bold text-[#102747] outline-none focus:border-brand-500"
+            >
+
+              <option value="auto">
+
+                {ar ? "التوقيت المحلي" : "Local time"}
+
+              </option>
+
+              {TIMEZONES.map(
+                ([zone, nameAr, nameEn]) => (
+
+                  <option key={zone} value={zone}>
+
+                    {ar ? nameAr : nameEn}
+
+                  </option>
+
+                )
+              )}
+
+            </select>
+
+            <span
+              dir="ltr"
+              className="shrink-0 text-[10px] font-black tabular-nums text-brand-600"
+            >
+
+              {now === null
+                ? "—"
+                : getOffset(now, timezone)}
+
+            </span>
+
+          </div>
+
+          {lastUpdated !== null && (
+
+            <div className="flex items-center gap-1 text-[10px] font-semibold text-slate-500">
+
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
+
+              {ar ? "آخر تعديل:" : "Updated:"}
+
+              <time
+                dateTime={
+                  new Date(lastUpdated).toISOString()
+                }
+                title={formatDate(
+                  dateKey(lastUpdated, timezone),
+                  ar,
+                  true
+                )}
+                className="font-bold tabular-nums text-slate-700"
+              >
+
+                {formatTime(lastUpdated, timezone)}
+
+              </time>
+
+            </div>
+
+          )}
+
+        </div>
+
+                {/* =============================================
+            IMPORTANCE LEGEND & RESULTS
+        ============================================= */}
+
+        <div className="hidden items-center justify-between gap-3 border-b border-slate-200 bg-[#f8fafc] px-5 py-2.5 sm:flex">
 
           <div className="flex flex-wrap items-center gap-4">
 
@@ -2157,7 +2544,13 @@ const [showAllMobileEvents, setShowAllMobileEvents] =
 
               <span
                 key={level}
-                className="flex items-center gap-1.5 text-[10px] font-medium text-slate-500"
+                className={`flex items-center gap-1.5 rounded-md px-2 py-1 text-[11px] font-bold ${
+                  level === 3
+                    ? "bg-rose-50 text-rose-700"
+                    : level === 2
+                      ? "bg-orange-50 text-orange-700"
+                      : "bg-amber-50 text-amber-700"
+                }`}
               >
 
                 <Importance
@@ -2167,15 +2560,15 @@ const [showAllMobileEvents, setShowAllMobileEvents] =
 
                 {ar
                   ? level === 3
-                    ? "مرتفعة"
+                    ? "مرتفعة الأهمية"
                     : level === 2
-                      ? "متوسطة"
-                      : "منخفضة"
+                      ? "متوسطة الأهمية"
+                      : "منخفضة الأهمية"
                   : level === 3
-                    ? "High"
+                    ? "High impact"
                     : level === 2
-                      ? "Medium"
-                      : "Low"}
+                      ? "Medium impact"
+                      : "Low impact"}
 
               </span>
 
@@ -2183,67 +2576,55 @@ const [showAllMobileEvents, setShowAllMobileEvents] =
 
           </div>
 
-          {lastUpdated !== null && (
+          <div className="shrink-0 text-[11px] font-bold text-slate-500">
 
-            <span className="text-[10px] text-slate-500">
+            {ar
+              ? `عرض ${filteredEvents.length} حدث اقتصادي`
+              : `Showing ${filteredEvents.length} economic events`}
 
-              {ar
-                ? "آخر تعديل للبيانات: "
-                : "Data last changed: "}
-
-              <time
-                dateTime={
-                  new Date(lastUpdated).toISOString()
-                }
-              >
-
-                {formatDate(
-                  dateKey(lastUpdated, timezone),
-                  ar,
-                  true
-                )}
-
-                {" · "}
-
-                {formatTime(lastUpdated, timezone)}
-
-              </time>
-
-            </span>
-
-          )}
+          </div>
 
         </div>
 
-        {/* =============================================
-            DESKTOP TABLE
+                    {/* =============================================
+            PREMIUM DESKTOP ECONOMIC CALENDAR
         ============================================= */}
 
         {groupedEvents.length > 0 && (
 
-          <div className="hidden w-full min-w-0 max-w-full overflow-x-auto md:block">
+          <div className="hidden w-full min-w-0 max-w-full md:block">
 
-            <table className="w-full min-w-[680px] table-fixed border-collapse">
+            <table className="w-full table-fixed border-separate border-spacing-0">
 
               <colgroup>
 
                 <col className="w-[9%]" />
-                <col className="w-[11%]" />
+
+                <col className="w-[9%]" />
+
                 <col className="w-[7%]" />
-                <col className="w-[43%]" />
-                <col className="w-[10%]" />
-                <col className="w-[10%]" />
-                <col className="w-[10%]" />
+
+                <col className="w-[39%]" />
+
+                <col className="w-[12%]" />
+
+                <col className="w-[12%]" />
+
+                <col className="w-[12%]" />
 
               </colgroup>
 
-              <thead className="bg-[#102747] text-white">
+              {/* =========================================
+                  TABLE HEADING
+              ========================================= */}
 
-                <tr className="text-[12px] font-bold">
+              <thead className="sticky top-[72px] z-20 bg-[linear-gradient(270deg,#071c34_0%,#0b3157_55%,#0d426f_100%)] text-white shadow-[0_4px_12px_rgba(15,23,42,0.18)]">
+
+                <tr className="text-[12px] font-black lg:text-[14px]">
 
                   <th
                     scope="col"
-                    className="px-2 py-3 text-center"
+                    className="border-b border-white/10 px-2 py-3.5 text-center"
                   >
 
                     {ar ? "الوقت" : "Time"}
@@ -2252,7 +2633,7 @@ const [showAllMobileEvents, setShowAllMobileEvents] =
 
                   <th
                     scope="col"
-                    className="px-2 py-3 text-center"
+                    className="border-b border-white/10 px-2 py-3.5 text-center"
                   >
 
                     {ar ? "العملة" : "Currency"}
@@ -2261,7 +2642,7 @@ const [showAllMobileEvents, setShowAllMobileEvents] =
 
                   <th
                     scope="col"
-                    className="px-2 py-3 text-center"
+                    className="border-b border-white/10 px-1 py-3.5 text-center"
                   >
 
                     {ar ? "الأهمية" : "Impact"}
@@ -2270,7 +2651,7 @@ const [showAllMobileEvents, setShowAllMobileEvents] =
 
                   <th
                     scope="col"
-                    className="px-3 py-3 text-start"
+                    className="border-b border-white/10 px-3 py-3.5 text-start lg:px-4"
                   >
 
                     {ar
@@ -2281,7 +2662,7 @@ const [showAllMobileEvents, setShowAllMobileEvents] =
 
                   <th
                     scope="col"
-                    className="px-2 py-3 text-center"
+                    className="border-b border-s border-white/10 px-1 py-3.5 text-center"
                   >
 
                     {ar ? "الفعلي" : "Actual"}
@@ -2290,7 +2671,7 @@ const [showAllMobileEvents, setShowAllMobileEvents] =
 
                   <th
                     scope="col"
-                    className="px-2 py-3 text-center"
+                    className="border-b border-s border-white/10 px-1 py-3.5 text-center"
                   >
 
                     {ar ? "المتوقع" : "Forecast"}
@@ -2299,7 +2680,7 @@ const [showAllMobileEvents, setShowAllMobileEvents] =
 
                   <th
                     scope="col"
-                    className="px-2 py-3 text-center"
+                    className="border-b border-s border-white/10 px-1 py-3.5 text-center"
                   >
 
                     {ar ? "السابق" : "Previous"}
@@ -2310,258 +2691,458 @@ const [showAllMobileEvents, setShowAllMobileEvents] =
 
               </thead>
 
-              {groupedEvents.map(([date, items]) => (
+              {/* =========================================
+                  DAILY GROUPS
+              ========================================= */}
 
-                <tbody key={date}>
+              {groupedEvents.map(([date, items]) => {
 
-                  {/* DATE GROUP */}
+                const isToday =
+                  date === today;
 
-                  <tr className="border-b border-blue-100 bg-[#eaf1f9]">
+                const highCount =
+                  items.filter(
+                    (event) =>
+                      event.importance === 3
+                  ).length;
 
-                    <th
-                      scope="rowgroup"
-                      colSpan={7}
-                      className="px-3 py-2 text-start"
-                    >
+                return (
 
-                      <div className="flex items-center justify-between gap-2">
+                  <tbody key={date}>
 
-                        <div className="flex items-center gap-2 text-[12px] font-black text-[#102747]">
+                    {/* =================================
+                        DAILY SECTION HEADER
+                    ================================= */}
 
-                          <CalendarIcon className="text-brand-600" />
+                    <tr>
 
-                          {formatDate(date, ar)}
+                      <th
+                        scope="rowgroup"
+                        colSpan={7}
+                        className={`border-b px-3 py-3 text-start lg:px-4 ${
+                          isToday
+                            ? "border-blue-300 bg-[#d3e5fb]"
+                            : "border-[#c9d6e5] bg-[#e0e9f3]"
+                        }`}
+                      >
 
-                          {date === today && (
+                        <div className="flex items-center justify-between gap-3">
 
-                            <span className="rounded bg-brand-600 px-2 py-0.5 text-[9px] text-white">
+                          {/* DATE */}
 
-                              {ar ? "اليوم" : "Today"}
+                          <div className="flex min-w-0 items-center gap-2.5">
 
-                            </span>
+                            <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${
+                              isToday
+                                ? "bg-white text-brand-600"
+                                : "bg-[#cedbea] text-[#244d77]"
+                            }`}>
 
-                          )}
-
-                        </div>
-
-                        <span className="text-[10px] font-medium text-slate-500">
-
-                          {items.length}
-
-                          {" "}
-
-                          {ar ? "أحداث" : "events"}
-
-                        </span>
-
-                      </div>
-
-                    </th>
-
-                  </tr>
-
-                  {/* EVENT ROWS */}
-
-                  {items.map((event, index) => {
-
-                    const expanded =
-                      expandedEvent === event.event_key;
-
-                    const past =
-                      isPast(event);
-
-                    return (
-
-                      <Fragment key={event.event_key}>
-
-                        <tr className={`border-b border-slate-100 transition hover:bg-blue-50/60 ${
-                          index % 2 === 0
-                            ? "bg-white"
-                            : "bg-[#f8fafc]"
-                        }`}>
-
-                          {/* TIME */}
-
-                          <td className="px-2 py-2.5 text-center">
-
-                            <span
-                              dir="ltr"
-                              className={`text-[12px] font-bold tabular-nums ${
-                                past
-                                  ? "text-slate-400"
-                                  : "text-[#102747]"
-                              }`}
-                            >
-
-                              {getTimeLabel(event)}
+                              <CalendarIcon />
 
                             </span>
 
-                          </td>
+                            <span className="text-[13px] font-black leading-6 text-[#102747] lg:text-[15px]">
 
-                          {/* CURRENCY */}
+                              {formatDate(date, ar)}
 
-                          <td className="px-2 py-2.5">
+                            </span>
 
-                            <div className="flex items-center justify-center gap-1.5">
+                            {isToday && (
 
-                              <CountryFlag
-                                code={event.country_code}
-                              />
+                              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-[#174b88] px-2.5 py-1 text-[10px] font-black text-white">
 
-                              <span
-                                dir="ltr"
-                                className="text-[12px] font-bold text-[#102747]"
-                              >
+                                <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
 
-                                {event.currency}
+                                {ar ? "اليوم" : "Today"}
 
                               </span>
 
-                            </div>
+                            )}
 
-                          </td>
+                          </div>
 
-                          {/* IMPORTANCE */}
+                          {/* DAILY STATISTICS */}
 
-                          <td className="px-2 py-2.5 text-center">
+                          <div className="flex shrink-0 items-center gap-2 lg:gap-3">
 
-                            <Importance
-                              level={event.importance}
-                              ar={ar}
-                            />
+                            {highCount > 0 && (
 
-                          </td>
+                              <span className="inline-flex items-center gap-1.5 rounded-md border border-rose-200 bg-[#fff0f2] px-2 py-1 text-[10px] font-black text-rose-700 lg:text-[11px]">
 
-                          {/* EVENT NAME */}
+                                <span className="h-1.5 w-1.5 rounded-full bg-rose-600" />
 
-                          <td className="min-w-0 px-3 py-2.5">
+                                {highCount}
 
-                            {event.guide ? (
+                                {" "}
 
-                              <button
-                                type="button"
-                                aria-expanded={expanded}
-                                onClick={() =>
-                                  setExpandedEvent(
+                                {ar
+                                  ? "أخبار مهمة"
+                                  : "high impact"}
+
+                              </span>
+
+                            )}
+
+                            <span className="rounded-md border border-white/70 bg-white/70 px-2.5 py-1 text-[11px] font-bold text-slate-600">
+
+                              {items.length}
+
+                              {" "}
+
+                              {ar ? "أحداث" : "events"}
+
+                            </span>
+
+                          </div>
+
+                        </div>
+
+                      </th>
+
+                    </tr>
+
+                    {/* =================================
+                        ECONOMIC EVENT ROWS
+                    ================================= */}
+
+                    {items.map((event, index) => {
+
+                      const expanded =
+                        expandedEvent ===
+                        event.event_key;
+
+                      const past =
+                        isPast(event);
+
+                      const isUpcoming =
+                        event.event_key ===
+                        upcomingEventKey;
+
+                      const isHighImpact =
+                        event.importance === 3;
+
+                      /* ROW BACKGROUND */
+
+                      const rowBackground =
+                        isUpcoming
+                          ? "bg-[#e2efff] hover:bg-[#d7e9ff]"
+                          : isHighImpact
+                            ? "bg-[#fff0f2] hover:bg-[#ffe6eb]"
+                            : index % 2 === 0
+                              ? "bg-white hover:bg-[#edf5ff]"
+                              : "bg-[#f5f8fc] hover:bg-[#edf5ff]";
+
+                      /* ROW BORDER */
+
+                      const rowBorder =
+                        isUpcoming
+                          ? "border-b border-blue-300 shadow-[inset_0_1px_0_#93baf0]"
+                          : isHighImpact
+                            ? "border-b border-rose-200"
+                            : "border-b border-[#dce4ee]";
+
+                      /* EVENT TITLE */
+
+                      const eventTitleClass =
+                        `min-w-0 break-words text-[13px] leading-[1.65] lg:text-[15px] ${
+                          isUpcoming
+                            ? "font-black text-[#164b91]"
+                            : isHighImpact
+                              ? "font-black text-[#102747]"
+                              : "font-semibold text-[#334155]"
+                        }`;
+
+                      /* VALUE COLORS */
+
+                      const actualColor =
+                        formatCalendarValue(
+                          event.actual
+                        ) === "—"
+                          ? "text-slate-400"
+                          : getValueColor(
+                              event.actual,
+                              event.forecast
+                            ).replace(
+                              "text-slate-500",
+                              "text-slate-800"
+                            ).replace(
+                              "text-slate-600",
+                              "text-slate-800"
+                            );
+
+                      const forecastColor =
+                        formatCalendarValue(
+                          event.forecast
+                        ) === "—"
+                          ? "text-slate-400"
+                          : getValueColor(
+                              event.forecast,
+                              event.previous
+                            ).replace(
+                              "text-slate-500",
+                              "text-slate-800"
+                            ).replace(
+                              "text-slate-600",
+                              "text-slate-800"
+                            );
+
+                      return (
+
+                        <Fragment key={event.event_key}>
+
+                          <tr
+                            id={`desktop-event-${event.event_key}`}
+                            className={`scroll-mt-32 transition-colors duration-150 ${rowBackground}`}
+                          >
+
+                            {/* =========================
+                                TIME
+                            ========================= */}
+
+                            <td className={`relative px-1.5 py-3 text-center align-middle lg:px-2 lg:py-3.5 ${rowBorder}`}>
+
+                              {(isUpcoming ||
+                                isHighImpact) && (
+
+                                <span className={`absolute inset-y-0 start-0 w-1 ${
+                                  isUpcoming
+                                    ? "bg-[#2471df]"
+                                    : "bg-[#e11d48]"
+                                }`} />
+
+                              )}
+
+                              <div className="flex flex-col items-center justify-center gap-1">
+
+                                <span
+                                  dir="ltr"
+                                  className={`text-[12px] font-extrabold tabular-nums lg:text-[14px] ${
+                                    isUpcoming
+                                      ? "text-blue-700"
+                                      : past
+                                        ? "text-slate-400"
+                                        : "text-[#102747]"
+                                  }`}
+                                >
+
+                                  {getTimeLabel(event)}
+
+                                </span>
+
+                                {isUpcoming && (
+
+                                  <span className="inline-flex items-center gap-1 rounded-md bg-[#2471df] px-2 py-0.5 text-[9px] font-black text-white shadow-sm lg:text-[10px]">
+
+                                    <span className="h-1.5 w-1.5 rounded-full bg-white" />
+
+                                    {ar ? "القادم" : "Next"}
+
+                                  </span>
+
+                                )}
+
+                              </div>
+
+                            </td>
+
+                            {/* =========================
+                                CURRENCY
+                            ========================= */}
+
+                            <td className={`px-1 py-3 text-center align-middle lg:px-2 ${rowBorder}`}>
+
+                              <div className="flex items-center justify-center gap-1.5">
+
+                                <CountryFlag
+                                  code={event.country_code}
+                                />
+
+                                <span
+                                  dir="ltr"
+                                  className="text-[12px] font-black text-[#102747] lg:text-[13px]"
+                                >
+
+                                  {event.currency}
+
+                                </span>
+
+                              </div>
+
+                            </td>
+
+                            {/* =========================
+                                IMPORTANCE
+                            ========================= */}
+
+                            <td className={`px-1 py-3 text-center align-middle ${rowBorder}`}>
+
+                              <span className={`inline-flex min-h-8 min-w-8 items-center justify-center rounded-lg ${
+                                isHighImpact
+                                  ? "border border-rose-200 bg-rose-100"
+                                  : ""
+                              }`}>
+
+                                <Importance
+                                  level={event.importance}
+                                  ar={ar}
+                                />
+
+                              </span>
+
+                            </td>
+
+                            {/* =========================
+                                EVENT NAME
+                            ========================= */}
+
+                            <td className={`min-w-0 px-3 py-3 text-start align-middle lg:px-4 lg:py-3.5 ${rowBorder}`}>
+
+                              {event.guide ? (
+
+                                <button
+                                  type="button"
+                                  aria-expanded={expanded}
+                                  onClick={() =>
+                                    setExpandedEvent(
+                                      expanded
+                                        ? null
+                                        : event.event_key
+                                    )
+                                  }
+                                  className="inline-flex max-w-full items-center gap-2 text-start transition hover:text-brand-600"
+                                >
+
+                                  <span className={eventTitleClass}>
+
+                                    {getEventName(event)}
+
+                                  </span>
+
+                                  <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border text-[13px] font-black transition lg:h-[22px] lg:w-[22px] ${
                                     expanded
-                                      ? null
-                                      : event.event_key
-                                  )
-                                }
-                                className="flex w-full min-w-0 items-center justify-between gap-2 text-start hover:text-brand-600"
-                              >
+                                      ? "border-brand-500 bg-brand-600 text-white"
+                                      : "border-blue-200 bg-[#eaf2fc] text-brand-600 hover:border-brand-400 hover:bg-blue-100"
+                                  }`}>
 
-                                <span className={`min-w-0 break-words text-[13px] leading-6 ${
-                                  event.importance === 3
-                                    ? "font-bold text-[#102747]"
-                                    : "font-medium text-slate-700"
-                                }`}>
+                                    {expanded ? "−" : "+"}
+
+                                  </span>
+
+                                </button>
+
+                              ) : (
+
+                                <span className={eventTitleClass}>
 
                                   {getEventName(event)}
 
                                 </span>
 
-                                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-50 text-[13px] font-bold text-brand-600">
-
-                                  {expanded ? "−" : "+"}
-
-                                </span>
-
-                              </button>
-
-                            ) : (
-
-                              <span className={`break-words text-[13px] leading-6 ${
-                                event.importance === 3
-                                  ? "font-bold text-[#102747]"
-                                  : "font-medium text-slate-700"
-                              }`}>
-
-                                {getEventName(event)}
-
-                              </span>
-
-                            )}
-
-                          </td>
-
-                          {/* ACTUAL */}
-
-                          <td
-                            dir="ltr"
-                            className={`break-words px-2 py-2.5 text-center text-[13px] font-black tabular-nums ${getValueColor(
-                              event.actual,
-                              event.forecast
-                            )}`}
-                          >
-
-                            {formatCalendarValue(
-                              event.actual
-                            )}
-
-                          </td>
-
-                          {/* FORECAST */}
-
-                          <td
-                            dir="ltr"
-                            className={`break-words px-2 py-2.5 text-center text-[13px] font-bold tabular-nums ${getValueColor(
-                              event.forecast,
-                              event.previous
-                            )}`}
-                          >
-
-                            {formatCalendarValue(
-                              event.forecast
-                            )}
-
-                          </td>
-
-                          {/* PREVIOUS */}
-
-                          <td
-                            dir="ltr"
-                            className="break-words px-2 py-2.5 text-center text-[13px] font-medium tabular-nums text-slate-500"
-                          >
-
-                            {formatCalendarValue(
-                              event.previous
-                            )}
-
-                          </td>
-
-                        </tr>
-
-                        {expanded && event.guide && (
-
-                          <tr>
-
-                            <td
-                              colSpan={7}
-                              className="p-3"
-                            >
-
-                              <EventGuide
-                                event={event}
-                                ar={ar}
-                              />
+                              )}
 
                             </td>
 
+                            {/* =========================
+                                ACTUAL VALUE
+                            ========================= */}
+
+                            <td className={`border-s border-slate-200/60 px-1.5 py-3 text-center align-middle lg:px-2 ${rowBorder}`}>
+
+                              <span
+                                dir="ltr"
+                                className={`inline-block max-w-full break-words text-[13px] font-black leading-6 tabular-nums lg:text-[15px] ${actualColor}`}
+                              >
+
+                                {formatCalendarValue(
+                                  event.actual
+                                )}
+
+                              </span>
+
+                            </td>
+
+                            {/* =========================
+                                FORECAST VALUE
+                            ========================= */}
+
+                            <td className={`border-s border-slate-200/60 px-1.5 py-3 text-center align-middle lg:px-2 ${rowBorder}`}>
+
+                              <span
+                                dir="ltr"
+                                className={`inline-block max-w-full break-words text-[13px] font-extrabold leading-6 tabular-nums lg:text-[15px] ${forecastColor}`}
+                              >
+
+                                {formatCalendarValue(
+                                  event.forecast
+                                )}
+
+                              </span>
+
+                            </td>
+
+                                                        {/* =========================
+                                PREVIOUS VALUE
+                            ========================= */}
+
+                            <td className={`border-s border-slate-200/60 px-1.5 py-3 text-center align-middle lg:px-2 ${rowBorder}`}>
+
+                              <span
+                                dir="ltr"
+                                className={`inline-block max-w-full break-words text-[13px] font-bold leading-6 tabular-nums lg:text-[15px] ${
+                                  formatCalendarValue(
+                                    event.previous
+                                  ) === "—"
+                                    ? "text-slate-400"
+                                    : "text-[#25364d]"
+                                }`}
+                              >
+
+                                {formatCalendarValue(
+                                  event.previous
+                                )}
+
+                              </span>
+
+                                                        </td>
+
                           </tr>
 
-                        )}
+                          {/* =========================
+                              EXPANDED EVENT GUIDE
+                          ========================= */}
 
-                      </Fragment>
+                          {expanded && event.guide && (
 
-                    );
+                            <tr className="bg-[#edf5ff]">
 
-                  })}
+                              <td
+                                colSpan={7}
+                                className="border-b border-blue-200 p-3 lg:p-4"
+                              >
 
-                </tbody>
+                                <EventGuide
+                                  event={event}
+                                  ar={ar}
+                                />
 
-              ))}
+                              </td>
+
+                            </tr>
+
+                          )}
+
+                        </Fragment>
+
+                      );
+
+                    })}
+
+                  </tbody>
+
+                );
+
+              })}
 
             </table>
 
@@ -2569,7 +3150,7 @@ const [showAllMobileEvents, setShowAllMobileEvents] =
 
         )}
 
-               {/* =============================================
+                  {/* =============================================
             MOBILE ECONOMIC EVENTS
         ============================================= */}
 
@@ -2578,213 +3159,269 @@ const [showAllMobileEvents, setShowAllMobileEvents] =
           className="w-full min-w-0 max-w-full md:hidden"
         >
 
-          {mobileGroupedEvents.map(([date, items]) => (
+          {mobileGroupedEvents.map(([date, items]) => {
 
-            <div
-              key={date}
-              className="w-full min-w-0 max-w-full"
-            >
+            const isToday =
+              date === today;
 
-              {/* DATE HEADER */}
+            return (
 
-              <div className="flex min-w-0 items-center justify-between gap-2 border-y border-[#203b5c] bg-[#102747] px-3 py-3">
+              <div
+                key={date}
+                className="w-full min-w-0 max-w-full"
+              >
 
-                <div className="flex min-w-0 items-center gap-2">
+                {/* MOBILE DATE HEADER */}
 
-                  <CalendarIcon className="text-blue-200" />
+                <div className={`flex min-w-0 items-center justify-between gap-2 border-y px-3 py-3 ${
+                  isToday
+                    ? "border-blue-700 bg-[#174b88]"
+                    : "border-[#203b5c] bg-[#102747]"
+                }`}>
 
-                  <h3 className="min-w-0 text-[12px] font-black leading-6 text-white">
+                  <div className="flex min-w-0 items-center gap-2">
 
-                    {formatDate(date, ar)}
+                    <CalendarIcon className="text-blue-200" />
 
-                  </h3>
+                    <h3 className="min-w-0 text-[12px] font-black leading-6 text-white">
 
-                  {date === today && (
+                      {formatDate(date, ar)}
 
-                    <span className="shrink-0 rounded bg-white/15 px-1.5 py-0.5 text-[10px] font-bold text-white">
+                    </h3>
 
-                      {ar ? "اليوم" : "Today"}
+                    {isToday && (
 
-                    </span>
+                      <span className="shrink-0 rounded-md bg-white/15 px-1.5 py-0.5 text-[10px] font-bold text-white">
 
-                  )}
+                        {ar ? "اليوم" : "Today"}
+
+                      </span>
+
+                    )}
+
+                  </div>
+
+                  <span className="shrink-0 text-[11px] font-medium text-blue-100">
+
+                    {items.length}
+
+                    {" "}
+
+                    {ar ? "أخبار" : "events"}
+
+                  </span>
 
                 </div>
 
-                <span className="shrink-0 text-[11px] font-medium text-blue-100">
+                {/* MOBILE EVENT ROWS */}
 
-                  {items.length}
+                {items.map((event, index) => {
 
-                  {" "}
+                  const expanded =
+                    expandedEvent ===
+                    event.event_key;
 
-                  {ar ? "أخبار" : "events"}
+                  const isUpcoming =
+                    event.event_key ===
+                    upcomingEventKey;
 
-                </span>
+                  const isHighImpact =
+                    event.importance === 3;
 
-              </div>
+                  const past =
+                    isPast(event);
 
-              {/* MOBILE EVENT ROWS */}
+                  return (
 
-              {items.map((event, index) => {
+                    <article
+                      id={`mobile-event-${event.event_key}`}
+                      key={event.event_key}
+                      className={`relative w-full min-w-0 max-w-full scroll-mt-28 border-b px-2.5 py-2.5 ${
+                        isUpcoming
+                          ? "border-blue-200 bg-[#eaf4ff]"
+                          : isHighImpact
+                            ? "border-rose-100 bg-[#fff6f7]"
+                            : index % 2 === 0
+                              ? "border-slate-200 bg-white"
+                              : "border-slate-200 bg-[#fafbfd]"
+                      }`}
+                    >
 
-                const expanded =
-                  expandedEvent === event.event_key;
+                      {(isUpcoming ||
+                        isHighImpact) && (
 
-                return (
+                        <span className={`absolute inset-y-0 start-0 w-[3px] ${
+                          isUpcoming
+                            ? "bg-blue-500"
+                            : "bg-rose-400"
+                        }`} />
 
-                  <article
-                    key={event.event_key}
-                    className={`w-full min-w-0 max-w-full border-b border-slate-200 px-2.5 py-2.5 ${
-                      index % 2 === 0
-                        ? "bg-white"
-                        : "bg-[#fafbfd]"
-                    }`}
-                  >
+                      )}
 
-                    {/* TIME, CURRENCY AND IMPORTANCE */}
+                      {/* TIME, CURRENCY AND IMPORTANCE */}
 
-                    <div className="flex min-w-0 items-center justify-between gap-2">
+                      <div className="flex min-w-0 items-center justify-between gap-2">
 
-                      <div className="flex min-w-0 items-center gap-1.5">
+                        <div className="flex min-w-0 items-center gap-1.5">
 
-                        <CountryFlag
-                          code={event.country_code}
-                        />
-
-                        <span
-                          dir="ltr"
-                          className="text-[12px] font-black text-[#102747]"
-                        >
-
-                          {event.currency}
-
-                        </span>
-
-                        <Importance
-                          level={event.importance}
-                          ar={ar}
-                        />
-
-                      </div>
-
-                      <div className="flex shrink-0 items-center gap-1.5">
-
-                        {isPast(event) && (
-
-                          <span
-                            title={
-                              ar
-                                ? "مضى الموعد"
-                                : "Time passed"
-                            }
-                            className="h-1.5 w-1.5 rounded-full bg-slate-300"
+                          <CountryFlag
+                            code={event.country_code}
                           />
 
-                        )}
+                          <span
+                            dir="ltr"
+                            className="text-[12px] font-black text-[#102747]"
+                          >
 
-                        <span
-                          dir="ltr"
-                          className={`text-[13px] font-bold tabular-nums ${
-                            isPast(event)
-                              ? "text-slate-400"
-                              : "text-brand-600"
-                          }`}
-                        >
+                            {event.currency}
 
-                          {getTimeLabel(event)}
+                          </span>
 
-                        </span>
+                          <Importance
+                            level={event.importance}
+                            ar={ar}
+                          />
+
+                          {isUpcoming && (
+
+                            <span className="inline-flex items-center gap-1 rounded-md bg-blue-600 px-1.5 py-0.5 text-[9px] font-black text-white">
+
+                              <span className="h-1.5 w-1.5 rounded-full bg-white motion-safe:animate-pulse" />
+
+                              {ar
+                                ? "القادم"
+                                : "Next"}
+
+                            </span>
+
+                          )}
+
+                        </div>
+
+                        <div className="flex shrink-0 items-center gap-1.5">
+
+                          {past && (
+
+                            <span
+                              title={
+                                ar
+                                  ? "مضى الموعد"
+                                  : "Time passed"
+                              }
+                              className="h-1.5 w-1.5 rounded-full bg-slate-300"
+                            />
+
+                          )}
+
+                          <span
+                            dir="ltr"
+                            className={`text-[13px] font-black tabular-nums ${
+                              past
+                                ? "text-slate-400"
+                                : "text-brand-600"
+                            }`}
+                          >
+
+                            {getTimeLabel(event)}
+
+                          </span>
+
+                        </div>
 
                       </div>
 
-                    </div>
+                      {/* EVENT NAME */}
 
-                    {/* EVENT NAME */}
+                      {event.guide ? (
 
-                    {event.guide ? (
+                        <button
+                          type="button"
+                          aria-expanded={expanded}
+                          onClick={() =>
+                            setExpandedEvent(
+                              expanded
+                                ? null
+                                : event.event_key
+                            )
+                          }
+                          className="mt-1.5 flex w-full min-w-0 max-w-full items-center justify-between gap-2 text-start"
+                        >
 
-                      <button
-                        type="button"
-                        aria-expanded={expanded}
-                        onClick={() =>
-                          setExpandedEvent(
+                          <span className={`min-w-0 break-words text-[14px] leading-[1.6] ${
+                            isUpcoming
+                              ? "font-black text-blue-800"
+                              : isHighImpact
+                                ? "font-extrabold text-[#102747]"
+                                : "font-medium text-slate-700"
+                          }`}>
+
+                            {getEventName(event)}
+
+                          </span>
+
+                          <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-[14px] font-black ${
                             expanded
-                              ? null
-                              : event.event_key
-                          )
-                        }
-                        className="mt-1.5 flex w-full min-w-0 max-w-full items-center justify-between gap-2 text-start"
-                      >
+                              ? "bg-brand-600 text-white"
+                              : "bg-blue-50 text-brand-600"
+                          }`}>
 
-                        <span className={`min-w-0 break-words text-[14px] leading-[1.6] ${
-                          event.importance === 3
-                            ? "font-bold text-[#102747]"
-                            : "font-medium text-slate-700"
+                            {expanded ? "−" : "+"}
+
+                          </span>
+
+                        </button>
+
+                      ) : (
+
+                        <h4 className={`mt-1.5 min-w-0 break-words text-[14px] leading-[1.6] ${
+                          isUpcoming
+                            ? "font-black text-blue-800"
+                            : isHighImpact
+                              ? "font-extrabold text-[#102747]"
+                              : "font-medium text-slate-700"
                         }`}>
 
                           {getEventName(event)}
 
-                        </span>
+                        </h4>
 
-                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-50 text-[14px] font-bold text-brand-600">
+                      )}
 
-                          {expanded ? "−" : "+"}
+                      {/* ACTUAL / FORECAST / PREVIOUS */}
 
-                        </span>
+                      <MobileEventValues
+                        event={event}
+                        ar={ar}
+                      />
 
-                      </button>
+                      {/* EXPANDED GUIDE */}
 
-                    ) : (
+                      {expanded && event.guide && (
 
-                      <h4 className={`mt-1.5 min-w-0 break-words text-[14px] leading-[1.6] ${
-                        event.importance === 3
-                          ? "font-bold text-[#102747]"
-                          : "font-medium text-slate-700"
-                      }`}>
+                        <div className="mt-3 min-w-0 max-w-full">
 
-                        {getEventName(event)}
+                          <EventGuide
+                            event={event}
+                            ar={ar}
+                          />
 
-                      </h4>
+                        </div>
 
-                    )}
+                      )}
 
-                    {/* ACTUAL / FORECAST / PREVIOUS */}
+                    </article>
 
-                    <MobileEventValues
-                      event={event}
-                      ar={ar}
-                    />
+                  );
 
-                    {/* EXPANDED EVENT GUIDE */}
+                })}
 
-                    {expanded && event.guide && (
+              </div>
 
-                      <div className="mt-3 min-w-0 max-w-full">
+            );
 
-                        <EventGuide
-                          event={event}
-                          ar={ar}
-                        />
+          })}
 
-                      </div>
-
-                    )}
-
-                  </article>
-
-                );
-
-              })}
-
-            
-            </div>
-
-          ))}
-
-
-          {/* ===========================================
-              MOBILE — SHOW MORE EVENTS
-          =========================================== */}
+          {/* MOBILE — SHOW MORE EVENTS */}
 
           {!hasFilters &&
             !activeDay &&
@@ -2814,27 +3451,13 @@ const [showAllMobileEvents, setShowAllMobileEvents] =
                     ? `عرض المزيد من الأخبار (${mobileHiddenCount})`
                     : `Show more events (${mobileHiddenCount})`}
 
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                    className="h-4 w-4 shrink-0"
-                  >
-
-                    <path d="m6 9 6 6 6-6" />
-
-                  </svg>
+                  <span aria-hidden="true">↓</span>
 
                 </button>
 
               </div>
 
             )}
-
 
           {/* MOBILE — COLLAPSE EVENTS */}
 
@@ -2852,7 +3475,9 @@ const [showAllMobileEvents, setShowAllMobileEvents] =
                     setShowAllMobileEvents(false);
 
                     document
-                      .getElementById("economic-events-table")
+                      .getElementById(
+                        "economic-events-table"
+                      )
                       ?.scrollIntoView({
                         behavior: "smooth",
                         block: "start",
@@ -2866,20 +3491,7 @@ const [showAllMobileEvents, setShowAllMobileEvents] =
                     ? "عرض مختصر للأخبار"
                     : "Show fewer events"}
 
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                    className="h-4 w-4 shrink-0"
-                  >
-
-                    <path d="m6 15 6-6 6 6" />
-
-                  </svg>
+                  <span aria-hidden="true">↑</span>
 
                 </button>
 
@@ -3084,89 +3696,7 @@ const [showAllMobileEvents, setShowAllMobileEvents] =
         </div>
 </section>
 
-      {/* ===============================================
-          NEXT IMPORTANT ECONOMIC EVENT
-          BELOW THE MAIN CALENDAR
-      =============================================== */}
-
-      {nextEvent && now !== null && (
-
-        <section className="w-full min-w-0 max-w-full rounded-xl border border-slate-200 bg-white p-3 sm:px-4">
-
-          <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-
-            <div className="flex min-w-0 flex-1 items-start gap-2">
-
-              <CountryFlag
-                code={nextEvent.country_code}
-              />
-
-              <div className="min-w-0">
-
-                <div className="flex items-center gap-1.5 text-[10px] font-bold text-brand-600">
-
-                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-rose-500" />
-
-                  {ar
-                    ? "الخبر المهم القادم"
-                    : "Next high-impact event"}
-
-                </div>
-
-                <h3 className="mt-0.5 break-words text-[13px] font-bold leading-6 text-[#102747] sm:text-[14px]">
-
-                  {getEventName(nextEvent)}
-
-                </h3>
-
-                <div className="mt-0.5 text-[10px] font-medium text-slate-500">
-
-                  {formatDate(
-                    getEventDate(nextEvent, timezone),
-                    ar,
-                    true
-                  )}
-
-                  {" · "}
-
-                  {getTimeLabel(nextEvent)}
-
-                  {" · "}
-
-                  {nextEvent.currency}
-
-                </div>
-
-              </div>
-
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-2 sm:justify-end">
-
-              <span className="text-[10px] font-medium text-slate-500">
-
-                {ar
-                  ? "الوقت المتبقي"
-                  : "Time remaining"}
-
-              </span>
-
-              <EventCountdown
-                target={
-                  Date.parse(
-                    nextEvent.event_datetime!
-                  )
-                }
-                ar={ar}
-              />
-
-            </div>
-
-          </div>
-
-        </section>
-
-      )}
+      
 
       {/* ===============================================
           CENTRAL BANK INTEREST RATES

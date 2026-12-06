@@ -664,7 +664,7 @@ function BankFlag({
 
 
 /* =========================================================
-   CENTRAL BANK RATE CARD
+   CENTRAL BANK RATE CARD — PREMIUM DESIGN
 ========================================================= */
 
 function BankRateCard({
@@ -677,172 +677,263 @@ function BankRateCard({
 
   const ar = language === "ar";
 
-  const details =
-    BANK_DETAILS[bank.slug];
+  const details = BANK_DETAILS[bank.slug];
 
   const name = ar
-
     ? bank.bank_short_name_ar ||
       bank.bank_name_ar ||
       details.nameAr
-
     : details.nameEn;
 
   const currency =
-    bank.currency_code ||
-    details.currency;
+    bank.currency_code || details.currency;
 
-  const meeting =
-    getNextMeeting(bank);
+  const meeting = getNextMeeting(bank);
 
   const basePath = ar
     ? "/interest-rates"
     : "/en/interest-rates";
 
+  const change = numeric(bank.last_change_bps);
+
+  const decisionBackground =
+    change === null
+      ? "border-slate-200 bg-slate-100"
+      : change > 0
+        ? "border-rose-200 bg-rose-50"
+        : change < 0
+          ? "border-emerald-200 bg-emerald-50"
+          : "border-blue-200 bg-blue-50";
+
   return (
 
     <Link
       href={`${basePath}/${bank.slug}`}
-      className="group flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white p-3.5 transition hover:border-blue-300 hover:bg-blue-50/30"
+      className="group relative flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-[#d6e0ed] bg-white shadow-[0_3px_12px_rgba(15,23,42,0.045)] transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-[0_8px_24px_rgba(15,23,42,0.09)]"
     >
 
-      {/* ===============================================
-          BANK NAME AND FLAG
-      =============================================== */}
+      {/* TOP ACCENT */}
 
-      <div className="flex min-w-0 items-center gap-2">
+      <div className="h-[3px] w-full bg-[linear-gradient(90deg,#123967_0%,#2875cc_100%)]" />
 
-        <BankFlag
-          code={details.flag}
-        />
+      {/* BANK CARD CONTENT */}
 
-        <div className="min-w-0 flex-1">
+      <div className="flex flex-1 flex-col p-3.5 xl:p-4">
 
-          <h3 className="text-[13px] font-black leading-6 text-[#102747] group-hover:text-brand-600">
+        {/* ===============================================
+            BANK NAME AND FLAG
+        =============================================== */}
 
-            {name}
+        <div className="flex min-h-[58px] min-w-0 items-start gap-2.5">
 
-          </h3>
+          <div className="mt-1 flex shrink-0 items-center justify-center rounded-lg border border-blue-100 bg-[#f1f6fc] p-1.5">
 
-          <span className="text-[10px] font-bold text-slate-500">
+            <BankFlag code={details.flag} />
 
-            {currency}
+          </div>
+
+          <div className="min-w-0 flex-1">
+
+            <h3 className="text-[14px] font-black leading-[1.65] text-[#102747] transition group-hover:text-brand-600 xl:text-[16px]">
+
+              {name}
+
+            </h3>
+
+            <span
+              dir="ltr"
+              className="mt-0.5 inline-flex text-[11px] font-extrabold tracking-wide text-slate-500"
+            >
+
+              {currency}
+
+            </span>
+
+          </div>
+
+          <span
+            aria-hidden="true"
+            className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-[15px] font-black text-brand-600 transition group-hover:border-blue-300 group-hover:bg-blue-100 ${
+              ar
+                ? "group-hover:-translate-x-0.5"
+                : "group-hover:translate-x-0.5"
+            }`}
+          >
+
+            {ar ? "←" : "→"}
 
           </span>
 
         </div>
 
-        <span
-          aria-hidden="true"
-          className={`shrink-0 text-[16px] font-bold text-brand-600 transition ${
-            ar
-              ? "group-hover:-translate-x-1"
-              : "group-hover:translate-x-1"
-          }`}
-        >
+        {/* ===============================================
+            CURRENT INTEREST RATE
+        =============================================== */}
 
-          {ar ? "←" : "→"}
+        <div className="mt-2 rounded-xl border border-[#e0eaf5] bg-[linear-gradient(135deg,#f7faff_0%,#edf4fc_100%)] px-3 py-3">
 
-        </span>
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2">
 
-      </div>
+            <div className="min-w-0">
 
+              <div className="mb-1 text-[10px] font-bold text-slate-500 xl:text-[11px]">
 
-      {/* ===============================================
-          CURRENT INTEREST RATE
-      =============================================== */}
+                {ar
+                  ? "سعر الفائدة الحالي"
+                  : "Current interest rate"}
 
-      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+              </div>
 
-        <span
-          dir="ltr"
-          className="text-[30px] font-black leading-none tracking-tight tabular-nums text-brand-600"
-        >
+              <div
+                dir="ltr"
+                className="text-start text-[29px] font-black leading-none tracking-tight tabular-nums text-[#174b88] xl:text-[34px]"
+              >
 
-          {rateLabel(bank)}
+                {rateLabel(bank)}
 
-        </span>
-
-        <span
-          className={`rounded-md bg-slate-50 px-2 py-1 text-[10px] font-bold ${decisionColor(
-            bank.last_change_bps
-          )}`}
-        >
-
-          {decisionLabel(
-            bank.last_change_bps,
-            language
-          )}
-
-        </span>
-
-      </div>
-
-
-      {/* ===============================================
-          RATE TYPE
-      =============================================== */}
-
-      <p className="mt-1.5 text-[10px] leading-5 text-slate-500">
-
-        {rateTypeLabel(
-          bank,
-          language
-        )}
-
-      </p>
-
-
-      {/* ===============================================
-          LAST DECISION AND NEXT MEETING
-      =============================================== */}
-
-      <div className="mt-auto pt-3">
-
-        <div className="grid grid-cols-2 gap-2 border-t border-slate-100 pt-2.5">
-
-          {/* LAST DECISION */}
-
-          <div className="min-w-0">
-
-            <div className="text-[10px] font-medium text-slate-500">
-
-              {ar
-                ? "آخر قرار"
-                : "Last decision"}
+              </div>
 
             </div>
 
-            <div className="mt-1 text-[11px] font-bold leading-5 text-[#102747]">
+            <span
+              className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1.5 text-[10px] font-extrabold xl:text-[11px] ${decisionBackground} ${decisionColor(
+                bank.last_change_bps
+              )}`}
+            >
 
-              {formatDate(
-                bank.last_decision_date,
+              {change !== null && (
+
+                <span
+                  aria-hidden="true"
+                  className="text-[12px]"
+                >
+
+                  {change > 0
+                    ? "↑"
+                    : change < 0
+                      ? "↓"
+                      : "−"}
+
+                </span>
+
+              )}
+
+              {decisionLabel(
+                bank.last_change_bps,
                 language
               )}
 
-            </div>
+            </span>
 
           </div>
 
+        </div>
 
-          {/* NEXT MEETING */}
+        {/* ===============================================
+            RATE TYPE
+        =============================================== */}
 
-          <div className="min-w-0 border-s border-slate-200 ps-3">
+        <p className="mt-2 min-h-[40px] text-[11px] font-medium leading-5 text-slate-500">
 
-            <div className="text-[10px] font-medium text-slate-500">
+          {rateTypeLabel(bank, language)}
 
-              {ar
-                ? "الاجتماع القادم"
-                : "Next meeting"}
+        </p>
+
+        {/* ===============================================
+            LAST DECISION AND NEXT MEETING
+        =============================================== */}
+
+        <div className="mt-auto border-t border-[#e1e8f0] pt-3">
+
+          <div className="grid grid-cols-2 gap-2">
+
+            {/* LAST DECISION */}
+
+            <div className="min-w-0 rounded-lg bg-[#f5f7fa] px-2.5 py-2.5">
+
+              <div className="flex items-center gap-1.5 text-[10px] font-bold text-slate-500 xl:text-[11px]">
+
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  className="h-3.5 w-3.5 shrink-0"
+                >
+
+                  <rect
+                    x="3"
+                    y="5"
+                    width="18"
+                    height="16"
+                    rx="2"
+                  />
+
+                  <path d="M7 3v4M17 3v4M3 10h18" />
+
+                </svg>
+
+                {ar
+                  ? "آخر قرار"
+                  : "Last decision"}
+
+              </div>
+
+              <div className="mt-1.5 text-[11px] font-extrabold leading-5 text-[#102747] xl:text-[12px]">
+
+                {formatDate(
+                  bank.last_decision_date,
+                  language
+                )}
+
+              </div>
 
             </div>
 
-            <div className="mt-1 text-[11px] font-black leading-5 text-brand-600">
+            {/* NEXT MEETING */}
 
-              {formatDate(
-                meeting?.meeting_date,
-                language
-              )}
+            <div className="min-w-0 rounded-lg border border-blue-100 bg-[#edf5ff] px-2.5 py-2.5">
+
+              <div className="flex items-center gap-1.5 text-[10px] font-extrabold text-[#35679e] xl:text-[11px]">
+
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  className="h-3.5 w-3.5 shrink-0"
+                >
+
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="9"
+                  />
+
+                  <path d="M12 7v5l3 2" />
+
+                </svg>
+
+                {ar
+                  ? "الاجتماع القادم"
+                  : "Next meeting"}
+
+              </div>
+
+              <div className="mt-1.5 text-[11px] font-black leading-5 text-[#174b88] xl:text-[12px]">
+
+                {formatDate(
+                  meeting?.meeting_date,
+                  language
+                )}
+
+              </div>
 
             </div>
 
@@ -858,9 +949,8 @@ function BankRateCard({
 
 }
 
-
 /* =========================================================
-   MAIN SECTION — DESKTOP
+   MAIN SECTION — GLOBAL INTEREST RATES
 ========================================================= */
 
 export default async function CentralBankRates({
@@ -869,16 +959,12 @@ export default async function CentralBankRates({
 
 }: CentralBankRatesProps = {}) {
 
-  const ar =
-    language === "ar";
+  const ar = language === "ar";
 
-  const banks =
-    await getCentralBankRates();
+  const banks = await getCentralBankRates();
 
   const basePath = ar
-
     ? "/interest-rates"
-
     : "/en/interest-rates";
 
   if (!banks.length) {
@@ -890,131 +976,202 @@ export default async function CentralBankRates({
   return (
 
     <section
-
       id="central-bank-rates"
-
       dir={ar ? "rtl" : "ltr"}
-
       lang={language}
-
-      className="hidden min-w-0 scroll-mt-24 overflow-hidden rounded-xl border border-slate-200 bg-white lg:block"
-
+      className="hidden min-w-0 scroll-mt-24 overflow-hidden rounded-[18px] border border-[#d6e0ed] bg-white shadow-[0_10px_35px_rgba(15,23,42,0.065)] lg:block xl:rounded-[22px]"
     >
 
       {/* ===============================================
-          SECTION HEADER
+          PREMIUM NAVY SECTION HEADER
       =============================================== */}
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-4 py-3">
+      <div className="relative isolate overflow-hidden bg-[#102747] px-5 py-5 xl:px-6">
 
-        <div className="min-w-0">
+        {/* HEADER BACKGROUND */}
 
-          <h2 className="text-[26px] font-black leading-[1.4] tracking-tight text-[#091b32]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+        >
 
-            {ar
+          <div className="absolute inset-0 bg-[linear-gradient(115deg,#071a30_0%,#0b2d50_55%,#104579_100%)]" />
 
-              ? "أسعار الفائدة العالمية"
+          <div className="absolute -end-24 -top-36 h-[280px] w-[280px] rounded-full bg-blue-400/15 blur-[80px]" />
 
-              : "Global Interest Rates"}
-
-          </h2>
-
-          <p className="mt-1 text-[13px] leading-7 text-slate-500">
-
-            {ar
-
-              ? "آخر قرارات البنوك المركزية ومواعيد اجتماعات السياسة النقدية القادمة."
-
-              : "Latest central bank interest rates, monetary policy decisions and upcoming meetings."}
-
-          </p>
+          <div className="absolute inset-0 opacity-[0.045] [background-image:linear-gradient(rgba(147,197,253,0.6)_1px,transparent_1px),linear-gradient(90deg,rgba(147,197,253,0.6)_1px,transparent_1px)] [background-size:42px_42px]" />
 
         </div>
 
+        {/* HEADER CONTENT */}
 
-        {/* VIEW ALL INTEREST RATES */}
+        <div className="relative flex flex-wrap items-center justify-between gap-4">
 
-        <Link
+          <div className="flex min-w-0 flex-1 items-center gap-3.5">
 
-          href={basePath}
+            {/* BANK ICON */}
 
-          className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-4 py-2.5 text-[12px] font-black text-brand-600 transition hover:bg-blue-100"
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-[#8bceff] shadow-sm xl:h-14 xl:w-14">
 
-        >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                className="h-7 w-7 xl:h-8 xl:w-8"
+              >
 
-          {ar
+                <path d="M3 9h18L12 3 3 9Z" />
 
-            ? "جميع أسعار الفائدة"
+                <path d="M5 10v8M10 10v8M14 10v8M19 10v8" />
 
-            : "View All Interest Rates"}
+                <path d="M3 21h18M4 18h16" />
 
-          <span aria-hidden="true">
+              </svg>
 
-            {ar ? "←" : "→"}
+            </div>
 
-          </span>
+            {/* SECTION TITLE */}
 
-        </Link>
+            <div className="min-w-0">
+
+              <h2 className="text-[23px] font-black leading-[1.5] tracking-tight text-white xl:text-[28px]">
+
+                {ar
+                  ? "أسعار الفائدة العالمية"
+                  : "Global Interest Rates"}
+
+              </h2>
+
+              <p className="mt-0.5 text-[12px] font-medium leading-7 text-blue-100/85 xl:text-[13px]">
+
+                {ar
+                  ? "آخر قرارات البنوك المركزية ومواعيد اجتماعات السياسة النقدية القادمة."
+                  : "Latest central bank interest rates, monetary policy decisions and upcoming meetings."}
+
+              </p>
+
+            </div>
+
+          </div>
+
+          {/* VIEW ALL RATES */}
+
+          <Link
+            href={basePath}
+            className="group inline-flex shrink-0 items-center justify-center gap-3 rounded-lg border border-white/20 bg-white/10 px-4 py-2.5 text-[12px] font-extrabold text-white shadow-sm transition hover:border-blue-300 hover:bg-white/20 xl:text-[13px]"
+          >
+
+            {ar
+              ? "جميع أسعار الفائدة"
+              : "View All Interest Rates"}
+
+            <span
+              aria-hidden="true"
+              className={`text-[16px] text-blue-200 transition ${
+                ar
+                  ? "group-hover:-translate-x-1"
+                  : "group-hover:translate-x-1"
+              }`}
+            >
+
+              {ar ? "←" : "→"}
+
+            </span>
+
+          </Link>
+
+        </div>
 
       </div>
 
+      {/* ===============================================
+          SECTION SUMMARY
+      =============================================== */}
+
+      <div className="flex items-center justify-between gap-3 border-b border-[#dce6f0] bg-[#edf4fc] px-4 py-2.5 xl:px-5">
+
+        <div className="flex items-center gap-2 text-[11px] font-extrabold text-[#244d77] xl:text-[12px]">
+
+          <span className="h-2 w-2 shrink-0 rounded-full bg-[#2875cc]" />
+
+          {ar
+            ? "أسعار الفائدة لدى البنوك المركزية الرئيسية"
+            : "Interest rates from major central banks"}
+
+        </div>
+
+        <span className="shrink-0 rounded-md border border-blue-200 bg-white px-2.5 py-1 text-[11px] font-black text-[#174b88]">
+
+          {banks.length}
+
+          {" "}
+
+          {ar
+            ? "بنوك مركزية"
+            : "Central banks"}
+
+        </span>
+
+      </div>
 
       {/* ===============================================
           CENTRAL BANKS GRID
       =============================================== */}
 
-      <div className="grid grid-cols-4 gap-3 p-3 xl:p-4">
+      <div className="grid grid-cols-4 items-stretch gap-3 bg-[#f4f7fb] p-3.5 xl:gap-4 xl:p-5">
 
         {banks.map((bank) => (
 
           <BankRateCard
-
             key={bank.slug}
-
             bank={bank}
-
             language={language}
-
           />
 
         ))}
 
       </div>
 
-
       {/* ===============================================
           DATA METHODOLOGY
       =============================================== */}
 
-      <div className="border-t border-slate-100 bg-[#f8fafc] px-5 py-3">
+      <div className="border-t border-[#dce6f0] bg-white px-5 py-3.5">
 
-        <p className="text-[11px] leading-6 text-slate-500">
+        <div className="flex items-start gap-2.5">
 
-          {ar
+          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-blue-200 bg-blue-50 text-[11px] font-black text-brand-600">
 
-            ? "تعرض البطاقات آخر أسعار الفائدة المسجلة لدى بروكر العرب. ويُستخدم الحد الأعلى لنطاق الفائدة المستهدف في المقارنة الخاصة بالاحتياطي الفيدرالي. قد تتغير مواعيد الاجتماعات وفق إعلانات البنوك المركزية."
+            i
 
-            : "The cards display the latest interest rates recorded by Broker Alarab. The upper bound of the federal funds target range is used for Federal Reserve comparisons. Meeting dates may change following central bank announcements."}
+          </span>
 
-          {" "}
-
-          <Link
-
-            href={basePath}
-
-            className="font-bold text-brand-600 hover:underline"
-
-          >
+          <p className="text-[11px] font-medium leading-6 text-slate-500 xl:text-[12px]">
 
             {ar
+              ? "تعرض البطاقات آخر أسعار الفائدة المسجلة لدى بروكر العرب. ويُستخدم الحد الأعلى لنطاق الفائدة المستهدف في المقارنة الخاصة بالاحتياطي الفيدرالي. قد تتغير مواعيد الاجتماعات وفق إعلانات البنوك المركزية."
+              : "The cards display the latest interest rates recorded by Broker Alarab. The upper bound of the federal funds target range is used for Federal Reserve comparisons. Meeting dates may change following central bank announcements."}
 
-              ? "السجل التاريخي ومنهجية البيانات."
+            {" "}
 
-              : "Historical rates and data methodology."}
+            <Link
+              href={basePath}
+              className="font-extrabold text-brand-600 hover:underline"
+            >
 
-          </Link>
+              {ar
+                ? "السجل التاريخي ومنهجية البيانات."
+                : "Historical rates and data methodology."}
 
-        </p>
+            </Link>
+
+          </p>
+
+        </div>
 
       </div>
 
