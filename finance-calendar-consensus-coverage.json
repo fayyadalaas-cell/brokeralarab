@@ -1,0 +1,291 @@
+{
+  "schema_version": 1,
+  "dataset": "consensus_history",
+  "revision": 15,
+  "access": {
+    "policy_version": "fc-history-plan-v1",
+    "plan": "build",
+    "label": "Build",
+    "lookback_years": 10,
+    "range_basis": "rolling_UTC_calendar_years",
+    "unlimited": false,
+    "as_at_date": "2026-12-05",
+    "earliest_allowed_date": "2016-12-05",
+    "date_basis": "release_date"
+  },
+  "count": 15,
+  "rows": [
+    {
+      "series_code": "us-adp",
+      "name": "ADP employment change",
+      "unit": "jobs",
+      "first_release_date": "2010-01-06",
+      "last_release_date": "2026-12-02",
+      "record_count": 201,
+      "with_consensus": 201,
+      "with_actual": 199,
+      "with_previous": 200,
+      "source_captured_at": "2026-12-04T23:05:36Z",
+      "accessible_range": {
+        "from": "2017-01-05",
+        "to": "2026-12-02",
+        "record_count": 117,
+        "date_basis": "release_date"
+      }
+    },
+    {
+      "series_code": "us-consumer-confidence",
+      "name": "Conference Board consumer confidence",
+      "unit": "index",
+      "first_release_date": "2010-01-26",
+      "last_release_date": "2026-11-24",
+      "record_count": 203,
+      "with_consensus": 203,
+      "with_actual": 200,
+      "with_previous": 203,
+      "source_captured_at": "2026-12-04T23:05:36Z",
+      "accessible_range": {
+        "from": "2016-12-27",
+        "to": "2026-11-24",
+        "record_count": 120,
+        "date_basis": "release_date"
+      }
+    },
+    {
+      "series_code": "us-consumer-sentiment",
+      "name": "University of Michigan consumer sentiment",
+      "unit": "index",
+      "first_release_date": "2010-01-15",
+      "last_release_date": "2026-12-04",
+      "record_count": 407,
+      "with_consensus": 406,
+      "with_actual": 401,
+      "with_previous": 407,
+      "source_captured_at": "2026-12-04T23:05:36Z",
+      "accessible_range": {
+        "from": "2016-12-09",
+        "to": "2026-12-04",
+        "record_count": 241,
+        "date_basis": "release_date"
+      }
+    },
+    {
+      "series_code": "us-core-cpi",
+      "name": "Core CPI",
+      "unit": "% y/y",
+      "first_release_date": "2010-01-15",
+      "last_release_date": "2026-10-14",
+      "record_count": 202,
+      "with_consensus": 202,
+      "with_actual": 201,
+      "with_previous": 201,
+      "source_captured_at": "2026-12-04T23:05:36Z",
+      "accessible_range": {
+        "from": "2016-12-15",
+        "to": "2026-10-14",
+        "record_count": 119,
+        "date_basis": "release_date"
+      }
+    },
+    {
+      "series_code": "us-core-ppi",
+      "name": "Core PPI",
+      "unit": "% m/m",
+      "first_release_date": "2014-02-19",
+      "last_release_date": "2026-11-13",
+      "record_count": 155,
+      "with_consensus": 155,
+      "with_actual": 152,
+      "with_previous": 154,
+      "source_captured_at": "2026-12-04T23:05:36Z",
+      "accessible_range": {
+        "from": "2016-12-14",
+        "to": "2026-11-13",
+        "record_count": 121,
+        "date_basis": "release_date"
+      }
+    },
+    {
+      "series_code": "us-cpi",
+      "name": "CPI",
+      "unit": "% y/y",
+      "first_release_date": "2010-01-15",
+      "last_release_date": "2026-10-14",
+      "record_count": 202,
+      "with_consensus": 202,
+      "with_actual": 201,
+      "with_previous": 201,
+      "source_captured_at": "2026-12-04T23:05:36Z",
+      "accessible_range": {
+        "from": "2016-12-15",
+        "to": "2026-10-14",
+        "record_count": 119,
+        "date_basis": "release_date"
+      }
+    },
+    {
+      "series_code": "us-industrial-production",
+      "name": "Industrial production",
+      "unit": "% m/m",
+      "first_release_date": "2010-01-15",
+      "last_release_date": "2026-11-17",
+      "record_count": 204,
+      "with_consensus": 204,
+      "with_actual": 200,
+      "with_previous": 203,
+      "source_captured_at": "2026-12-04T23:05:36Z",
+      "accessible_range": {
+        "from": "2016-12-14",
+        "to": "2026-11-17",
+        "record_count": 121,
+        "date_basis": "release_date"
+      }
+    },
+    {
+      "series_code": "us-ism-manufacturing",
+      "name": "ISM Manufacturing PMI",
+      "unit": "index",
+      "first_release_date": "2010-01-04",
+      "last_release_date": "2026-12-01",
+      "record_count": 204,
+      "with_consensus": 204,
+      "with_actual": 204,
+      "with_previous": 204,
+      "source_captured_at": "2026-12-04T23:05:36Z",
+      "accessible_range": {
+        "from": "2017-01-03",
+        "to": "2026-12-01",
+        "record_count": 120,
+        "date_basis": "release_date"
+      }
+    },
+    {
+      "series_code": "us-ism-services",
+      "name": "ISM Services PMI",
+      "unit": "index",
+      "first_release_date": "2010-01-06",
+      "last_release_date": "2026-12-03",
+      "record_count": 205,
+      "with_consensus": 205,
+      "with_actual": 201,
+      "with_previous": 205,
+      "source_captured_at": "2026-12-04T23:05:36Z",
+      "accessible_range": {
+        "from": "2016-12-05",
+        "to": "2026-12-03",
+        "record_count": 122,
+        "date_basis": "release_date"
+      }
+    },
+    {
+      "series_code": "us-jolts",
+      "name": "JOLTS job openings",
+      "unit": "million",
+      "first_release_date": "2010-11-09",
+      "last_release_date": "2026-12-01",
+      "record_count": 194,
+      "with_consensus": 174,
+      "with_actual": 191,
+      "with_previous": 193,
+      "source_captured_at": "2026-12-04T23:05:36Z",
+      "accessible_range": {
+        "from": "2016-12-07",
+        "to": "2026-12-01",
+        "record_count": 121,
+        "date_basis": "release_date"
+      }
+    },
+    {
+      "series_code": "us-nfp",
+      "name": "Nonfarm payrolls",
+      "unit": "jobs",
+      "first_release_date": "2010-01-08",
+      "last_release_date": "2026-12-04",
+      "record_count": 205,
+      "with_consensus": 205,
+      "with_actual": 203,
+      "with_previous": 203,
+      "source_captured_at": "2026-12-04T23:05:36Z",
+      "accessible_range": {
+        "from": "2017-01-06",
+        "to": "2026-12-04",
+        "record_count": 121,
+        "date_basis": "release_date"
+      }
+    },
+    {
+      "series_code": "us-pce",
+      "name": "PCE price index",
+      "unit": "% y/y",
+      "first_release_date": "2010-02-01",
+      "last_release_date": "2026-11-25",
+      "record_count": 202,
+      "with_consensus": 200,
+      "with_actual": 201,
+      "with_previous": 201,
+      "source_captured_at": "2026-12-04T23:05:36Z",
+      "accessible_range": {
+        "from": "2016-12-22",
+        "to": "2026-11-25",
+        "record_count": 119,
+        "date_basis": "release_date"
+      }
+    },
+    {
+      "series_code": "us-ppi",
+      "name": "PPI",
+      "unit": "% m/m",
+      "first_release_date": "2014-02-19",
+      "last_release_date": "2026-11-13",
+      "record_count": 155,
+      "with_consensus": 155,
+      "with_actual": 152,
+      "with_previous": 154,
+      "source_captured_at": "2026-12-04T23:05:36Z",
+      "accessible_range": {
+        "from": "2016-12-14",
+        "to": "2026-11-13",
+        "record_count": 121,
+        "date_basis": "release_date"
+      }
+    },
+    {
+      "series_code": "us-retail-sales",
+      "name": "Retail sales",
+      "unit": "% m/m",
+      "first_release_date": "2010-01-14",
+      "last_release_date": "2026-11-17",
+      "record_count": 205,
+      "with_consensus": 205,
+      "with_actual": 203,
+      "with_previous": 204,
+      "source_captured_at": "2026-12-04T23:05:36Z",
+      "accessible_range": {
+        "from": "2016-12-14",
+        "to": "2026-11-17",
+        "record_count": 122,
+        "date_basis": "release_date"
+      }
+    },
+    {
+      "series_code": "us-trade-balance",
+      "name": "Trade balance",
+      "unit": "billion USD",
+      "first_release_date": "2010-01-12",
+      "last_release_date": "2026-11-04",
+      "record_count": 199,
+      "with_consensus": 199,
+      "with_actual": 193,
+      "with_previous": 198,
+      "source_captured_at": "2026-12-04T23:05:36Z",
+      "accessible_range": {
+        "from": "2016-12-06",
+        "to": "2026-11-04",
+        "record_count": 124,
+        "date_basis": "release_date"
+      }
+    }
+  ],
+  "value_basis": "source_reported_history",
+  "note": "Consensus, result and previous figure as recorded for each release. previous is the figure stated at the release; previous_revised is the revised figure where one was stated."
+}
