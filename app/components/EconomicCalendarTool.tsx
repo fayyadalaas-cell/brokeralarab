@@ -1646,7 +1646,7 @@ const [showAllMobileEvents, setShowAllMobileEvents] =
   const upcomingEventKey =
     upcomingEvent?.event_key ?? null;
 
-    const weekRangeLabel = useMemo(() => {
+      const weekRangeLabel = useMemo(() => {
 
     if (!weekStart || !weekEnd) return "";
 
@@ -1658,9 +1658,62 @@ const [showAllMobileEvents, setShowAllMobileEvents] =
       `${weekEnd}T12:00:00Z`
     );
 
-    const locale = ar
-      ? "ar-SA-u-ca-gregory-nu-latn"
-      : "en-GB";
+    const sameYear =
+      start.getUTCFullYear() ===
+      end.getUTCFullYear();
+
+    const sameMonth =
+      sameYear &&
+      start.getUTCMonth() ===
+        end.getUTCMonth();
+
+    /* ENGLISH DATE RANGE — HYDRATION SAFE */
+
+    if (!ar) {
+
+      const months = [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December",
+      ];
+
+      const startDay = start.getUTCDate();
+      const endDay = end.getUTCDate();
+
+      const startMonth = months[start.getUTCMonth()];
+      const endMonth = months[end.getUTCMonth()];
+
+      const startYear = start.getUTCFullYear();
+      const endYear = end.getUTCFullYear();
+
+      if (sameMonth) {
+
+        return `${startDay} – ${endDay} ${endMonth} ${endYear}`;
+
+      }
+
+      if (sameYear) {
+
+        return `${startDay} ${startMonth} – ${endDay} ${endMonth} ${endYear}`;
+
+      }
+
+      return `${startDay} ${startMonth} ${startYear} – ${endDay} ${endMonth} ${endYear}`;
+
+    }
+
+    /* ARABIC DATE RANGE */
+
+    const locale = "ar-SA-u-ca-gregory-nu-latn";
 
     const fullFormatter = new Intl.DateTimeFormat(
       locale,
@@ -1671,22 +1724,6 @@ const [showAllMobileEvents, setShowAllMobileEvents] =
         year: "numeric",
       }
     );
-
-    if (!ar) {
-      return fullFormatter.formatRange(
-        start,
-        end
-      );
-    }
-
-    const sameYear =
-      start.getUTCFullYear() ===
-      end.getUTCFullYear();
-
-    const sameMonth =
-      sameYear &&
-      start.getUTCMonth() ===
-        end.getUTCMonth();
 
     if (sameMonth) {
 
