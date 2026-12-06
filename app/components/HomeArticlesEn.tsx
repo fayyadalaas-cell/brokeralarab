@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import HomeArticlesCarousel from "./HomeArticlesCarousel";
 
 import {
   getHomepageArticles,
@@ -23,7 +24,7 @@ export default async function HomeArticlesEn() {
   ====================================================== */
 
   const editorialArticles =
-    await getHomepageArticles("en", 5);
+    await getHomepageArticles("en", 9);
 
   /* =====================================================
      MAP DATABASE FIELDS
@@ -69,7 +70,7 @@ export default async function HomeArticlesEn() {
   ====================================================== */
 
   const desktopArticles =
-    latestArticles.slice(0, 3);
+    latestArticles.slice(0, 9);
 
   const featuredArticle =
     latestArticles[0];
@@ -411,7 +412,7 @@ export default async function HomeArticlesEn() {
     3 ARTICLE CARDS — RESPONSIVE DESIGN
 ================================================== */}
 
-<div className="hidden min-w-0 grid-cols-3 gap-3 sm:grid lg:gap-4 xl:gap-5">
+<HomeArticlesCarousel direction="ltr">
 
   {desktopArticles.map((article) => (
 
@@ -508,7 +509,7 @@ export default async function HomeArticlesEn() {
             ARTICLE TITLE
         ================================================== */}
 
-        <h3 className="break-words text-[15px] font-black leading-[1.7] text-[#10233f] lg:text-[18px] xl:text-[21px]">
+        <h3 className="break-words text-[15px] font-black leading-[1.7] text-[#10233f] sm:max-xl:min-h-[3.4em] sm:max-xl:line-clamp-2 lg:text-[18px] xl:text-[21px]">
 
           <Link
             href={`/en/articles/${article.slug}`}
@@ -569,11 +570,11 @@ export default async function HomeArticlesEn() {
 
       </div>
 
-    </article>
+        </article>
 
   ))}
 
-</div>
+</HomeArticlesCarousel>
 
 </section>
 
