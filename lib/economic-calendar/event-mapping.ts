@@ -408,6 +408,13 @@ export const EVENT_MAPPINGS: Record<
     importance: 2,
   },
 
+    "jp-fx-reserves": {
+    ar: "احتياطيات النقد الأجنبي اليابانية",
+    en: "Japan Foreign Exchange Reserves",
+    guide: null,
+    importance: 1,
+  },
+  
   "jp-household-consumption": {
     ar: "إنفاق الاستهلاك الأسري في اليابان",
     en: "Japan Household Consumption Expenditure",

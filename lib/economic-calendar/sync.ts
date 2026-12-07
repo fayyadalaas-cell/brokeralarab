@@ -577,8 +577,10 @@ function getEventMeasures(
   event: FinanceCalendarEvent
 ): NormalizedMeasure[] {
 
-  const primaryKey =
-    getMeasureKey(event.unit);
+    const primaryKey =
+    event.series_code === "de-factory-orders"
+      ? "mom"
+      : getMeasureKey(event.unit);
 
   const forecasts =
     event.forecasts ?? [];
