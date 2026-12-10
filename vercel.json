@@ -1,8 +1,3 @@
 {
-  "crons": [
-    {
-      "path": "/api/economic-calendar/v2/sync?mode=write",
-      "schedule": "* * * * *"
-    }
-  ]
+  "regions": ["pdx1"]
 }
