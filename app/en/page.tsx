@@ -12,6 +12,7 @@ import HomeInterestRatesEn from "@/app/components/HomeInterestRatesEn";
 import HomeStrategiesEn from "@/app/components/HomeStrategiesEn";
 import HomeMethodologyEn from "@/app/components/HomeMethodologyEn";
 import HomeClosingSectionEn from "@/app/components/HomeClosingSectionEn";
+import HomeEconomicCalendar from "@/app/components/HomeEconomicCalendar";
 import MarketHoursSidebarEn from "@/app/components/MarketHoursSidebarEn";
 
 import HomeTechnicalSnapshotEn, {
@@ -1795,7 +1796,7 @@ return (
 
         {/* FOURTH SIDEBAR — MARKET PRICES */}
 
-        <aside className="flex min-w-0 flex-col pb-3 pt-3 sm:pb-4 sm:pt-4">
+        <aside className="flex min-w-0 flex-col pb-3 pt-0 sm:pb-4 sm:pt-4">
 
           <HomeMarketPricesEn />
 
@@ -1806,9 +1807,16 @@ return (
       {/* ================= END FOURTH HOME GROUP ================= */}
 
 
-      {/* =========================================================
-          PEPPERSTONE PREMIUM BANNER — FULL WIDTH
-      ========================================================= */}
+{/* =========================================================
+    HOME — ECONOMIC CALENDAR
+========================================================= */}
+
+<HomeEconomicCalendar language="en" />
+
+
+{/* =========================================================
+    PEPPERSTONE PREMIUM BANNER — FULL WIDTH
+========================================================= */}
 
       <div className="mx-auto flex w-full justify-center py-5 sm:py-6 lg:py-7">
 

@@ -11,6 +11,7 @@ import HomeInterestRates from "@/app/components/HomeInterestRates";
 import HomeStrategies from "@/app/components/HomeStrategies";
 import HomeMethodology from "@/app/components/HomeMethodology";
 import HomeClosingSection from "@/app/components/HomeClosingSection";
+import HomeEconomicCalendar from "@/app/components/HomeEconomicCalendar";
 import MarketHoursSidebar from "@/app/components/MarketHoursSidebar";
 import HomeTechnicalSnapshot, {
   type HomeTechnicalRow,
@@ -1898,7 +1899,7 @@ const whyBrokerAlarabItems = [
 
   {/* FOURTH SIDEBAR — MARKET PRICES */}
 
-  <aside className="flex min-w-0 flex-col pb-3 pt-3 sm:pb-4 sm:pt-4">
+  <aside className="flex min-w-0 flex-col pb-3 pt-0 sm:pb-4 sm:pt-4">
 
     <HomeMarketPrices />
 
@@ -1907,6 +1908,13 @@ const whyBrokerAlarabItems = [
 </div>
 
 {/* END FOURTH HOME GROUP */}
+
+
+{/* =========================================================
+    HOME — ECONOMIC CALENDAR
+========================================================= */}
+
+<HomeEconomicCalendar language="ar" />
 
 
 {/* =========================================================
