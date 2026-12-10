@@ -226,20 +226,13 @@ export default function EconomicHeatmap({
 </div>
 
 <div
-  className={`w-full min-w-0 overflow-x-auto pb-2 ${
-    ar
-      ? "max-sm:[direction:rtl]"
-      : "max-sm:[direction:ltr]"
-  }`}
+  dir={ar ? "rtl" : "ltr"}
+  className="w-full min-w-0 overflow-x-auto pb-2"
 >
 
   <div
-    dir="ltr"
-    className={`grid min-w-[850px] items-center gap-1 lg:gap-1.5 ${
-      ar
-        ? "max-sm:[direction:rtl]"
-        : "max-sm:[direction:ltr]"
-    }`}
+    dir={ar ? "rtl" : "ltr"}
+    className="grid min-w-[850px] items-center gap-1 lg:gap-1.5"
     style={{
       gridTemplateColumns:
         "110px repeat(24, minmax(0, 1fr))",
@@ -249,8 +242,8 @@ export default function EconomicHeatmap({
     {/* HOURS HEADER */}
 
     <div
-  className={`max-sm:sticky max-sm:z-20 max-sm:self-stretch max-sm:bg-white ${
-    ar ? "max-sm:right-0" : "max-sm:left-0"
+  className={`sticky z-20 self-stretch bg-white ${
+    ar ? "right-0" : "left-0"
   }`}
 />
 
@@ -269,86 +262,84 @@ export default function EconomicHeatmap({
 
     {/* DAYS AND CELLS */}
 
-    {days.flatMap((date) => [
+{days.flatMap((date) => [
 
-      <div
-  key={`${date}-label`}
-  dir={ar ? "rtl" : "ltr"}
-  className={[
-    "whitespace-nowrap px-2 text-[12px] font-bold text-[#102747]",
-    "max-sm:sticky max-sm:z-20",
-    "max-sm:flex max-sm:h-8 max-sm:items-center",
-    "max-sm:justify-center max-sm:bg-white",
-    "max-sm:border-slate-200 max-sm:text-[11px]",
-    ar
-      ? "max-sm:right-0 max-sm:border-l"
-      : "max-sm:left-0 max-sm:border-r",
-  ].join(" ")}
->
+  <div
+    key={`${date}-label`}
+    dir={ar ? "rtl" : "ltr"}
+    className={[
+      "sticky z-20 whitespace-nowrap bg-white",
+      "px-2 text-[12px] font-bold text-[#102747]",
+      "max-sm:flex max-sm:h-8 max-sm:items-center",
+      "max-sm:justify-center",
+      "max-sm:border-slate-200 max-sm:text-[11px]",
+      ar
+        ? "right-0 max-sm:border-l"
+        : "left-0 max-sm:border-r",
+    ].join(" ")}
+  >
 
-  {getDayLabel(date, language)}
+    {getDayLabel(date, language)}
 
-</div>,
+  </div>,
 
-      ...HOURS.map((hour) => {
+  ...HOURS.map((hour) => {
 
-        const cell = cells.get(
-          `${date}-${hour}`
-        )!;
+    const cell = cells.get(
+      `${date}-${hour}`
+    )!;
 
-        const active =
-          selectedDay === date &&
-          selectedHour === hour;
+    const active =
+      selectedDay === date &&
+      selectedHour === hour;
 
-        const hourLabel =
-          `${String(hour).padStart(2, "0")}:00`;
+    const hourLabel =
+      `${String(hour).padStart(2, "0")}:00`;
 
-        const tooltip = ar
+    const tooltip = ar
+      ? `${getDayLabel(date, language)} — ${hourLabel} | الأحداث: ${cell.total} | مرتفعة: ${cell.high} | متوسطة: ${cell.medium} | منخفضة: ${cell.low}`
+      : `${getDayLabel(date, language)} — ${hourLabel} | Events: ${cell.total} | High: ${cell.high} | Medium: ${cell.medium} | Low: ${cell.low}`;
 
-          ? `${getDayLabel(date, language)} — ${hourLabel} | الأحداث: ${cell.total} | مرتفعة: ${cell.high} | متوسطة: ${cell.medium} | منخفضة: ${cell.low}`
+    return (
 
-          : `${getDayLabel(date, language)} — ${hourLabel} | Events: ${cell.total} | High: ${cell.high} | Medium: ${cell.medium} | Low: ${cell.low}`;
+      <button
+        key={`${date}-${hour}`}
+        type="button"
+        title={tooltip}
+        aria-label={tooltip}
+        aria-pressed={active}
+        disabled={cell.total === 0}
+        onClick={() =>
+          onSelectHour(date, hour)
+        }
+        className={[
 
-        return (
+          "flex h-8 min-w-0 items-center justify-center rounded-[5px] border text-[12px] font-bold tabular-nums transition",
 
-          <button
-            key={`${date}-${hour}`}
-            type="button"
-            title={tooltip}
-            aria-label={tooltip}
-            aria-pressed={active}
-            disabled={cell.total === 0}
-            onClick={() =>
-              onSelectHour(date, hour)
-            }
-            className={[
+          getCellColor(cell),
 
-              "flex h-8 min-w-0 items-center justify-center rounded-[5px] border text-[12px] font-bold tabular-nums transition",
+          active
+            ? "ring-2 ring-[#174b88] ring-offset-1"
+            : "",
 
-              getCellColor(cell),
+          cell.total > 0
+            ? "cursor-pointer"
+            : "cursor-default",
 
-              active
-                ? "ring-2 ring-[#174b88] ring-offset-1"
-                : "",
+        ].join(" ")}
+      >
 
-              cell.total > 0
-                ? "cursor-pointer"
-                : "cursor-default",
+        {cell.total > 0
+          ? cell.total
+          : ""}
 
-            ].join(" ")}
-          >
+      </button>
 
-            {cell.total > 0
-              ? cell.total
-              : ""}
+    );
 
-          </button>
+  }),
 
-        );
-
-      }),
-
-    ])}
+])}
 
   </div>
 
