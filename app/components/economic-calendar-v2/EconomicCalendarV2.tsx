@@ -136,7 +136,7 @@ const [tableDay, setTableDay] =
 const [tablePage, setTablePage] =
   useState<number | null>(null);
 
-const [pageSize, setPageSize] =
+const [weeklyPageSize, setPageSize] =
   useState(8);
 
 useEffect(() => {
@@ -1051,6 +1051,11 @@ function navigateTableDay(date: string) {
    TABLE PAGINATION
 ======================================================= */
 
+const pageSize =
+  effectiveTableDay !== null
+    ? Math.max(orderedEvents.length, 1)
+    : weeklyPageSize;
+
 useEffect(() => {
 
   setTablePage(null);
@@ -1895,9 +1900,9 @@ const visibleGroupedEvents = groupEventsByDate(
 
     </button>
 
-    {nextTableEvent && (
+    {effectiveTableDay === null && nextTableEvent && (
 
-      <button
+  <button
         type="button"
         onClick={() =>
           setTablePage(nextEventPage)
@@ -2013,7 +2018,7 @@ const visibleGroupedEvents = groupEventsByDate(
     EVENTS PAGINATION
 ======================================== */}
 
-{orderedEvents.length > 0 && (
+{effectiveTableDay === null && orderedEvents.length > 0 && (
 
   <div className="mt-3 flex flex-wrap items-center justify-center gap-3 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5">
 
