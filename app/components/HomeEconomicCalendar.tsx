@@ -700,44 +700,45 @@ return (
 
             {/* FULL CALENDAR LINK */}
 
-            <Link
-              href={calendarHref}
-              prefetch={false}
-              className="group inline-flex min-h-[34px] shrink-0 items-center justify-center gap-2 rounded-[9px] border border-blue-200 bg-[#eaf2fc] px-3 text-[11px] font-bold text-[#174b88] transition hover:border-brand-400 hover:bg-brand-600 hover:text-white sm:px-4 sm:text-[12px]"
-            >
+<Link
+  href={`${calendarHref}#top`}
+  prefetch={false}
+  scroll={true}
+  className="group inline-flex min-h-[34px] shrink-0 items-center justify-center gap-2 rounded-[9px] border border-blue-200 bg-[#eaf2fc] px-3 text-[11px] font-bold text-[#174b88] transition hover:border-brand-400 hover:bg-brand-600 hover:text-white sm:px-4 sm:text-[12px]"
+>
 
-              <span className="sm:hidden">
+  <span className="sm:hidden">
 
-  {ar
-    ? "التقويم الكامل"
-    : "Full Calendar"}
+    {ar
+      ? "التقويم الكامل"
+      : "Full Calendar"}
 
-</span>
+  </span>
 
-<span className="hidden sm:inline">
+  <span className="hidden sm:inline">
 
-  {ar
-    ? "التقويم الاقتصادي الكامل"
-    : "Full Economic Calendar"}
+    {ar
+      ? "التقويم الاقتصادي الكامل"
+      : "Full Economic Calendar"}
 
-</span>
+  </span>
 
-              <span
-                aria-hidden="true"
-                className={`text-[15px] transition-transform ${
-                  ar
-                    ? "group-hover:-translate-x-0.5"
-                    : "group-hover:translate-x-0.5"
-                }`}
-              >
+  <span
+    aria-hidden="true"
+    className={`text-[15px] transition-transform ${
+      ar
+        ? "group-hover:-translate-x-0.5"
+        : "group-hover:translate-x-0.5"
+    }`}
+  >
 
-                {ar ? "←" : "→"}
+    {ar ? "←" : "→"}
 
-              </span>
+  </span>
 
-            </Link>
+</Link>
 
-          </div>
+</div>
 
           {/* COLUMN HEADINGS */}
 
