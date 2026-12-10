@@ -1,16 +1,8 @@
 {
   "crons": [
     {
-      "path": "/api/economic-calendar/sync?scope=current&write=true",
+      "path": "/api/economic-calendar/v2/sync?mode=write",
       "schedule": "* * * * *"
-    },
-    {
-      "path": "/api/economic-calendar/sync?scope=next&write=true",
-      "schedule": "15 * * * *"
-    },
-    {
-      "path": "/api/economic-calendar/sync?scope=last&write=true",
-      "schedule": "30 8 * * *"
     }
   ]
 }

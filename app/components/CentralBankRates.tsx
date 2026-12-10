@@ -1,7 +1,8 @@
-
 import "server-only";
 
 import Link from "next/link";
+
+import CalendarSectionHeader from "./economic-calendar-v2/CalendarSectionHeader";
 
 /* =========================================================
    BROKER ALARAB
@@ -976,117 +977,52 @@ export default async function CentralBankRates({
   return (
 
     <section
-      id="central-bank-rates"
-      dir={ar ? "rtl" : "ltr"}
-      lang={language}
-      className="hidden min-w-0 scroll-mt-24 overflow-hidden rounded-[18px] border border-[#d6e0ed] bg-white shadow-[0_10px_35px_rgba(15,23,42,0.065)] lg:block xl:rounded-[22px]"
-    >
+  id="central-bank-rates"
+  dir={ar ? "rtl" : "ltr"}
+  lang={language}
+  className="w-full min-w-0 scroll-mt-24 overflow-hidden rounded-[18px] border border-[#d6e0ed] bg-white shadow-[0_10px_35px_rgba(15,23,42,0.065)] xl:rounded-[22px]"
+>
 
       {/* ===============================================
-          PREMIUM NAVY SECTION HEADER
-      =============================================== */}
+    UNIFIED SECTION HEADER
+=============================================== */}
 
-      <div className="relative isolate overflow-hidden bg-[#102747] px-5 py-5 xl:px-6">
+<CalendarSectionHeader
 
-        {/* HEADER BACKGROUND */}
+  title={
+    ar
+      ? "أسعار الفائدة العالمية"
+      : "Global Interest Rates"
+  }
 
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-        >
+  subtitle={
+    ar
+      ? "آخر قرارات البنوك المركزية ومواعيد اجتماعات السياسة النقدية القادمة"
+      : "Latest central bank interest rates, monetary policy decisions and upcoming meetings"
+  }
 
-          <div className="absolute inset-0 bg-[linear-gradient(115deg,#071a30_0%,#0b2d50_55%,#104579_100%)]" />
+  action={
 
-          <div className="absolute -end-24 -top-36 h-[280px] w-[280px] rounded-full bg-blue-400/15 blur-[80px]" />
+    <Link
+      href={basePath}
+      className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/10 px-3.5 py-2.5 text-[12px] font-bold text-white transition hover:bg-white/20"
+    >
 
-          <div className="absolute inset-0 opacity-[0.045] [background-image:linear-gradient(rgba(147,197,253,0.6)_1px,transparent_1px),linear-gradient(90deg,rgba(147,197,253,0.6)_1px,transparent_1px)] [background-size:42px_42px]" />
+      {ar
+        ? "جميع أسعار الفائدة"
+        : "View All Interest Rates"}
 
-        </div>
+      <span aria-hidden="true">
 
-        {/* HEADER CONTENT */}
+        {ar ? "←" : "→"}
 
-        <div className="relative flex flex-wrap items-center justify-between gap-4">
+      </span>
 
-          <div className="flex min-w-0 flex-1 items-center gap-3.5">
+    </Link>
 
-            {/* BANK ICON */}
+  }
 
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-[#8bceff] shadow-sm xl:h-14 xl:w-14">
-
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-                className="h-7 w-7 xl:h-8 xl:w-8"
-              >
-
-                <path d="M3 9h18L12 3 3 9Z" />
-
-                <path d="M5 10v8M10 10v8M14 10v8M19 10v8" />
-
-                <path d="M3 21h18M4 18h16" />
-
-              </svg>
-
-            </div>
-
-            {/* SECTION TITLE */}
-
-            <div className="min-w-0">
-
-              <h2 className="text-[23px] font-black leading-[1.5] tracking-tight text-white xl:text-[28px]">
-
-                {ar
-                  ? "أسعار الفائدة العالمية"
-                  : "Global Interest Rates"}
-
-              </h2>
-
-              <p className="mt-0.5 text-[12px] font-medium leading-7 text-blue-100/85 xl:text-[13px]">
-
-                {ar
-                  ? "آخر قرارات البنوك المركزية ومواعيد اجتماعات السياسة النقدية القادمة."
-                  : "Latest central bank interest rates, monetary policy decisions and upcoming meetings."}
-
-              </p>
-
-            </div>
-
-          </div>
-
-          {/* VIEW ALL RATES */}
-
-          <Link
-            href={basePath}
-            className="group inline-flex shrink-0 items-center justify-center gap-3 rounded-lg border border-white/20 bg-white/10 px-4 py-2.5 text-[12px] font-extrabold text-white shadow-sm transition hover:border-blue-300 hover:bg-white/20 xl:text-[13px]"
-          >
-
-            {ar
-              ? "جميع أسعار الفائدة"
-              : "View All Interest Rates"}
-
-            <span
-              aria-hidden="true"
-              className={`text-[16px] text-blue-200 transition ${
-                ar
-                  ? "group-hover:-translate-x-1"
-                  : "group-hover:translate-x-1"
-              }`}
-            >
-
-              {ar ? "←" : "→"}
-
-            </span>
-
-          </Link>
-
-        </div>
-
-      </div>
+/>
 
       {/* ===============================================
           SECTION SUMMARY
@@ -1119,10 +1055,10 @@ export default async function CentralBankRates({
       </div>
 
       {/* ===============================================
-          CENTRAL BANKS GRID
-      =============================================== */}
+    CENTRAL BANKS GRID
+=============================================== */}
 
-      <div className="grid grid-cols-4 items-stretch gap-3 bg-[#f4f7fb] p-3.5 xl:gap-4 xl:p-5">
+<div className="grid grid-flow-col auto-cols-[85%] items-stretch gap-2.5 overflow-x-auto bg-[#f4f7fb] p-3 sm:grid-flow-row sm:auto-cols-auto sm:grid-cols-2 sm:gap-3 sm:overflow-visible md:grid-cols-3 lg:grid-cols-4 xl:gap-4 xl:p-5">
 
         {banks.map((bank) => (
 

@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import EconomicCalendarTool from "../../../components/EconomicCalendarTool";
-import CentralBankRates from "../../../components/CentralBankRates";
+import CalendarSectionHeader from "../../../components/economic-calendar-v2/CalendarSectionHeader";
 
-import {
-  getEconomicCalendarEvents,
-} from "../../../tools/economic-calendar/economic-calendar-data";
+import EconomicCalendarV2 from "../../../components/economic-calendar-v2/EconomicCalendarV2";
+
+import CentralBankRates from "../../../components/CentralBankRates";
 
 /* =========================================================
    BROKER ALARAB — ECONOMIC CALENDAR
@@ -21,10 +20,11 @@ const PAGE_URL = `${SITE_URL}/en/tools/economic-calendar`;
 
 const AR_PAGE_URL = `${SITE_URL}/tools/economic-calendar`;
 
-const PAGE_TITLE = "Economic Calendar Today – Forex News";
+const PAGE_TITLE =
+  "Economic Calendar Today – Forex & Gold News";
 
 const PAGE_DESCRIPTION =
-  "Follow today's economic calendar, forex news, central bank decisions and key economic releases. View actual results, forecasts and previous readings in your local time.";
+  "Follow today's economic calendar, forex and gold news, central bank decisions, actual results and forecasts. Explore market reactions, volatility and upcoming economic events in your local time.";
 
 /* =========================================================
    SEO METADATA
@@ -146,11 +146,11 @@ const faqItems = [
   },
 
   {
-    question: "Can I view next week's economic calendar?",
+  question: "Can I view next week's economic calendar?",
 
-    answer:
-      "Yes. You can switch between last week, this week and next week to view scheduled economic events, subject to data availability. On supported screen sizes, you can also select an individual day.",
-  },
+  answer:
+    "Yes. You can switch between last week, this week and next week to view scheduled economic events. You can also select individual days or browse the full week, subject to data availability.",
+},
 
   {
     question:
@@ -742,18 +742,26 @@ const structuredData = {
       },
 
       featureList: [
-        "Daily and weekly economic calendar",
-        "Actual economic release results when available",
-        "Economic forecasts and previous readings",
-        "Automatic periodic data updates",
-        "Local time zone support",
-        "Country and currency filters",
-        "Economic event impact filters",
-        "Previous and upcoming weekly economic events",
-        "Highlighting the next upcoming economic event",
-        "Economic indicator explanations",
-        "Responsive mobile economic calendar",
-      ],
+  "Daily and weekly economic calendar",
+  "Actual economic release results when available",
+  "Economic forecasts and previous readings",
+  "Automatic periodic data updates",
+  "Automatic and manually selected time zones",
+  "Country and currency filters",
+  "Economic impact and asset filters",
+  "Previous and upcoming weekly economic events",
+  "Individual day selection and daily event navigation",
+  "Highlighting the next upcoming economic event",
+  "Economic indicator explanations when available",
+  "Economic Market Activity Index",
+  "Interactive Economic Events Heatmap",
+  "Weekly economic market impact analysis",
+  "Interactive market price candlestick charts",
+  "Pre-release and post-release volatility analysis",
+  "Historical economic event replay when data is available",
+  "Global central bank interest rates",
+  "Responsive mobile economic calendar",
+],
     },
 
     {
@@ -1024,9 +1032,7 @@ function MobileExpandable({
    MAIN PAGE
 ========================================================= */
 
-export default async function EconomicCalendarPageEN() {
-
-  const events = await getEconomicCalendarEvents();
+export default function EconomicCalendarPageEN() {
 
   return (
 
@@ -1048,237 +1054,144 @@ export default async function EconomicCalendarPageEN() {
       />
 
       {/* ===================================================
-          01 — COMPACT NAVY HERO
-      =================================================== */}
-
-      <section className="relative isolate overflow-hidden border-b border-[#174373] bg-[#071a31]">
-
-        {/* BACKGROUND */}
-
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-        >
-
-          <div className="absolute inset-0 bg-[linear-gradient(245deg,#061326_0%,#092746_55%,#0c4279_100%)]" />
-
-          <div className="absolute -right-32 -top-52 h-[460px] w-[460px] rounded-full bg-blue-500/20 blur-[120px]" />
-
-          <div className="absolute -bottom-72 left-[12%] h-[440px] w-[440px] rounded-full bg-cyan-400/10 blur-[120px]" />
-
-          <div className="absolute inset-0 opacity-[0.05] [background-image:linear-gradient(rgba(147,197,253,0.55)_1px,transparent_1px),linear-gradient(90deg,rgba(147,197,253,0.55)_1px,transparent_1px)] [background-size:56px_56px]" />
-
-        </div>
-
-        <div className="relative mx-auto w-full max-w-[1520px] px-4 py-4 sm:px-5 sm:py-5 lg:px-7 lg:py-6 xl:px-8">
-
-          {/* BREADCRUMB */}
-
-          <nav
-            aria-label="Breadcrumb"
-            className="hidden flex-wrap items-center gap-2 text-[10px] font-bold text-blue-200/75 sm:flex sm:text-[11px]"
-          >
-
-            <Link
-              href="/en"
-              className="transition hover:text-white"
-            >
-              Home
-            </Link>
-
-            <span className="text-blue-300/40">
-              /
-            </span>
-
-            <Link
-              href="/en/tools"
-              className="transition hover:text-white"
-            >
-              Trading Tools
-            </Link>
-
-            <span className="text-blue-300/40">
-              /
-            </span>
-
-            <span
-              aria-current="page"
-              className="text-white"
-            >
-              Economic Calendar
-            </span>
-
-          </nav>
-
-          {/* HERO CONTENT */}
-
-          <div className="mt-0 text-left sm:mt-3">
-
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.07] px-3 py-1 text-[9px] font-extrabold text-blue-100 backdrop-blur-sm sm:text-[10px]">
-
-              <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.8)]" />
-
-              Global Economic Calendar
-
-            </div>
-
-            {/* MAIN HEADING */}
-
-            <h1 className="mt-2 text-[28px] font-black leading-[1.35] tracking-[-0.025em] text-white min-[380px]:text-[31px] sm:text-[38px] lg:text-[48px] xl:text-[52px]">
-
-              Economic Calendar
-
-              <span className="text-[#59c0ff]">
-                {" "}Today
-              </span>
-
-            </h1>
-
-            {/* MOBILE DESCRIPTION */}
-
-            <p className="mt-2 max-w-[600px] text-[12px] font-medium leading-6 text-slate-200 sm:hidden">
-
-              Track key forex and gold market events,
-              release times, actual results and forecasts
-              in your local time zone.
-
-            </p>
-
-            {/* DESKTOP DESCRIPTION */}
-
-            <p className="mt-2 hidden max-w-[1180px] text-[14px] font-medium leading-7 text-slate-200 sm:block lg:text-[15px] lg:leading-8">
-
-              Follow today's economic calendar and the latest
-              forex and gold market events, including economic
-              release times, actual results, market forecasts
-              and previous readings in your local time zone.
-
-            </p>
-
-            {/* CALENDAR INFORMATION */}
-
-            <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-[9px] font-bold text-blue-100/90 sm:gap-x-4 sm:text-[11px]">
-
-              <span className="inline-flex items-center gap-1.5">
-
-                <span className="relative flex h-2 w-2 shrink-0">
-
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-50 motion-reduce:animate-none" />
-
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-
-                </span>
-
-                Regular Data Updates
-
-              </span>
-
-              <span className="h-3 w-px bg-white/20" />
-
-              <span className="inline-flex items-center gap-1.5">
-
-                <span className="text-cyan-300">
-                  ✓
-                </span>
-
-                Local Time Zone
-
-              </span>
-
-              <span className="hidden h-3 w-px bg-white/20 sm:block" />
-
-              <span className="hidden items-center gap-1.5 sm:inline-flex">
-
-                <span className="text-cyan-300">
-                  ✓
-                </span>
-
-                Daily & Weekly Events
-
-              </span>
-
-              <span className="hidden h-3 w-px bg-white/20 lg:block" />
-
-              <span className="hidden items-center gap-1.5 lg:inline-flex">
-
-                <span className="text-cyan-300">
-                  ✓
-                </span>
-
-                Broker Alarab
-
-              </span>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </section>
-
-      {/* ===================================================
-          PAGE NAVIGATION — DESKTOP & TABLET
-      =================================================== */}
-
-      <section className="hidden border-b border-slate-200 bg-white sm:block">
-
-        <div className={`${containerClass} py-2`}>
-
-          <nav
-            aria-label="Economic calendar sections"
-            className="flex flex-wrap items-center gap-2"
-          >
-
-            {navigationItems.map((item) => (
-
-              <a
-                key={item.href}
-                href={item.href}
-                className="inline-flex items-center justify-center rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-[10px] font-extrabold text-slate-700 transition hover:border-brand-200 hover:bg-brand-50 hover:text-brand-600 lg:text-[11px]"
-              >
-
-                {item.label}
-
-              </a>
-
-            ))}
-
-          </nav>
-
-        </div>
-
-      </section>
-
-      {/* ===================================================
-          02 — ECONOMIC CALENDAR
-      =================================================== */}
-
-      <section
-        id="economic-calendar"
-        className={`${containerClass} scroll-mt-24 py-2.5 sm:py-4 lg:py-5`}
+    01 — ECONOMIC CALENDAR INTRODUCTION
+=================================================== */}
+
+<section className={`${containerClass} pb-1 pt-3 sm:pb-2 sm:pt-5`}>
+
+  {/* BREADCRUMB */}
+
+  <nav
+    aria-label="Breadcrumb"
+    className="mb-2 hidden flex-wrap items-center gap-2 text-[11px] font-medium text-slate-500 sm:flex"
+  >
+
+    <Link
+      href="/en"
+      className="transition hover:text-[#174b88]"
+    >
+      Home
+    </Link>
+
+    <span className="text-slate-300">/</span>
+
+    <Link
+      href="/en/tools"
+      className="transition hover:text-[#174b88]"
+    >
+      Trading Tools
+    </Link>
+
+    <span className="text-slate-300">/</span>
+
+    <span
+      aria-current="page"
+      className="font-semibold text-[#174b88]"
+    >
+      Economic Calendar
+    </span>
+
+  </nav>
+
+  {/* PAGE TITLE */}
+
+  <h1 className="text-[24px] font-black leading-[1.5] text-[#102747] sm:text-[36px] lg:text-[40px]">
+
+    Economic Calendar{" "}
+
+    <span className="text-[#2059a4]">
+      Today
+    </span>
+
+  </h1>
+
+  {/* PAGE DESCRIPTION */}
+
+  <p className="mt-1 max-w-[1200px] text-[12px] leading-6 text-slate-600 sm:text-[14px] sm:leading-7">
+
+    Track economic release times, actual results and
+    market forecasts in your local time zone, and
+    explore the impact of economic news on forex,
+    gold and global financial markets.
+
+  </p>
+
+  {/* QUICK PAGE NAVIGATION */}
+
+  <nav
+    aria-label="Economic calendar sections"
+    className="mt-3 hidden flex-wrap items-center gap-2 sm:flex"
+  >
+
+    {[
+      {
+        href: "#economic-events-table",
+        label: "Forex News Today",
+      },
+      {
+        href: "#economic-market-impact",
+        label: "Market Impact Analysis",
+      },
+      {
+        href: "#central-bank-rates",
+        label: "Global Interest Rates",
+      },
+      {
+        href: "#economic-indicators",
+        label: "Key Economic Indicators",
+      },
+      {
+        href: "#calendar-guide",
+        label: "How to Read the Calendar",
+      },
+      {
+        href: "#faq",
+        label: "FAQs",
+      },
+    ].map(item => (
+
+      <a
+        key={item.href}
+        href={item.href}
+        className="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-[11px] font-bold text-[#174b88] transition hover:border-blue-300 hover:bg-blue-50"
       >
 
-        <div className="min-w-0 rounded-[16px] shadow-[0_10px_35px_rgba(15,23,42,0.055)] sm:rounded-[20px]">
+        {item.label}
 
-          <EconomicCalendarTool
-            language="en"
-            events={events}
-          />
+      </a>
 
-        </div>
+    ))}
 
-      </section>
+  </nav>
+
+</section>
 
       {/* ===================================================
-          GLOBAL CENTRAL BANK INTEREST RATES
-      =================================================== */}
+    02 — ECONOMIC CALENDAR
+=================================================== */}
 
-      <div className={`${containerClass} hidden pb-4 lg:block`}>
+<section
+  id="economic-calendar"
+  className={`${containerClass} scroll-mt-24 py-2.5 sm:py-4 lg:py-5`}
+>
 
-        <CentralBankRates language="en" />
+  <div className="min-w-0 rounded-[16px] shadow-[0_10px_35px_rgba(15,23,42,0.055)] sm:rounded-[20px]">
 
-      </div>
+    <EconomicCalendarV2 language="en" />
+
+  </div>
+
+</section>
+
+{/* ===================================================
+    GLOBAL CENTRAL BANK INTEREST RATES
+=================================================== */}
+
+<div className={`${containerClass} pb-4`}>
+
+  <CentralBankRates language="en" />
+
+</div>
 
       {/* ===================================================
           03 — ECONOMIC CALENDAR EDUCATIONAL GUIDE
@@ -1291,74 +1204,15 @@ export default async function EconomicCalendarPageEN() {
 
         <div className="overflow-hidden rounded-[18px] border border-[#d6e0ed] bg-white shadow-[0_8px_30px_rgba(15,23,42,0.045)] sm:rounded-[22px]">
 
-          {/* GUIDE HEADER — MOBILE */}
+          {/* EDUCATIONAL GUIDE HEADER */}
 
-          <header className={`flex items-center gap-3 ${navyGradient} px-3.5 py-3.5 md:hidden`}>
+<CalendarSectionHeader
 
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-[#8bceff]">
+  title="Economic Calendar and News Trading Guide"
 
-              <BookIcon />
+  subtitle="Learn how to read economic data and understand its potential impact on forex, gold and global financial markets"
 
-            </div>
-
-            <div className="min-w-0 flex-1">
-
-              <h2 className="text-[19px] font-black leading-7 text-white">
-
-                Economic Calendar Guide
-
-              </h2>
-
-              <p className="mt-0.5 text-[12px] font-bold leading-5 text-[#69c4ff]">
-
-                Understanding Forex News
-
-              </p>
-
-            </div>
-
-          </header>
-
-          {/* GUIDE HEADER — DESKTOP & TABLET */}
-
-          <header className={`relative isolate hidden overflow-hidden ${navyGradient} px-7 py-6 md:block`}>
-
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 opacity-[0.05] [background-image:linear-gradient(rgba(147,197,253,0.6)_1px,transparent_1px),linear-gradient(90deg,rgba(147,197,253,0.6)_1px,transparent_1px)] [background-size:42px_42px]"
-            />
-
-            <div className="relative">
-
-              <span className="inline-flex rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[10px] font-bold text-blue-100">
-
-                Broker Alarab Guide
-
-              </span>
-
-              <h2 className="mt-2 text-[30px] font-black leading-[1.5] text-white lg:text-[34px]">
-
-                Economic Calendar
-
-                <span className="text-[#69c4ff]">
-
-                  {" "}and News Trading Guide
-
-                </span>
-
-              </h2>
-
-              <p className="mt-2 text-[14px] font-medium leading-7 text-blue-100">
-
-                Learn how to read economic data and understand
-                its potential impact on forex, gold and
-                global financial markets.
-
-              </p>
-
-            </div>
-
-          </header>
+/>
 
           {/* ===============================================
               ABOUT THE ECONOMIC CALENDAR
@@ -2008,6 +1862,134 @@ export default async function EconomicCalendarPageEN() {
 
           </section>
 
+{/* ===============================================
+    ADVANCED ECONOMIC CALENDAR FEATURES
+=============================================== */}
+
+<section
+  id="advanced-calendar-features"
+  className="scroll-mt-24 border-t border-slate-200 px-4 py-6 sm:px-7 sm:py-8 lg:px-9"
+>
+
+  <h2 className="border-s-4 border-[#2875cc] ps-3 text-[22px] font-black leading-[1.5] text-[#102747] sm:text-[28px]">
+
+    Advanced Economic Calendar and Market Analysis Tools
+
+  </h2>
+
+  <p className="mt-3 text-[14px] leading-[2] text-slate-700 sm:text-[16px]">
+
+    The Broker Alarab economic calendar goes beyond
+    scheduled economic releases and forecasts. It
+    provides analytical tools designed to help traders
+    understand the distribution of economic events
+    and monitor market movements around their release times.
+
+  </p>
+
+  <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
+
+    {[
+
+      {
+        number: "01",
+
+        title: "Economic Market Activity Index",
+
+        text: "The Economic Market Activity Index measures the concentration and importance of scheduled economic events throughout the week on a scale from 0 to 100. It helps identify days and hours with higher concentrations of economic releases. The index does not predict market direction or actual price volatility.",
+
+        href: "#economic-calendar",
+
+        link: "Explore Economic Market Activity",
+      },
+
+      {
+        number: "02",
+
+        title: "Economic Events Heatmap",
+
+        text: "The economic heatmap displays scheduled economic events by day and hour in your selected time zone. Each cell shows the number of events, while its color represents the highest impact level. Select a cell to view the economic releases scheduled for that hour.",
+
+        href: "#economic-calendar",
+
+        link: "Explore the Economic Heatmap",
+      },
+
+      {
+        number: "03",
+
+        title: "Economic News Market Impact Analysis",
+
+        text: "The market impact analysis section displays available price candles from 30 minutes before an economic release to 120 minutes afterward. It also measures price changes after 1, 5, 15, 30, 60 and 120 minutes, together with volatility before and after the release.",
+
+        href: "#economic-market-impact",
+
+        link: "Explore Market Impact Analysis",
+      },
+
+      {
+        number: "04",
+
+        title: "Historical Economic Event Replay",
+
+        text: "Historical event replay allows traders to compare previous economic releases, market forecasts and available historical price reactions. The archive expands gradually as new data is collected. Historical market reactions do not guarantee similar future price movements.",
+
+        href: "#economic-events-table",
+
+        link: "Explore Economic Events",
+      },
+
+    ].map(item => (
+
+      <article
+        key={item.number}
+        className="min-w-0 rounded-xl border border-slate-200 bg-[#f8fafc] p-3.5 sm:p-5"
+      >
+
+        <div className="flex items-center gap-2.5">
+
+          <span
+            dir="ltr"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-blue-100 bg-blue-50 text-[12px] font-black text-[#174b88] sm:h-10 sm:w-10"
+          >
+
+            {item.number}
+
+          </span>
+
+          <h3 className="text-[15px] font-black leading-6 text-[#102747] sm:text-[18px]">
+
+            {item.title}
+
+          </h3>
+
+        </div>
+
+        <p className="mt-3 text-[13px] leading-[1.9] text-slate-600 sm:text-[14px] sm:leading-7">
+
+          {item.text}
+
+        </p>
+
+        <a
+          href={item.href}
+          className="mt-3 inline-flex items-center gap-2 text-[12px] font-bold text-[#174b88] transition hover:text-blue-600 sm:text-[13px]"
+        >
+
+          {item.link}
+
+          <span aria-hidden="true">→</span>
+
+        </a>
+
+      </article>
+
+    ))}
+
+  </div>
+
+</section>
+
           {/* ===============================================
               ECONOMIC EVENT IMPORTANCE
           =============================================== */}
@@ -2440,42 +2422,15 @@ export default async function EconomicCalendarPageEN() {
 
         <div className="overflow-hidden rounded-[18px] border border-[#d6e0ed] bg-white shadow-sm md:rounded-[22px]">
 
-          {/* MOBILE SECTION HEADER */}
+          {/* RELATED CONTENT SECTION HEADER */}
 
-          <div className="flex items-center gap-2.5 bg-[linear-gradient(115deg,#071a30_0%,#104579_100%)] px-3.5 py-3.5 md:hidden">
+<CalendarSectionHeader
 
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white/10 text-[#8bceff]">
+  title="Keep Learning with Broker Alarab"
 
-              <BookIcon className="h-5 w-5" />
+  subtitle="Explore articles and trading tools to better understand economic news, financial markets and risk management"
 
-            </div>
-
-            <h2 className="text-[18px] font-black leading-7 text-white">
-
-              Keep Learning with Broker Alarab
-
-            </h2>
-
-          </div>
-
-          {/* DESKTOP & TABLET SECTION HEADER */}
-
-          <div className="hidden border-b border-slate-200 bg-[#edf4fc] px-6 py-5 md:block">
-
-            <h2 className="text-[26px] font-black text-[#102747]">
-
-              Keep Learning with Broker Alarab
-
-            </h2>
-
-            <p className="mt-1 text-[14px] leading-7 text-slate-600">
-
-              Explore articles and trading tools to better understand
-              economic news, financial markets and risk management.
-
-            </p>
-
-          </div>
+/>
 
           <div className="grid divide-y divide-slate-200 lg:grid-cols-2 lg:divide-x lg:divide-y-0">
 
@@ -2652,62 +2607,15 @@ export default async function EconomicCalendarPageEN() {
 
         <div className="overflow-hidden rounded-[18px] border border-[#d6e0ed] bg-white shadow-sm sm:rounded-[22px]">
 
-          {/* MOBILE FAQ HEADER */}
+          {/* FAQ SECTION HEADER */}
 
-          <div className={`flex items-center gap-2.5 ${navyGradient} px-3.5 py-3.5 md:hidden`}>
+<CalendarSectionHeader
 
-            <span
-              aria-hidden="true"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/20 bg-white/10 text-[21px] font-black text-[#8bceff]"
-            >
+  title="Economic Calendar FAQs"
 
-              ?
+  subtitle="Answers to common questions about economic news and using the forex economic calendar"
 
-            </span>
-
-            <h2 className="text-[18px] font-black leading-7 text-white">
-
-              Frequently Asked Questions
-
-            </h2>
-
-          </div>
-
-          {/* DESKTOP & TABLET FAQ HEADER */}
-
-          <div className={`hidden ${navyGradient} px-7 py-6 md:block`}>
-
-            <div className="flex items-center gap-3">
-
-              <span
-                aria-hidden="true"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-[23px] font-black text-[#8bceff]"
-              >
-
-                ?
-
-              </span>
-
-              <div>
-
-                <h2 className="text-[28px] font-black leading-[1.5] text-white">
-
-                  Economic Calendar FAQs
-
-                </h2>
-
-                <p className="mt-1 text-[13px] leading-6 text-blue-100">
-
-                  Answers to common questions about economic
-                  releases and financial market events.
-
-                </p>
-
-              </div>
-
-            </div>
-
-          </div>
+/>
 
           {/* FAQ ITEMS */}
 
@@ -2770,213 +2678,153 @@ export default async function EconomicCalendarPageEN() {
       </section>
 
       {/* ===================================================
-          06 — DATA SOURCES AND METHODOLOGY
-      =================================================== */}
+    06 — DATA SOURCES AND METHODOLOGY
+=================================================== */}
 
-      <section className={`${containerClass} pb-6 sm:pb-9`}>
+<section
+  id="calendar-methodology"
+  className={`${containerClass} pb-6 sm:pb-9`}
+>
 
-        {/* ===============================================
-            MOBILE DATA SOURCES
-        =============================================== */}
+  <div className="overflow-hidden rounded-[18px] border border-slate-200 bg-white sm:rounded-[22px]">
 
-        <div className="overflow-hidden rounded-[18px] border border-[#d6e0ed] bg-white md:hidden">
+    <CalendarSectionHeader
 
-          {/* MOBILE HEADER */}
+      title="Economic Calendar Data Sources and Methodology"
 
-          <div className="flex items-center gap-2.5 border-b border-blue-100 bg-[#edf4fc] px-3.5 py-3">
+      subtitle="Understand our economic and market data sources, update process and analytical methodology"
 
-            <span
-              aria-hidden="true"
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-blue-100 bg-[#e0ebf9] text-[18px] font-black text-[#174b88]"
-            >
+    />
 
-              i
+    <div className="space-y-3 p-3.5 sm:p-6">
 
-            </span>
+      {/* DATA PROVIDER */}
 
-            <h2 className="min-w-0 text-[18px] font-black leading-7 text-[#102747]">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
 
-              Data Sources and Methodology
+        <span className="text-[13px] font-bold text-[#102747]">
 
-            </h2>
+          Economic and Market Data Provider
 
-          </div>
+        </span>
 
-          {/* MOBILE CONTENT */}
+        <a
+          href="https://tickatlas.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          dir="ltr"
+          className="rounded-lg border border-blue-100 bg-white px-3 py-2 text-[12px] font-black text-[#174b88] hover:bg-blue-50"
+        >
 
-          <div className="p-3.5">
+          TickAtlas ↗
 
-            <p className="text-[13px] leading-[1.9] text-slate-700">
+        </a>
 
-              The Broker Alarab economic calendar uses
-              economic data supplied by its data provider,
-              with economic indicator explanations and
-              editorial content prepared by Broker Alarab.
+      </div>
 
-            </p>
+      {/* INTRODUCTION */}
 
-            {/* DATA PROVIDER */}
+<p className="text-[13px] leading-[1.95] text-slate-700 sm:text-[15px]">
 
-            <a
-              href="https://www.financecalendar.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-3 flex min-h-11 flex-wrap items-center justify-between gap-2 rounded-lg border border-blue-100 bg-[#f5f8fc] px-3 py-2.5 transition hover:bg-blue-50"
-            >
+  The Broker Alarab economic calendar combines
+  economic releases and financial market data
+  obtained from external data providers with
+  proprietary data processing, analytical tools
+  and market impact calculations developed
+  by Broker Alarab.
 
-              <div className="flex min-w-0 items-center gap-1.5">
+</p>
 
-                <DatabaseIcon />
+      {/* METHODOLOGY ITEMS */}
 
-                <span className="text-[12px] font-bold text-slate-600">
+      {[
 
-                  Data Provider
+        {
+          title: "Economic Data Updates",
 
-                </span>
+          text: "Economic release schedules, forecasts and actual results are updated periodically according to data availability from the provider. Forecasts may differ between sources, while some economic releases may be delayed or revised after publication.",
+        },
 
-              </div>
+        {
+          title: "Economic Market Activity Index Methodology",
 
-              <div className="flex shrink-0 items-center gap-1.5">
+          text: "The index is calculated using the number of scheduled economic events, their impact levels and their distribution over time. Events occurring at the same time are considered together. The index does not predict price direction or measure actual market volatility.",
+        },
 
-                <span className="text-[12px] font-black text-[#174b88]">
+        {
+          title: "Market Price Reaction Methodology",
 
-                  Finance Calendar
+          text: "Market reaction analysis uses available price candles within a window extending from 30 minutes before an economic release to 120 minutes afterward. Price changes and volatility are calculated from recorded market data, with the available data coverage displayed alongside the analysis.",
+        },
 
-                </span>
+        {
+          title: "Historical Archive and Missing Data",
 
-                <ExternalLinkIcon />
+          text: "The historical archive expands gradually as new economic releases and market price data are collected. Missing economic readings do not represent zero values. Unavailable or incomplete market data is not presented as a completed analysis.",
+        },
 
-              </div>
+      ].map(item => (
 
-            </a>
+        <details
+          key={item.title}
+          className="group overflow-hidden rounded-lg border border-slate-200 bg-white"
+        >
 
-            {/* EXPANDABLE METHODOLOGY */}
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 bg-slate-50 px-3 py-3 text-[13px] font-bold text-[#102747] sm:text-[15px] [&::-webkit-details-marker]:hidden">
 
-            <div className="mt-3">
-
-              <MobileExpandable
-                openLabel="View Data Methodology"
-                closeLabel="Hide Data Methodology"
-                paragraphs={methodologyParagraphs}
-              />
-
-            </div>
-
-            {/* MOBILE RISK DISCLAIMER */}
-
-            <div className="mt-4 border-t border-slate-200 pt-3">
-
-              <div className="flex items-center gap-1.5">
-
-                <WarningIcon className="h-4 w-4 shrink-0 text-amber-600" />
-
-                <h3 className="text-[14px] font-black text-[#854d0e]">
-
-                  Risk Disclaimer
-
-                </h3>
-
-              </div>
-
-              <p className="mt-2 text-[12px] leading-[1.9] text-slate-600">
-
-                {riskDisclaimer}
-
-              </p>
-
-            </div>
-
-          </div>
-
-        </div>
-
-        {/* ===============================================
-            DESKTOP & TABLET DATA SOURCES
-        =============================================== */}
-
-        <div className="hidden rounded-[22px] border border-[#d6e0ed] bg-white p-6 md:block">
-
-          <div className="flex items-start gap-3">
+            {item.title}
 
             <span
               aria-hidden="true"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-blue-100 bg-[#edf4fc] text-[18px] font-black text-[#174b88]"
+              className="shrink-0 text-lg text-[#174b88] transition group-open:rotate-45"
             >
 
-              i
+              +
 
             </span>
 
-            <div className="min-w-0 flex-1">
+          </summary>
 
-              <h2 className="text-[22px] font-black leading-8 text-[#102747]">
+          <p className="border-t border-slate-100 px-3 py-3 text-[13px] leading-[1.95] text-slate-600 sm:text-[14px]">
 
-                Economic Calendar Data Sources and Methodology
+            {item.text}
 
-              </h2>
+          </p>
 
-              <div className="mt-3 space-y-3 text-[14px] leading-[2] text-slate-600">
+        </details>
 
-                <p>
+      ))}
 
-                  The Broker Alarab economic calendar uses
-                  economic data provided by
+      {/* RISK DISCLAIMER */}
 
-                  {" "}
+      <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 sm:p-4">
 
-                  <a
-                    href="https://www.financecalendar.com/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-extrabold text-[#2059a4] hover:underline"
-                  >
+        <h3 className="text-[13px] font-black text-amber-900 sm:text-[15px]">
 
-                    Finance Calendar
+          Risk Disclaimer
 
-                  </a>
+        </h3>
 
-                  , with economic indicator explanations and
-                  editorial content prepared by Broker Alarab.
+        <p className="mt-1.5 text-[12px] leading-6 text-slate-700 sm:text-[13px]">
 
-                </p>
+          {riskDisclaimer}
 
-                {methodologyParagraphs.map((paragraph) => (
+          {" "}
 
-                  <p key={paragraph}>
+          Price movements around an economic release
+          do not establish that the event was the sole
+          cause of those movements. Historical market
+          reactions do not guarantee future performance.
 
-                    {paragraph}
+        </p>
 
-                  </p>
+      </div>
 
-                ))}
+    </div>
 
-              </div>
+  </div>
 
-            </div>
-
-          </div>
-
-          <div className="mt-5 border-t border-slate-200 pt-4">
-
-            <p className="text-[13px] leading-7 text-slate-500">
-
-              <strong className="font-extrabold text-slate-700">
-
-                Risk Disclaimer:
-
-              </strong>
-
-              {" "}
-
-              {riskDisclaimer}
-
-            </p>
-
-          </div>
-
-        </div>
-
-      </section>
+</section>
 
       {/* ===================================================
           MOBILE EDUCATIONAL CONTENT STYLES

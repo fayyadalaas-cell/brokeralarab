@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-
-import EconomicCalendarTool from "../../components/EconomicCalendarTool";
+import CalendarSectionHeader from "../../components/economic-calendar-v2/CalendarSectionHeader";
+import EconomicCalendarV2 from "../../components/economic-calendar-v2/EconomicCalendarV2";
 import CentralBankRates from "../../components/CentralBankRates";
-
-import { getEconomicCalendarEvents } from "./economic-calendar-data";
 
 /* =========================================================
    BROKER ALARAB — ECONOMIC CALENDAR
@@ -497,17 +495,23 @@ const structuredData = {
       },
 
       featureList: [
-        "التقويم الاقتصادي اليومي والأسبوعي",
-        "عرض النتائج الفعلية للأخبار الاقتصادية",
-        "عرض التوقعات والقراءات السابقة",
-        "التحديث الدوري للبيانات",
-        "عرض الأخبار حسب التوقيت المحلي",
-        "فلترة الأخبار حسب الدولة والعملة",
-        "فلترة الأحداث حسب درجة الأهمية",
-        "عرض أحداث الأسبوع الماضي والقادم",
-        "تمييز الخبر الاقتصادي القادم داخل التقويم",
-        "شرح المؤشرات الاقتصادية وتأثيرها المحتمل",
-      ],
+  "التقويم الاقتصادي اليومي والأسبوعي",
+  "عرض النتائج الفعلية للأخبار الاقتصادية",
+  "عرض التوقعات والقراءات السابقة",
+  "التحديث الدوري للبيانات",
+  "عرض الأخبار حسب التوقيت المحلي",
+  "فلترة الأخبار حسب الدولة والعملة",
+  "فلترة الأحداث حسب درجة الأهمية والأصول المالية",
+  "عرض أحداث الأسبوع الماضي والقادم",
+  "تمييز الخبر الاقتصادي القادم داخل التقويم",
+  "شرح المؤشرات الاقتصادية وتأثيرها المحتمل",
+  "مؤشر النشاط الاقتصادي للأسواق",
+  "الخريطة الحرارية للأخبار الاقتصادية",
+  "تحليل أثر الأخبار الاقتصادية على الأسواق",
+  "الرسوم البيانية التفاعلية لحركة الأسعار",
+  "تحليل التقلبات قبل صدور الأخبار وبعدها",
+  "السجل التاريخي للمؤشرات الاقتصادية عند توفر البيانات",
+],
     },
 
     {
@@ -580,10 +584,11 @@ const paragraphClass =
    MAIN PAGE
 ========================================================= */
 
-export default async function EconomicCalendarPage() {
-  const events = await getEconomicCalendarEvents();
+export default function EconomicCalendarPage() {
 
   return (
+
+  
     <main
       dir="rtl"
       lang="ar"
@@ -602,192 +607,117 @@ export default async function EconomicCalendarPage() {
       />
 
       {/* ===================================================
-          01 — COMPACT NAVY HERO
-      =================================================== */}
+    01 — ECONOMIC CALENDAR INTRODUCTION
+=================================================== */}
+
+<section className={`${containerClass} pb-1 pt-3 sm:pb-2 sm:pt-5`}>
+
+  {/* BREADCRUMB */}
+
+  <nav
+    aria-label="مسار التنقل"
+    className="mb-2 hidden flex-wrap items-center gap-2 text-[11px] font-medium text-slate-500 sm:flex"
+  >
+
+    <Link
+      href="/"
+      className="transition hover:text-[#174b88]"
+    >
+      الرئيسية
+    </Link>
+
+    <span className="text-slate-300">/</span>
+
+    <Link
+      href="/tools"
+      className="transition hover:text-[#174b88]"
+    >
+      أدوات التداول
+    </Link>
+
+    <span className="text-slate-300">/</span>
+
+    <span
+      aria-current="page"
+      className="font-semibold text-[#174b88]"
+    >
+      التقويم الاقتصادي
+    </span>
+
+  </nav>
+
+  {/* PAGE TITLE */}
+
+  <h1 className="text-[24px] font-black leading-[1.5] text-[#102747] sm:text-[36px] lg:text-[40px]">
+
+    التقويم الاقتصادي{" "}
+
+    <span className="text-[#2059a4]">
+      اليوم
+    </span>
+
+  </h1>
+
+  {/* PAGE DESCRIPTION */}
+
+  <p className="mt-1 max-w-[1200px] text-[12px] leading-6 text-slate-600 sm:text-[14px] sm:leading-7">
+
+    تابع مواعيد صدور البيانات الاقتصادية والنتائج
+    الفعلية والتوقعات حسب توقيت بلدك، واستكشف
+    تأثير الأخبار الاقتصادية على العملات والذهب
+    والأسواق المالية العالمية.
+
+  </p>
+
+  {/* QUICK PAGE NAVIGATION */}
+
+  <nav
+    aria-label="أقسام التقويم الاقتصادي"
+    className="mt-3 hidden flex-wrap items-center gap-2 sm:flex"
+  >
+
+    {[
+      {
+        href: "#economic-events-table",
+        label: "أخبار الفوركس اليوم",
+      },
+      {
+        href: "#economic-market-impact",
+        label: "تحليل أثر الأخبار",
+      },
+      {
+        href: "#central-bank-rates",
+        label: "أسعار الفائدة العالمية",
+      },
+      {
+        href: "#economic-indicators",
+        label: "أهم المؤشرات الاقتصادية",
+      },
+      {
+        href: "#calendar-guide",
+        label: "كيفية قراءة الأخبار",
+      },
+      {
+        href: "#faq",
+        label: "الأسئلة الشائعة",
+      },
+    ].map(item => (
+
+      <a
+        key={item.href}
+        href={item.href}
+        className="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-[11px] font-bold text-[#174b88] transition hover:border-blue-300 hover:bg-blue-50"
+      >
 
-      <section className="relative isolate overflow-hidden border-b border-[#174373] bg-[#071a31]">
+        {item.label}
 
-        {/* BACKGROUND */}
+      </a>
 
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-        >
-          <div className="absolute inset-0 bg-[linear-gradient(115deg,#061326_0%,#092746_55%,#0c4279_100%)]" />
+    ))}
 
-          <div className="absolute -left-32 -top-52 h-[460px] w-[460px] rounded-full bg-blue-500/20 blur-[120px]" />
+  </nav>
 
-          <div className="absolute -bottom-72 right-[12%] h-[440px] w-[440px] rounded-full bg-cyan-400/10 blur-[120px]" />
-
-          <div className="absolute inset-0 opacity-[0.05] [background-image:linear-gradient(rgba(147,197,253,0.55)_1px,transparent_1px),linear-gradient(90deg,rgba(147,197,253,0.55)_1px,transparent_1px)] [background-size:56px_56px]" />
-        </div>
-
-        <div className="relative mx-auto w-full max-w-[1520px] px-4 py-4 sm:px-5 sm:py-5 lg:px-7 lg:py-6 xl:px-8">
-
-          {/* BREADCRUMB */}
-
-          <nav
-            aria-label="مسار التنقل"
-            className="hidden flex-wrap items-center gap-2 text-[10px] font-bold text-blue-200/75 sm:flex sm:text-[11px]"
-          >
-            <Link
-              href="/"
-              className="transition hover:text-white"
-            >
-              الرئيسية
-            </Link>
-
-            <span className="text-blue-300/40">/</span>
-
-            <Link
-              href="/tools"
-              className="transition hover:text-white"
-            >
-              أدوات التداول
-            </Link>
-
-            <span className="text-blue-300/40">/</span>
-
-            <span
-              aria-current="page"
-              className="text-white"
-            >
-              التقويم الاقتصادي
-            </span>
-          </nav>
-
-          {/* HERO CONTENT */}
-
-          <div className="mt-0 text-right sm:mt-3">
-
-            {/* CALENDAR LABEL */}
-
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.07] px-3 py-1 text-[9px] font-extrabold text-blue-100 backdrop-blur-sm sm:text-[10px]">
-
-              <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.8)]" />
-
-              المفكرة الاقتصادية العالمية
-
-            </div>
-
-            {/* MAIN HEADING */}
-
-            <h1 className="mt-2 text-[28px] font-black leading-[1.35] tracking-[-0.025em] text-white min-[380px]:text-[31px] sm:text-[38px] lg:text-[48px] xl:text-[52px]">
-
-              التقويم الاقتصادي
-
-              <span className="text-[#59c0ff]">
-                {" "}اليوم
-              </span>
-
-            </h1>
-
-            {/* MOBILE DESCRIPTION */}
-
-            <p className="mt-2 max-w-[600px] text-[12px] font-medium leading-6 text-slate-200 sm:hidden">
-
-              تابع أهم أخبار الفوركس والذهب، ومواعيد صدور
-              البيانات الاقتصادية والنتائج الفعلية والتوقعات
-              حسب توقيت بلدك.
-
-            </p>
-
-            {/* DESKTOP DESCRIPTION */}
-
-            <p className="mt-2 hidden max-w-[1180px] text-[14px] font-medium leading-7 text-slate-200 sm:block lg:text-[15px] lg:leading-8">
-
-              تابع المفكرة الاقتصادية وأهم أخبار الفوركس والذهب،
-              ومواعيد صدور البيانات الاقتصادية والنتائج الفعلية
-              والتوقعات حسب توقيت بلدك.
-
-            </p>
-
-            {/* CALENDAR INFORMATION */}
-
-            <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-[9px] font-bold text-blue-100/90 sm:gap-x-4 sm:text-[11px]">
-
-              <span className="inline-flex items-center gap-1.5">
-
-                <span className="relative flex h-2 w-2 shrink-0">
-
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-50 motion-reduce:animate-none" />
-
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-
-                </span>
-
-                تحديث دوري للبيانات
-
-              </span>
-
-              <span className="h-3 w-px bg-white/20" />
-
-              <span className="inline-flex items-center gap-1.5">
-
-                <span className="text-cyan-300">✓</span>
-
-                حسب توقيت بلدك
-
-              </span>
-
-              <span className="hidden h-3 w-px bg-white/20 sm:block" />
-
-              <span className="hidden items-center gap-1.5 sm:inline-flex">
-
-                <span className="text-cyan-300">✓</span>
-
-                أخبار اليوم والأسبوع
-
-              </span>
-
-              <span className="hidden h-3 w-px bg-white/20 lg:block" />
-
-              <span className="hidden items-center gap-1.5 lg:inline-flex">
-
-                <span className="text-cyan-300">✓</span>
-
-                بروكر العرب
-
-              </span>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </section>
-
-      {/* ===================================================
-          PAGE NAVIGATION — DESKTOP & TABLET
-      =================================================== */}
-
-      <section className="hidden border-b border-slate-200 bg-white sm:block">
-
-        <div className={`${containerClass} py-2`}>
-
-          <nav
-            aria-label="أقسام التقويم الاقتصادي"
-            className="flex flex-wrap items-center gap-2"
-          >
-
-            {navigationItems.map((item) => (
-
-              <a
-                key={item.href}
-                href={item.href}
-                className="inline-flex items-center justify-center rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-[10px] font-extrabold text-slate-700 transition hover:border-brand-200 hover:bg-brand-50 hover:text-brand-600 lg:text-[11px]"
-              >
-                {item.label}
-              </a>
-
-            ))}
-
-          </nav>
-
-        </div>
-
-      </section>
+</section>
 
       {/* ===================================================
           02 — ECONOMIC CALENDAR
@@ -800,10 +730,7 @@ export default async function EconomicCalendarPage() {
 
         <div className="min-w-0 rounded-[16px] shadow-[0_10px_35px_rgba(15,23,42,0.055)] sm:rounded-[20px]">
 
-          <EconomicCalendarTool
-            language="ar"
-            events={events}
-          />
+          <EconomicCalendarV2 language="ar" />
 
         </div>
 
@@ -830,86 +757,15 @@ export default async function EconomicCalendarPage() {
 
         <div className="overflow-hidden rounded-[18px] border border-[#d6e0ed] bg-white shadow-[0_8px_30px_rgba(15,23,42,0.045)] sm:rounded-[22px]">
 
-                              {/* GUIDE HEADER — MOBILE */}
+                              {/* EDUCATIONAL GUIDE HEADER */}
 
-          <header className="flex items-center gap-3 bg-[linear-gradient(115deg,#071a30_0%,#0b2d50_55%,#104579_100%)] px-3.5 py-3.5 md:hidden">
+<CalendarSectionHeader
 
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-[#8bceff]">
+  title="دليل التقويم الاقتصادي وتداول الأخبار"
 
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.7"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-                className="h-6 w-6"
-              >
-                <path d="M12 7v14" />
-                <path d="M3 5c3-1 6-1 9 2 3-3 6-3 9-2v14c-3-1-6-1-9 2-3-3-6-3-9-2Z" />
-              </svg>
+  subtitle="تعرف على كيفية قراءة البيانات الاقتصادية وفهم تأثيرها على الفوركس والذهب والأسواق المالية العالمية"
 
-            </div>
-
-            <div className="min-w-0 flex-1">
-
-              <h2 className="text-[19px] font-black leading-7 text-white">
-
-                دليل التقويم الاقتصادي
-
-              </h2>
-
-              <p className="mt-0.5 text-[12px] font-bold leading-5 text-[#69c4ff]">
-
-                وفهم أخبار الفوركس
-
-              </p>
-
-            </div>
-
-          </header>
-
-          {/* GUIDE HEADER — DESKTOP & TABLET */}
-
-          <header className="relative isolate hidden overflow-hidden bg-[linear-gradient(115deg,#071a30_0%,#0b2d50_55%,#104579_100%)] px-7 py-6 md:block">
-
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 opacity-[0.05] [background-image:linear-gradient(rgba(147,197,253,0.6)_1px,transparent_1px),linear-gradient(90deg,rgba(147,197,253,0.6)_1px,transparent_1px)] [background-size:42px_42px]"
-            />
-
-            <div className="relative">
-
-              <span className="inline-flex rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[10px] font-bold text-blue-100">
-
-                دليل بروكر العرب
-
-              </span>
-
-              <h2 className="mt-2 text-[30px] font-black leading-[1.5] text-white lg:text-[34px]">
-
-                دليل التقويم الاقتصادي
-
-                <span className="text-[#69c4ff]">
-
-                  {" "}وتداول الأخبار
-
-                </span>
-
-              </h2>
-
-              <p className="mt-2 text-[14px] font-medium leading-7 text-blue-100">
-
-                تعرف على كيفية قراءة البيانات الاقتصادية وفهم
-                تأثيرها المحتمل على الفوركس والذهب والأسواق
-                المالية العالمية.
-
-              </p>
-
-            </div>
-
-          </header>
+/>
 
                              {/* ===============================================
               ABOUT THE ECONOMIC CALENDAR
@@ -1790,6 +1646,133 @@ export default async function EconomicCalendarPage() {
           </section>
 
           {/* ===============================================
+    ADVANCED ECONOMIC CALENDAR FEATURES
+=============================================== */}
+
+<section
+  id="advanced-calendar-features"
+  className="scroll-mt-24 border-t border-slate-200 px-4 py-6 sm:px-7 sm:py-8 lg:px-9"
+>
+
+  <h2 className="border-s-4 border-[#2875cc] ps-3 text-[22px] font-black leading-[1.5] text-[#102747] sm:text-[28px]">
+
+    أدوات تحليل الأخبار الاقتصادية في بروكر العرب
+
+  </h2>
+
+  <p className="mt-3 text-[14px] leading-[2] text-slate-700 sm:text-[16px]">
+
+    لا يقتصر التقويم الاقتصادي على عرض مواعيد الأخبار
+    والبيانات الاقتصادية، بل يوفر مجموعة من الأدوات
+    التحليلية التي تساعد على فهم توزيع الأحداث
+    الاقتصادية ومراقبة حركة الأسواق حول صدورها.
+
+  </p>
+
+  <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
+
+    {[
+
+      {
+        number: "01",
+
+        title: "مؤشر النشاط الاقتصادي للأسواق",
+
+        text: "يعرض مؤشر النشاط الاقتصادي درجة كثافة الأحداث المجدولة وأهميتها خلال أيام الأسبوع على مقياس من 0 إلى 100. ويساعد على تحديد الأيام والساعات التي تتركز فيها الأخبار الاقتصادية، مع مراعاة أن المؤشر لا يتنبأ باتجاه الأسعار أو حجم التقلبات الفعلية.",
+
+        href: "#economic-calendar",
+
+        link: "استكشف النشاط الاقتصادي",
+      },
+
+      {
+        number: "02",
+
+        title: "الخريطة الحرارية للأخبار الاقتصادية",
+
+        text: "توضح الخريطة الحرارية توزيع الأخبار الاقتصادية حسب اليوم والساعة وفق المنطقة الزمنية المختارة. ويشير الرقم داخل كل مربع إلى عدد الأحداث، بينما يعكس اللون أعلى درجة أهمية بينها. ويمكن الضغط على المربع لعرض الأحداث المرتبطة بالساعة المحددة.",
+
+        href: "#economic-calendar",
+
+        link: "استكشف الخريطة الحرارية",
+      },
+
+      {
+        number: "03",
+
+        title: "تحليل حركة الأسعار بعد صدور الأخبار",
+
+        text: "يتيح قسم أثر الأخبار الاقتصادية على الأسواق متابعة الشموع السعرية خلال 30 دقيقة قبل صدور الخبر و120 دقيقة بعده، عند توفر البيانات. كما يعرض التغيرات السعرية بعد دقيقة و5 و15 و30 و60 و120 دقيقة، ونسبة التقلبات قبل الخبر وبعده.",
+
+        href: "#economic-market-impact",
+
+        link: "استكشف تحليلات الأسواق",
+      },
+
+      {
+        number: "04",
+
+        title: "السجل التاريخي للمؤشرات الاقتصادية",
+
+        text: "يساعد السجل التاريخي على مقارنة القراءات الاقتصادية السابقة والتوقعات وحركة الأصول المالية حول الإصدارات التاريخية عند توفرها. ويتوسع الأرشيف تدريجياً مع جمع البيانات الجديدة، دون اعتبار النتائج التاريخية ضماناً لتكرار حركة الأسواق مستقبلاً.",
+
+        href: "#economic-events-table",
+
+        link: "استكشف المؤشرات الاقتصادية",
+      },
+
+    ].map(item => (
+
+      <article
+        key={item.number}
+        className="min-w-0 rounded-xl border border-slate-200 bg-[#f8fafc] p-3.5 sm:p-5"
+      >
+
+        <div className="flex items-center gap-2.5">
+
+          <span
+            dir="ltr"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-blue-100 bg-blue-50 text-[12px] font-black text-[#174b88] sm:h-10 sm:w-10"
+          >
+
+            {item.number}
+
+          </span>
+
+          <h3 className="text-[15px] font-black leading-6 text-[#102747] sm:text-[18px]">
+
+            {item.title}
+
+          </h3>
+
+        </div>
+
+        <p className="mt-3 text-[13px] leading-[1.9] text-slate-600 sm:text-[14px] sm:leading-7">
+
+          {item.text}
+
+        </p>
+
+        <a
+          href={item.href}
+          className="mt-3 inline-flex items-center gap-2 text-[12px] font-bold text-[#174b88] transition hover:text-blue-600 sm:text-[13px]"
+        >
+
+          {item.link}
+
+          <span aria-hidden="true">←</span>
+
+        </a>
+
+      </article>
+
+    ))}
+
+  </div>
+
+</section>
+
+          {/* ===============================================
               ECONOMIC EVENT IMPORTANCE
           =============================================== */}
 
@@ -2384,54 +2367,12 @@ export default async function EconomicCalendarPage() {
 
         <div className="overflow-hidden rounded-[18px] border border-[#d6e0ed] bg-white shadow-sm md:rounded-[22px]">
 
-          {/* MOBILE SECTION HEADER */}
+          {/* RELATED CONTENT SECTION HEADER */}
 
-          <div className="flex items-center gap-2.5 bg-[linear-gradient(115deg,#071a30_0%,#104579_100%)] px-3.5 py-3.5 md:hidden">
-
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white/10 text-[#8bceff]">
-
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.7"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-                className="h-5 w-5"
-              >
-                <path d="M12 7v14" />
-                <path d="M3 5c3-1 6-1 9 2 3-3 6-3 9-2v14c-3-1-6-1-9 2-3-3-6-3-9-2Z" />
-              </svg>
-
-            </div>
-
-            <h2 className="text-[18px] font-black leading-7 text-white">
-
-              واصل التعلم مع بروكر العرب
-
-            </h2>
-
-          </div>
-
-          {/* DESKTOP & TABLET SECTION HEADER */}
-
-          <div className="hidden border-b border-slate-200 bg-[#edf4fc] px-6 py-5 md:block">
-
-            <h2 className="text-[26px] font-black text-[#102747]">
-
-              واصل التعلم مع بروكر العرب
-
-            </h2>
-
-            <p className="mt-1 text-[14px] leading-7 text-slate-600">
-
-              مقالات وأدوات تساعدك على فهم الأخبار الاقتصادية
-              وتحليل الأسواق وإدارة مخاطر التداول.
-
-            </p>
-
-          </div>
+<CalendarSectionHeader
+  title="واصل التعلم مع بروكر العرب"
+  subtitle="مقالات وأدوات تساعدك على فهم الأخبار الاقتصادية وتحليل الأسواق وإدارة مخاطر التداول"
+/>
 
           <div className="grid divide-y divide-slate-200 lg:grid-cols-2 lg:divide-x lg:divide-x-reverse lg:divide-y-0">
 
@@ -2653,55 +2594,15 @@ export default async function EconomicCalendarPage() {
 
         <div className="overflow-hidden rounded-[18px] border border-[#d6e0ed] bg-white shadow-sm sm:rounded-[22px]">
 
-          {/* MOBILE FAQ HEADER */}
+          {/* FAQ SECTION HEADER */}
 
-          <div className="flex items-center gap-2.5 bg-[linear-gradient(115deg,#071a30_0%,#0b2d50_55%,#104579_100%)] px-3.5 py-3.5 md:hidden">
+<CalendarSectionHeader
 
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/20 bg-white/10 text-[21px] font-black text-[#8bceff]">
+  title="الأسئلة الشائعة حول التقويم الاقتصادي"
 
-              ؟
+  subtitle="إجابات عن أبرز أسئلة المتداولين حول الأخبار الاقتصادية وكيفية استخدام المفكرة الاقتصادية"
 
-            </span>
-
-            <h2 className="text-[18px] font-black leading-7 text-white">
-
-              الأسئلة الشائعة
-
-            </h2>
-
-          </div>
-
-          {/* DESKTOP & TABLET FAQ HEADER */}
-
-          <div className="hidden bg-[linear-gradient(115deg,#071a30_0%,#0b2d50_55%,#104579_100%)] px-7 py-6 md:block">
-
-            <div className="flex items-center gap-3">
-
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-[23px] font-black text-[#8bceff]">
-
-                ؟
-
-              </span>
-
-              <div>
-
-                <h2 className="text-[28px] font-black leading-[1.5] text-white">
-
-                  الأسئلة الشائعة حول التقويم الاقتصادي
-
-                </h2>
-
-                <p className="mt-1 text-[13px] leading-6 text-blue-100">
-
-                  إجابات عن أبرز أسئلة المتداولين حول الأخبار الاقتصادية
-
-                </p>
-
-              </div>
-
-            </div>
-
-          </div>
+/>
 
           {/* FAQ ITEMS */}
 
@@ -2776,326 +2677,119 @@ export default async function EconomicCalendarPage() {
       </section>
 
             {/* ===================================================
-          06 — DATA SOURCES AND METHODOLOGY
-      =================================================== */}
+    06 — DATA SOURCES AND METHODOLOGY
+=================================================== */}
 
-      <section className={`${containerClass} pb-6 sm:pb-9`}>
+<section
+  id="calendar-methodology"
+  className={`${containerClass} pb-6 sm:pb-9`}
+>
 
-        {/* ===============================================
-            MOBILE DATA SOURCES
-        =============================================== */}
+  <div className="overflow-hidden rounded-[18px] border border-slate-200 bg-white sm:rounded-[22px]">
 
-        <div className="overflow-hidden rounded-[18px] border border-[#d6e0ed] bg-white md:hidden">
+    <CalendarSectionHeader
+      title="منهجية التقويم الاقتصادي وتحليل الأسواق"
+      subtitle="تعرف على آلية تحديث البيانات واحتساب المؤشرات والتحليلات الاقتصادية"
+    />
 
-          {/* MOBILE HEADER */}
+    <div className="space-y-3 p-3.5 sm:p-6">
 
-          <div className="flex items-center gap-2.5 border-b border-blue-100 bg-[#edf4fc] px-3.5 py-3">
+      <p className="text-[13px] leading-[1.95] text-slate-700 sm:text-[15px]">
 
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-blue-100 bg-[#e0ebf9] text-[18px] font-black text-[#174b88]">
+        يجمع التقويم الاقتصادي لبروكر العرب بين
+        البيانات الاقتصادية وبيانات الأسواق المالية
+        الواردة من مصادر البيانات الخارجية، وأنظمة
+        معالجة البيانات والأدوات التحليلية ومؤشرات
+        قياس أثر الأخبار على الأسواق التي طورها
+        بروكر العرب.
 
-              i
+      </p>
 
-            </span>
+      {[
 
-            <h2 className="min-w-0 text-[18px] font-black leading-7 text-[#102747]">
+        {
+          title: "آلية تحديث البيانات الاقتصادية",
 
-              مصادر البيانات والمنهجية
+          text: "يتم تحديث مواعيد الأحداث والتوقعات والقراءات الفعلية بصورة دورية وفق توفرها لدى مزود البيانات. وقد تختلف التوقعات بين المصادر أو تتأخر بعض القراءات أو تخضع للمراجعة بعد نشرها.",
+        },
 
-            </h2>
+        {
+          title: "منهجية مؤشر النشاط الاقتصادي",
 
-          </div>
+          text: "يتم احتساب المؤشر باستخدام عدد الأحداث الاقتصادية المجدولة ودرجات أهميتها وتوزيعها الزمني، مع مراعاة تجمع الأحداث في التوقيت نفسه. ولا يمثل المؤشر توقعاً لاتجاه الأسعار أو قياساً للتقلبات الفعلية.",
+        },
 
-          {/* MOBILE CONTENT */}
+        {
+          title: "منهجية تحليل حركة الأسعار",
 
-          <div className="p-3.5">
+          text: "تعتمد التحليلات السعرية على الشموع المتاحة حول وقت صدور الخبر، ضمن نافذة تمتد من 30 دقيقة قبله إلى 120 دقيقة بعده. ويتم احتساب التغيرات السعرية والتقلبات باستخدام البيانات المسجلة، مع توضيح نسبة اكتمال التغطية.",
+        },
 
-            <p className="text-[13px] leading-[1.9] text-slate-700">
+        {
+          title: "الأرشيف التاريخي والبيانات غير المكتملة",
 
-              يعتمد التقويم الاقتصادي لبروكر العرب
-              على البيانات الاقتصادية المتاحة من مزود
-              البيانات، مع ترجمة أسماء الأحداث وإعداد
-              شروحات المؤشرات الاقتصادية من خلال
-              بروكر العرب.
+          text: "يتم بناء الأرشيف التاريخي تدريجياً مع جمع الإصدارات الاقتصادية والبيانات السعرية. ولا يعني غياب إحدى القراءات أن قيمتها تساوي صفراً. كما لا يتم عرض نتائج تحليل غير متوفرة على أنها بيانات مكتملة.",
+        },
 
-            </p>
+      ].map(item => (
 
-            {/* DATA PROVIDER */}
+        <details
+          key={item.title}
+          className="group overflow-hidden rounded-lg border border-slate-200 bg-white"
+        >
 
-            <a
-              href="https://www.financecalendar.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-3 flex min-h-11 items-center justify-between gap-2 rounded-lg border border-blue-100 bg-[#f5f8fc] px-3 py-2.5 transition hover:bg-blue-50"
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 bg-slate-50 px-3 py-3 text-[13px] font-bold text-[#102747] sm:text-[15px] [&::-webkit-details-marker]:hidden">
+
+            {item.title}
+
+            <span
+              aria-hidden="true"
+              className="shrink-0 text-lg text-[#174b88] transition group-open:rotate-45"
             >
 
-              <div className="flex min-w-0 items-center gap-1.5">
-
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.7"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                  className="h-4 w-4 shrink-0 text-[#174b88]"
-                >
-
-                  <ellipse cx="12" cy="5" rx="8" ry="3" />
-
-                  <path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5" />
-
-                  <path d="M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7" />
-
-                </svg>
-
-                <span className="text-[12px] font-bold text-slate-600">
-
-                  مزود البيانات
-
-                </span>
-
-              </div>
-
-              <div className="flex shrink-0 items-center gap-1.5">
-
-                <span
-                  dir="ltr"
-                  className="text-[12px] font-black text-[#174b88]"
-                >
-
-                  Finance Calendar
-
-                </span>
-
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                  className="h-3.5 w-3.5 text-[#2059a4]"
-                >
-
-                  <path d="M13 5h6v6M19 5l-9 9" />
-
-                  <path d="M19 13v6H5V5h6" />
-
-                </svg>
-
-              </div>
-
-            </a>
-
-            {/* EXPANDABLE METHODOLOGY */}
-
-            <details className="group mt-3 overflow-hidden rounded-lg border border-blue-200 bg-[#edf4fc]">
-
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-3 py-2.5 text-[12px] font-extrabold leading-6 text-[#174b88] [&::-webkit-details-marker]:hidden">
-
-                <span className="group-open:hidden">
-
-                  عرض تفاصيل منهجية البيانات
-
-                </span>
-
-                <span className="hidden group-open:inline">
-
-                  إخفاء تفاصيل المنهجية
-
-                </span>
-
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                  className="h-4 w-4 shrink-0 transition group-open:rotate-180"
-                >
-
-                  <path d="m6 9 6 6 6-6" />
-
-                </svg>
-
-              </summary>
-
-              <div className="space-y-2.5 border-t border-blue-100 bg-white px-3 py-3 text-[13px] leading-[1.9] text-slate-700">
-
-                <p>
-
-                  يتم تحديث البيانات بصورة دورية وفق
-                  المعلومات المتاحة لدى مزود البيانات.
-                  وقد تختلف التوقعات بين المصادر، كما
-                  قد تتأخر بعض النتائج أو تخضع للمراجعة
-                  بعد صدورها.
-
-                </p>
-
-                <p>
-
-                  تصنف الأحداث حسب أهميتها المحتملة
-                  للأسواق، وتعرض مواعيدها وفق المنطقة
-                  الزمنية التي يختارها المستخدم.
-
-                  ولا يعني عدم توفر قراءة رقمية أن
-                  قيمة المؤشر تساوي صفراً.
-
-                </p>
-
-              </div>
-
-            </details>
-
-            {/* MOBILE RISK DISCLAIMER */}
-
-            <div className="mt-4 border-t border-slate-200 pt-3">
-
-              <div className="flex items-center gap-1.5">
-
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                  className="h-4 w-4 shrink-0 text-amber-600"
-                >
-
-                  <path d="M12 3 2 20h20L12 3Z" />
-
-                  <path d="M12 9v5M12 17h.01" />
-
-                </svg>
-
-                <h3 className="text-[14px] font-black text-[#854d0e]">
-
-                  تنبيه المخاطر
-
-                </h3>
-
-              </div>
-
-              <p className="mt-2 text-[12px] leading-[1.9] text-slate-600">
-
-                التقويم الاقتصادي أداة معلوماتية وتعليمية،
-                ولا يمثل توصية بشراء أو بيع أي أصل مالي.
-                ينبغي التحقق من البيانات لدى الجهات الرسمية
-                وفهم مخاطر التداول قبل اتخاذ القرارات الاستثمارية.
-
-              </p>
-
-            </div>
-
-          </div>
-
-        </div>
-
-        {/* ===============================================
-            DESKTOP & TABLET DATA SOURCES
-        =============================================== */}
-
-        <div className="hidden rounded-[22px] border border-[#d6e0ed] bg-white p-6 md:block">
-
-          <div className="flex items-start gap-3">
-
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-blue-100 bg-[#edf4fc] text-[18px] font-black text-[#174b88]">
-
-              i
+              +
 
             </span>
 
-            <div className="min-w-0 flex-1">
+          </summary>
 
-              <h2 className="text-[22px] font-black leading-8 text-[#102747]">
+          <p className="border-t border-slate-100 px-3 py-3 text-[13px] leading-[1.95] text-slate-600 sm:text-[14px]">
 
-                مصادر البيانات ومنهجية التقويم الاقتصادي
+            {item.text}
 
-              </h2>
+          </p>
 
-              <div className="mt-3 space-y-3 text-[14px] leading-[2] text-slate-600">
+        </details>
 
-                <p>
+      ))}
 
-                  يعتمد التقويم الاقتصادي لبروكر العرب
-                  على البيانات الاقتصادية المتاحة من
+      {/* RISK DISCLAIMER */}
 
-                  {" "}
+      <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 sm:p-4">
 
-                  <a
-                    href="https://www.financecalendar.com/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-extrabold text-[#2059a4] hover:underline"
-                  >
+        <h3 className="text-[13px] font-black text-amber-900 sm:text-[15px]">
 
-                    Finance Calendar
+          تنبيه المخاطر
 
-                  </a>
+        </h3>
 
-                  ، مع ترجمة أسماء الأحداث وإعداد
-                  شروحات المؤشرات الاقتصادية من خلال
-                  بروكر العرب.
+        <p className="mt-1.5 text-[12px] leading-6 text-slate-700 sm:text-[13px]">
 
-                </p>
+          المعلومات والتحليلات المعروضة لأغراض تعليمية
+          وإعلامية فقط، ولا تشكل توصية استثمارية.
+          ولا تعني حركة الأسعار حول صدور الخبر أن الحدث
+          الاقتصادي كان السبب الوحيد لها، كما لا تضمن
+          النتائج التاريخية الأداء المستقبلي.
 
-                <p>
+        </p>
 
-                  يتم تحديث البيانات بصورة دورية وفق
-                  المعلومات المتاحة لدى مزود البيانات.
-                  وقد تختلف التوقعات بين المصادر، كما
-                  قد تتأخر بعض النتائج أو تخضع للمراجعة
-                  بعد صدورها.
+      </div>
 
-                </p>
+    </div>
 
-                <p>
+  </div>
 
-                  تصنف الأحداث حسب أهميتها المحتملة
-                  للأسواق، وتعرض مواعيدها وفق المنطقة
-                  الزمنية التي يختارها المستخدم.
-
-                  ولا يعني عدم توفر قراءة رقمية أن
-                  قيمة المؤشر تساوي صفراً.
-
-                </p>
-
-              </div>
-
-            </div>
-
-          </div>
-
-          <div className="mt-5 border-t border-slate-200 pt-4">
-
-            <p className="text-[13px] leading-7 text-slate-500">
-
-              <strong className="font-extrabold text-slate-700">
-
-                تنبيه المخاطر:
-
-              </strong>
-
-              {" "}
-
-              التقويم الاقتصادي أداة معلوماتية وتعليمية،
-              ولا يمثل توصية بشراء أو بيع أي أصل مالي.
-              ينبغي التحقق من البيانات لدى الجهات الرسمية
-              وفهم مخاطر التداول قبل اتخاذ القرارات الاستثمارية.
-
-            </p>
-
-          </div>
-
-        </div>
-
-      </section>
+</section>
 
           {/* ===============================================
           MOBILE EDUCATIONAL CONTENT STYLES
