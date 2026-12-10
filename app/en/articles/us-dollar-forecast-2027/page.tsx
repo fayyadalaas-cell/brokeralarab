@@ -1429,29 +1429,39 @@ function USDOutlookSummary() {
 
           return (
             <div
-              key={item.label}
-              className="flex min-w-0 flex-col items-center rounded-xl border border-[#dce6ef] bg-white p-3 text-center sm:p-5"
-            >
+  key={item.label}
+  className="flex min-w-0 flex-col rounded-xl border border-[#dce6ef] bg-white p-3 sm:p-5"
+>
 
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#edf4fc] text-[#176ac8]">
+  <div className="flex min-h-[44px] min-w-0 items-center gap-2 sm:gap-3">
 
-                <Icon size={22} />
+    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#edf4fc] text-[#176ac8] sm:h-11 sm:w-11">
 
-              </div>
+      <Icon size={22} />
 
-              <div className="mt-3 flex min-h-[40px] items-center justify-center text-[11px] font-bold !leading-5 text-slate-500 sm:text-[13px]">
-                {item.label}
-              </div>
+    </div>
 
-              <div className="mt-2 whitespace-nowrap text-[20px] font-black !leading-tight tabular-nums text-[#176ac8] sm:text-[30px]">
-                {item.value}
-              </div>
+    <div className="min-w-0 flex-1 text-[11px] font-black !leading-5 text-[#102747] sm:text-[14px] sm:!leading-6">
 
-              <div className="mt-2 flex min-h-[36px] items-center justify-center text-[9px] !leading-5 text-slate-500 sm:text-[11px]">
-                {item.note}
-              </div>
+      {item.label}
 
-            </div>
+    </div>
+
+  </div>
+
+  <div className="mt-3 text-center text-[20px] font-black !leading-tight tabular-nums text-[#176ac8] sm:text-[30px] lg:text-[34px]">
+
+    {item.value}
+
+  </div>
+
+  <div className="mt-2 text-center text-[9px] !leading-5 text-slate-500 sm:text-[11px]">
+
+    {item.note}
+
+  </div>
+
+</div>
           );
         })}
 
@@ -1535,23 +1545,37 @@ function EconomicPositionCards() {
             className="flex min-w-0 flex-col rounded-xl border border-[#dce6ef] bg-white p-3 sm:p-5"
           >
 
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#edf4fc] text-[#176ac8] sm:h-12 sm:w-12">
+            <div className="flex min-w-0 items-center gap-2 sm:gap-3">
 
-              <Icon size={23} />
+  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#edf4fc] text-[#176ac8] sm:h-12 sm:w-12">
 
-            </div>
+    <Icon size={23} />
 
-            <div className="mt-3 flex min-h-[40px] items-center text-[12px] font-black !leading-5 text-[#102747] sm:min-h-0 sm:text-[16px] sm:!leading-7">
-              {item.title}
-            </div>
+  </div>
 
-            <div className="mt-1 text-[10px] font-semibold !leading-5 text-[#176ac8] sm:text-[12px]">
-              {item.subtitle}
-            </div>
+  <div className="min-w-0 flex-1">
 
-            <div className="mt-2 flex-1 text-[11px] !leading-6 text-slate-600 sm:text-[13px] sm:!leading-7">
-              {item.description}
-            </div>
+    <div className="text-[12px] font-black !leading-5 text-[#102747] sm:text-[16px] sm:!leading-7">
+
+      {item.title}
+
+    </div>
+
+    <div className="mt-0.5 break-words text-[9px] font-semibold !leading-4 text-[#176ac8] sm:text-[12px] sm:!leading-5">
+
+      {item.subtitle}
+
+    </div>
+
+  </div>
+
+</div>
+
+<div className="mt-3 flex-1 text-[11px] !leading-6 text-slate-600 sm:text-[13px] sm:!leading-7">
+
+  {item.description}
+
+</div>
 
             {item.href && (
 
@@ -3221,7 +3245,7 @@ function DXYComposition() {
 
       </div>
 
-      <div className="grid grid-cols-1 items-center gap-6 p-4 sm:p-6 lg:grid-cols-[38%_62%] lg:gap-0">
+      <div className="grid grid-cols-1 items-center gap-6 p-4 sm:p-6 lg:grid-cols-[42%_58%] lg:gap-0">
 
         <div className="flex items-center justify-center">
 
@@ -3231,23 +3255,22 @@ function DXYComposition() {
             style={{
               background: `conic-gradient(${gradient})`,
             }}
-            className="relative flex h-[210px] w-[210px] items-center justify-center rounded-full sm:h-[245px] sm:w-[245px]"
+            className="relative flex aspect-square w-[210px] max-w-full shrink-0 items-center justify-center rounded-full sm:w-[280px] lg:w-[320px] xl:w-[340px]"
           >
 
-            <div className="flex h-[142px] w-[142px] flex-col items-center justify-center rounded-full bg-white shadow-inner sm:h-[168px] sm:w-[168px]">
+            <div className="flex aspect-square w-[68%] flex-col items-center justify-center rounded-full bg-white shadow-inner">
 
               <DollarSign
-                size={30}
-                className="text-[#176ac8]"
-              />
+  className="h-8 w-8 text-[#176ac8] sm:h-10 sm:w-10 lg:h-12 lg:w-12"
+/>
 
-              <div className="mt-1 text-[34px] font-black !leading-none text-[#102747]">
-                DXY
-              </div>
+<div className="mt-1 text-[34px] font-black !leading-none text-[#102747] sm:text-[42px] lg:text-[48px]">
+  DXY
+</div>
 
-              <div className="mt-2 text-[12px] font-bold text-slate-500">
-                6 Currencies
-              </div>
+<div className="mt-2 text-[12px] font-bold text-slate-500 sm:text-[13px] lg:text-[15px]">
+  6 Currencies
+</div>
 
             </div>
 
