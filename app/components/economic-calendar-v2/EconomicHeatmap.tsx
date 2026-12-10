@@ -225,125 +225,258 @@ export default function EconomicHeatmap({
 
 </div>
 
-<div
-  dir={ar ? "rtl" : "ltr"}
-  className="w-full min-w-0 overflow-x-auto pb-2"
->
+{ar ? (
+
+  /* ==========================================
+     ARABIC HEATMAP — FIXED DAY COLUMN
+  ========================================== */
 
   <div
-    dir={ar ? "rtl" : "ltr"}
-    className="grid min-w-[850px] items-center gap-1 lg:gap-1.5"
-    style={{
-      gridTemplateColumns:
-        "110px repeat(24, minmax(0, 1fr))",
-    }}
+    dir="rtl"
+    className="flex w-full min-w-0 items-start gap-1 lg:gap-1.5"
   >
 
-    {/* HOURS HEADER */}
+    {/* FIXED DAYS COLUMN */}
+
+    <div className="grid w-[110px] shrink-0 gap-1 bg-white lg:gap-1.5">
+
+      {/* EMPTY HEADER */}
+
+      <div className="h-4" />
+
+      {days.map((date) => (
+
+        <div
+          key={`${date}-label`}
+          dir="rtl"
+          className="flex h-8 items-center justify-center whitespace-nowrap bg-white px-2 text-[11px] font-bold text-[#102747] sm:justify-start sm:text-[12px]"
+        >
+
+          {getDayLabel(date, language)}
+
+        </div>
+
+      ))}
+
+    </div>
+
+    {/* SCROLLABLE HOURS AND CELLS */}
 
     <div
-  className={`sticky z-20 self-stretch bg-white ${
-    ar ? "right-0" : "left-0"
-  }`}
-/>
-
-    {HOURS.map((hour) => (
+      dir="rtl"
+      className="min-w-0 flex-1 overflow-x-auto pb-2"
+    >
 
       <div
-        key={hour}
-        className="text-center text-[11px] font-semibold tabular-nums text-slate-500"
+        dir="rtl"
+        className="grid min-w-[736px] items-center gap-1 lg:gap-1.5"
+        style={{
+          gridTemplateColumns:
+            "repeat(24, minmax(0, 1fr))",
+        }}
       >
 
-        {String(hour).padStart(2, "0")}
+        {/* HOURS HEADER */}
+
+        {HOURS.map((hour) => (
+
+          <div
+            key={hour}
+            className="flex h-4 items-center justify-center text-[11px] font-semibold tabular-nums text-slate-500"
+          >
+
+            {String(hour).padStart(2, "0")}
+
+          </div>
+
+        ))}
+
+        {/* HEATMAP CELLS */}
+
+        {days.flatMap((date) =>
+
+          HOURS.map((hour) => {
+
+            const cell = cells.get(
+              `${date}-${hour}`
+            )!;
+
+            const active =
+              selectedDay === date &&
+              selectedHour === hour;
+
+            const hourLabel =
+              `${String(hour).padStart(2, "0")}:00`;
+
+            const tooltip =
+              `${getDayLabel(date, language)} — ${hourLabel} | الأحداث: ${cell.total} | مرتفعة: ${cell.high} | متوسطة: ${cell.medium} | منخفضة: ${cell.low}`;
+
+            return (
+
+              <button
+                key={`${date}-${hour}`}
+                type="button"
+                title={tooltip}
+                aria-label={tooltip}
+                aria-pressed={active}
+                disabled={cell.total === 0}
+                onClick={() =>
+                  onSelectHour(date, hour)
+                }
+                className={[
+
+                  "flex h-8 min-w-0 items-center justify-center rounded-[5px] border text-[12px] font-bold tabular-nums transition",
+
+                  getCellColor(cell),
+
+                  active
+                    ? "ring-2 ring-[#174b88] ring-offset-1"
+                    : "",
+
+                  cell.total > 0
+                    ? "cursor-pointer"
+                    : "cursor-default",
+
+                ].join(" ")}
+              >
+
+                {cell.total > 0
+                  ? cell.total
+                  : ""}
+
+              </button>
+
+            );
+
+          })
+
+        )}
 
       </div>
 
-    ))}
-
-    {/* DAYS AND CELLS */}
-
-{days.flatMap((date) => [
-
-  <div
-    key={`${date}-label`}
-    dir={ar ? "rtl" : "ltr"}
-    className={[
-      "sticky z-20 whitespace-nowrap bg-white",
-      "px-2 text-[12px] font-bold text-[#102747]",
-      "max-sm:flex max-sm:h-8 max-sm:items-center",
-      "max-sm:justify-center",
-      "max-sm:border-slate-200 max-sm:text-[11px]",
-      ar
-        ? "right-0 max-sm:border-l"
-        : "left-0 max-sm:border-r",
-    ].join(" ")}
-  >
-
-    {getDayLabel(date, language)}
-
-  </div>,
-
-  ...HOURS.map((hour) => {
-
-    const cell = cells.get(
-      `${date}-${hour}`
-    )!;
-
-    const active =
-      selectedDay === date &&
-      selectedHour === hour;
-
-    const hourLabel =
-      `${String(hour).padStart(2, "0")}:00`;
-
-    const tooltip = ar
-      ? `${getDayLabel(date, language)} — ${hourLabel} | الأحداث: ${cell.total} | مرتفعة: ${cell.high} | متوسطة: ${cell.medium} | منخفضة: ${cell.low}`
-      : `${getDayLabel(date, language)} — ${hourLabel} | Events: ${cell.total} | High: ${cell.high} | Medium: ${cell.medium} | Low: ${cell.low}`;
-
-    return (
-
-      <button
-        key={`${date}-${hour}`}
-        type="button"
-        title={tooltip}
-        aria-label={tooltip}
-        aria-pressed={active}
-        disabled={cell.total === 0}
-        onClick={() =>
-          onSelectHour(date, hour)
-        }
-        className={[
-
-          "flex h-8 min-w-0 items-center justify-center rounded-[5px] border text-[12px] font-bold tabular-nums transition",
-
-          getCellColor(cell),
-
-          active
-            ? "ring-2 ring-[#174b88] ring-offset-1"
-            : "",
-
-          cell.total > 0
-            ? "cursor-pointer"
-            : "cursor-default",
-
-        ].join(" ")}
-      >
-
-        {cell.total > 0
-          ? cell.total
-          : ""}
-
-      </button>
-
-    );
-
-  }),
-
-])}
+    </div>
 
   </div>
 
-</div>
+) : (
+
+  /* ==========================================
+     ENGLISH HEATMAP — EXISTING LAYOUT
+  ========================================== */
+
+  <div
+    dir="ltr"
+    className="w-full min-w-0 overflow-x-auto pb-2"
+  >
+
+    <div
+      dir="ltr"
+      className="grid min-w-[850px] items-center gap-1 lg:gap-1.5"
+      style={{
+        gridTemplateColumns:
+          "110px repeat(24, minmax(0, 1fr))",
+      }}
+    >
+
+      {/* HOURS HEADER */}
+
+      <div className="sticky left-0 z-20 self-stretch bg-white" />
+
+      {HOURS.map((hour) => (
+
+        <div
+          key={hour}
+          className="text-center text-[11px] font-semibold tabular-nums text-slate-500"
+        >
+
+          {String(hour).padStart(2, "0")}
+
+        </div>
+
+      ))}
+
+      {/* DAYS AND CELLS */}
+
+      {days.flatMap((date) => [
+
+        <div
+          key={`${date}-label`}
+          dir="ltr"
+          className={[
+            "sticky left-0 z-20 whitespace-nowrap bg-white",
+            "px-2 text-[12px] font-bold text-[#102747]",
+            "max-sm:flex max-sm:h-8 max-sm:items-center",
+            "max-sm:justify-center max-sm:border-r",
+            "max-sm:border-slate-200 max-sm:text-[11px]",
+          ].join(" ")}
+        >
+
+          {getDayLabel(date, language)}
+
+        </div>,
+
+        ...HOURS.map((hour) => {
+
+          const cell = cells.get(
+            `${date}-${hour}`
+          )!;
+
+          const active =
+            selectedDay === date &&
+            selectedHour === hour;
+
+          const hourLabel =
+            `${String(hour).padStart(2, "0")}:00`;
+
+          const tooltip =
+            `${getDayLabel(date, language)} — ${hourLabel} | Events: ${cell.total} | High: ${cell.high} | Medium: ${cell.medium} | Low: ${cell.low}`;
+
+          return (
+
+            <button
+              key={`${date}-${hour}`}
+              type="button"
+              title={tooltip}
+              aria-label={tooltip}
+              aria-pressed={active}
+              disabled={cell.total === 0}
+              onClick={() =>
+                onSelectHour(date, hour)
+              }
+              className={[
+
+                "flex h-8 min-w-0 items-center justify-center rounded-[5px] border text-[12px] font-bold tabular-nums transition",
+
+                getCellColor(cell),
+
+                active
+                  ? "ring-2 ring-[#174b88] ring-offset-1"
+                  : "",
+
+                cell.total > 0
+                  ? "cursor-pointer"
+                  : "cursor-default",
+
+              ].join(" ")}
+            >
+
+              {cell.total > 0
+                ? cell.total
+                : ""}
+
+            </button>
+
+          );
+
+        }),
+
+      ])}
+
+    </div>
+
+  </div>
+
+)}
 
       {/* LEGEND */}
 
