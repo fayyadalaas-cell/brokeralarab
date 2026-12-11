@@ -1767,21 +1767,7 @@ const visibleGroupedEvents = groupEventsByDate(
   />
 )}
 
-      {/* ================================================
-    ECONOMIC HEATMAP
-================================================ */}
-
-{calendar && (
-  <EconomicHeatmap
-  language={language}
-  events={filteredWeeklyEvents}
-  weekStart={calendar.weekStart}
-  timezone={timezone}
-  selectedDay={selectedDay}
-  selectedHour={selectedHour}
-  onSelectHour={selectHour}
-/>
-)}
+      
 
 
 
@@ -2231,6 +2217,22 @@ const visibleGroupedEvents = groupEventsByDate(
     timezone={timezone}
     event={selectedEvent}
     onClose={() => setSelectedEventKey(null)}
+  />
+)}
+
+{/* ================================================
+    ECONOMIC HEATMAP
+================================================ */}
+
+{calendar && (
+  <EconomicHeatmap
+    language={language}
+    events={filteredWeeklyEvents}
+    weekStart={calendar.weekStart}
+    timezone={timezone}
+    selectedDay={selectedDay}
+    selectedHour={selectedHour}
+    onSelectHour={selectHour}
   />
 )}
 
