@@ -67,6 +67,7 @@ const TIMEZONE_STORAGE_KEY =
 export default function EconomicCalendarV2({
   language,
   initialData,
+  initialNow,
 }: EconomicCalendarV2Props) {
 
   const ar = language === "ar";
@@ -92,7 +93,9 @@ export default function EconomicCalendarV2({
     useState<string | null>(null);
 
   const [now, setNow] =
-    useState<number | null>(null);
+  useState<number | null>(
+    initialNow ?? null
+  );
 
   /* =======================================================
      TIMEZONE STATE

@@ -7,12 +7,16 @@ import EconomicCalendarV2 from "../../../components/economic-calendar-v2/Economi
 
 import CentralBankRates from "../../../components/CentralBankRates";
 
+import {
+  getTickAtlasPublicCalendarResponse,
+} from "@/lib/economic-calendar/tickatlas-public-data";
+
 /* =========================================================
    BROKER ALARAB — ECONOMIC CALENDAR
    ENGLISH PAGE
 ========================================================= */
 
-export const revalidate = 300;
+export const revalidate = 30;
 
 const SITE_URL = "https://brokeralarab.com";
 
@@ -1032,7 +1036,28 @@ function MobileExpandable({
    MAIN PAGE
 ========================================================= */
 
-export default function EconomicCalendarPageEN() {
+export default async function EconomicCalendarPageEN() {
+
+  const calendarEnabled =
+    process.env.NODE_ENV !== "production" ||
+    process.env.ECONOMIC_CALENDAR_V2_ENABLED === "true";
+
+  const initialData = calendarEnabled
+  ? await getTickAtlasPublicCalendarResponse().catch(
+      (error: unknown) => {
+        console.error(
+          "[Economic Calendar SSR]",
+          error
+        );
+
+        return undefined;
+      }
+    )
+  : undefined;
+
+  const initialNow = initialData
+    ? Date.now()
+    : undefined;
 
   return (
 
@@ -1177,7 +1202,11 @@ export default function EconomicCalendarPageEN() {
 
   <div className="min-w-0 rounded-[16px] shadow-[0_10px_35px_rgba(15,23,42,0.055)] sm:rounded-[20px]">
 
-    <EconomicCalendarV2 language="en" />
+    <EconomicCalendarV2
+  language="en"
+  initialData={initialData}
+  initialNow={initialNow}
+/>
 
   </div>
 

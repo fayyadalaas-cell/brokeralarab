@@ -336,29 +336,61 @@ export function formatWeekRange(
   language: CalendarLanguage
 ): string {
 
-  const locale =
-    language === "ar"
-      ? "ar-SA-u-ca-gregory-nu-latn"
-      : "en-GB";
+  const months = language === "ar"
+    ? [
+        "يناير",
+        "فبراير",
+        "مارس",
+        "أبريل",
+        "مايو",
+        "يونيو",
+        "يوليو",
+        "أغسطس",
+        "سبتمبر",
+        "أكتوبر",
+        "نوفمبر",
+        "ديسمبر",
+      ]
+    : [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December",
+      ];
 
-  const formatter =
-    new Intl.DateTimeFormat(
-      locale,
-      {
-        timeZone: "UTC",
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-      }
-    );
+  const [startYear, startMonth, startDay] =
+    weekStart.split("-").map(Number);
 
-  return formatter.formatRange(
+  const [endYear, endMonth, endDay] =
+    weekEnd.split("-").map(Number);
 
-    new Date(`${weekStart}T12:00:00Z`),
+  const startMonthName =
+    months[startMonth - 1];
 
-    new Date(`${weekEnd}T12:00:00Z`)
+  const endMonthName =
+    months[endMonth - 1];
 
-  );
+  if (startYear === endYear) {
+
+    if (startMonth === endMonth) {
+
+      return `${startDay} – ${endDay} ${endMonthName} ${endYear}`;
+
+    }
+
+    return `${startDay} ${startMonthName} – ${endDay} ${endMonthName} ${endYear}`;
+
+  }
+
+  return `${startDay} ${startMonthName} ${startYear} – ${endDay} ${endMonthName} ${endYear}`;
 
 }
 

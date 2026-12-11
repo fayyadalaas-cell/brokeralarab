@@ -605,4 +605,6 @@ export interface EconomicCalendarV2Props {
 
   initialData?: CalendarApiResponse;
 
+  initialNow?: number;
+
 }

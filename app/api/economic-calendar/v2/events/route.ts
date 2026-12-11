@@ -1,10 +1,10 @@
-import { buildMarketWeather } from "@/lib/economic-calendar/tickatlas-market-weather";
+
 import { NextRequest, NextResponse } from "next/server";
 
 import { createHash } from "node:crypto";
 
 import {
-  getTickAtlasPublicCalendar,
+  getTickAtlasPublicCalendarResponse,
 } from "@/lib/economic-calendar/tickatlas-public-data";
 
 // ==========================================
@@ -54,28 +54,9 @@ export async function GET(
   try {
 
     const calendar =
-      await getTickAtlasPublicCalendar();
+  await getTickAtlasPublicCalendarResponse();
 
-    const marketWeather = {
-      lastWeek: buildMarketWeather(calendar.events, calendar.info.weeks.lastWeek),
-      currentWeek: buildMarketWeather(calendar.events, calendar.info.weeks.thisWeek),
-      nextWeek: buildMarketWeather(calendar.events, calendar.info.weeks.nextWeek),
-    };
-
-    const payload = JSON.stringify({
-
-      success: true,
-
-      version: 2,
-
-      events: calendar.events,
-
-      count: calendar.count,
-
-      info: calendar.info,
-      marketWeather,
-
-    });
+const payload = JSON.stringify(calendar);
 
     // ======================================
     // RESPONSE CACHE VALIDATION

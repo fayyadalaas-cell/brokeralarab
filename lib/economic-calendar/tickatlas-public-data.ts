@@ -1,5 +1,9 @@
 import "server-only";
 
+import {
+  buildMarketWeather,
+} from "./tickatlas-market-weather";
+
 import { unstable_cache } from "next/cache";
 
 import {
@@ -434,6 +438,53 @@ export async function getTickAtlasPublicCalendar() {
       weeks,
 
     },
+
+  };
+
+}
+
+// ==========================================
+// SHARED PUBLIC CALENDAR RESPONSE
+// SERVER RENDERING + PUBLIC API
+// ==========================================
+
+export async function getTickAtlasPublicCalendarResponse() {
+
+  const calendar =
+    await getTickAtlasPublicCalendar();
+
+  const marketWeather = {
+
+    lastWeek: buildMarketWeather(
+      calendar.events,
+      calendar.info.weeks.lastWeek
+    ),
+
+    currentWeek: buildMarketWeather(
+      calendar.events,
+      calendar.info.weeks.thisWeek
+    ),
+
+    nextWeek: buildMarketWeather(
+      calendar.events,
+      calendar.info.weeks.nextWeek
+    ),
+
+  };
+
+  return {
+
+    success: true as const,
+
+    version: 2 as const,
+
+    events: calendar.events,
+
+    count: calendar.count,
+
+    info: calendar.info,
+
+    marketWeather,
 
   };
 
