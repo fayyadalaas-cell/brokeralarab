@@ -88,11 +88,17 @@ async function getPageData(slug: string) {
 
   if (!regulator) return null;
 
-  const { data: licensesData } = await supabase
+  const regulatorCodes =
+    regulator.country_code === "AE" &&
+    ["SCA", "CMA"].includes(regulator.code.toUpperCase())
+        ? ["SCA", "CMA"]
+        : [regulator.code];
+
+const { data: licensesData } = await supabase
     .from("broker_licenses")
     .select("*")
     .eq("is_active", true)
-    .eq("regulator_code", regulator.code)
+    .in("regulator_code", regulatorCodes)
     .order("broker_id", { ascending: true });
 
   const licenses = (licensesData || []) as License[];

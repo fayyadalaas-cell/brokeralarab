@@ -334,7 +334,7 @@ const REGULATORS = [
     href: "/licenses/dfsa",
   },
   {
-    code: "SCA",
+    code: "CMA",
     country: "الإمارات",
     href: "/licenses/sca",
   },

@@ -1933,6 +1933,13 @@ function MobileFeesAccordion({
 function regulatorPageHref(code: string | null) {
   if (!code) return null;
 
+  const normalizedCode = code.trim().toUpperCase();
+
+  // UAE CMA (formerly SCA)
+  if (normalizedCode === "CMA" || normalizedCode === "SCA") {
+    return "/licenses/sca";
+  }
+
   const slug = code
     .toLowerCase()
     .trim()

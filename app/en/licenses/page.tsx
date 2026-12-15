@@ -145,6 +145,16 @@ function cleanText(value?: string | null) {
   return (value || "").trim().toLowerCase();
 }
 
+function normalizeRegulatorCode(value?: string | null): string {
+    const code = cleanText(value || "").toUpperCase();
+
+    if (code === "SCA" || code === "CMA") {
+        return "CMA";
+    }
+
+    return code;
+}
+
 function getSearchParam(value: ParamValue) {
   if (Array.isArray(value)) {
     return value.find((item) => item && item.trim() !== "") || "";
@@ -174,7 +184,8 @@ function regulatorMobileLabelEn(code: string, fallback: string) {
     SCB: "SCB Bahamas",
     DFSA: "DFSA Dubai",
     JSC: "JSC Jordan",
-    SCA: "SCA UAE",
+    SCA: "CMA UAE",
+CMA: "CMA UAE",
     VFSC: "VFSC Vanuatu",
     "ADGM FSRA": "ADGM Abu Dhabi",
     BACEN: "BACEN Brazil",
@@ -231,7 +242,8 @@ const showAll = getSearchParam(params.all) === "1";
   const regulators = regulatorRows.map((regulator) => {
   const regulatorLicenses = publishedLicenses.filter(
     (license) =>
-      cleanText(license.regulator_code) === cleanText(regulator.code)
+      normalizeRegulatorCode(license.regulator_code) ===
+normalizeRegulatorCode(regulator.code)
   );
 
   const firstLicense = regulatorLicenses[0];
@@ -312,7 +324,11 @@ const showAll = getSearchParam(params.all) === "1";
   }
 
   const filteredLicenses = publishedLicenses.filter((item) => {
-    if (selectedRegulator && cleanText(item.regulator_code) !== cleanText(selectedRegulator)) {
+    if (
+    selectedRegulator &&
+    normalizeRegulatorCode(item.regulator_code) !==
+    normalizeRegulatorCode(selectedRegulator)
+) {
       return false;
     }
 
@@ -807,7 +823,8 @@ const showAll = getSearchParam(params.all) === "1";
   {(() => {
   const regulator = regulatorRows.find(
     (r) =>
-      cleanText(r.code) === cleanText(item.regulator_code)
+      normalizeRegulatorCode(r.code) ===
+normalizeRegulatorCode(item.regulator_code)
   );
 
   const content = (
