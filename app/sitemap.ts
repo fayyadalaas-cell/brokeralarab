@@ -1387,7 +1387,34 @@ const countryPagesEN: MetadataRoute.Sitemap =
     ]),
   ];
 
+/* =====================================================
+   ADVERTISING PAGES — AR / EN
+===================================================== */
 
+const advertisingPages: MetadataRoute.Sitemap = [
+  {
+    url: `${BASE_URL}/advertise`,
+    lastModified: new Date("2026-12-15T00:00:00.000Z"),
+    alternates: {
+      languages: {
+        ar: `${BASE_URL}/advertise`,
+        en: `${BASE_URL}/en/advertise`,
+        "x-default": `${BASE_URL}/advertise`,
+      },
+    },
+  },
+  {
+    url: `${BASE_URL}/en/advertise`,
+    lastModified: new Date("2026-12-15T00:00:00.000Z"),
+    alternates: {
+      languages: {
+        ar: `${BASE_URL}/advertise`,
+        en: `${BASE_URL}/en/advertise`,
+        "x-default": `${BASE_URL}/advertise`,
+      },
+    },
+  },
+];
   
   /* =====================================================
      FINAL SITEMAP
@@ -1396,8 +1423,11 @@ const countryPagesEN: MetadataRoute.Sitemap =
 
   const allPages: MetadataRoute.Sitemap = [
 
-    ...staticPages,
-    ...staticPagesEN,
+  // Advertising pages
+  ...advertisingPages,
+
+  ...staticPages,
+  ...staticPagesEN,
 
     // Editorial articles and category hubs
     ...articlePages,
