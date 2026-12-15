@@ -23,6 +23,7 @@ const routes = {
   home: "/",
   about: "/about",
   contact: "/contact",
+  advertise: "/advertise",
   privacy: "/privacy-policy",
   terms: "/terms-and-conditions",
 
@@ -428,43 +429,52 @@ export default function ArabicFooter() {
             </p>
 
             <nav
-              aria-label="روابط الموقع القانونية"
-              className="flex flex-wrap items-center gap-3"
-            >
-              <Link
-                href={routes.about}
-                className="transition hover:text-white"
-              >
-                عن الموقع
-              </Link>
+  aria-label="روابط الموقع"
+  className="flex flex-wrap items-center gap-3"
+>
+  <Link
+    href={routes.about}
+    className="transition hover:text-white"
+  >
+    عن الموقع
+  </Link>
 
-              <span className="text-[#4B6685]">•</span>
+  <span className="text-[#4B6685]">•</span>
 
-              <Link
-                href={routes.contact}
-                className="transition hover:text-white"
-              >
-                اتصل بنا
-              </Link>
+  <Link
+    href={routes.contact}
+    className="transition hover:text-white"
+  >
+    اتصل بنا
+  </Link>
 
-              <span className="text-[#4B6685]">•</span>
+  <span className="text-[#4B6685]">•</span>
 
-              <Link
-                href={routes.privacy}
-                className="transition hover:text-white"
-              >
-                سياسة الخصوصية
-              </Link>
+  <Link
+    href={routes.advertise}
+    className="transition hover:text-white"
+  >
+    أعلن معنا
+  </Link>
 
-              <span className="text-[#4B6685]">•</span>
+  <span className="text-[#4B6685]">•</span>
 
-              <Link
-                href={routes.terms}
-                className="transition hover:text-white"
-              >
-                الشروط والأحكام
-              </Link>
-            </nav>
+  <Link
+    href={routes.privacy}
+    className="transition hover:text-white"
+  >
+    سياسة الخصوصية
+  </Link>
+
+  <span className="text-[#4B6685]">•</span>
+
+  <Link
+    href={routes.terms}
+    className="transition hover:text-white"
+  >
+    الشروط والأحكام
+  </Link>
+</nav>
           </div>
         </div>
 
@@ -515,22 +525,29 @@ export default function ArabicFooter() {
             </p>
 
             <nav
-              aria-label="روابط قانونية"
-              className="flex flex-wrap gap-3"
-            >
-              <Link href={routes.about} className="hover:text-white">
-                عن الموقع
-              </Link>
-              <Link href={routes.contact} className="hover:text-white">
-                اتصل بنا
-              </Link>
-              <Link href={routes.privacy} className="hover:text-white">
-                الخصوصية
-              </Link>
-              <Link href={routes.terms} className="hover:text-white">
-                الشروط
-              </Link>
-            </nav>
+  aria-label="روابط الموقع"
+  className="flex flex-wrap gap-3"
+>
+  <Link href={routes.about} className="hover:text-white">
+    عن الموقع
+  </Link>
+
+  <Link href={routes.contact} className="hover:text-white">
+    اتصل بنا
+  </Link>
+
+  <Link href={routes.advertise} className="hover:text-white">
+    أعلن معنا
+  </Link>
+
+  <Link href={routes.privacy} className="hover:text-white">
+    الخصوصية
+  </Link>
+
+  <Link href={routes.terms} className="hover:text-white">
+    الشروط
+  </Link>
+</nav>
           </div>
         </div>
 
@@ -578,32 +595,40 @@ export default function ArabicFooter() {
       />
     ))}
 
-    <div className="col-span-2">
-      <MobileFooterSection
-        title="عن بروكر العرب"
-        links={[
-          {
-            label: "عن الموقع",
-            href: routes.about,
-          },
-          {
-            label: "اتصل بنا",
-            href: routes.contact,
-          },
-          {
-            label: "سياسة الخصوصية",
-            href: routes.privacy,
-          },
-          {
-            label: "الشروط والأحكام",
-            href: routes.terms,
-          },
-        ]}
-      />
-    </div>
+    <MobileFooterSection
+      title="عن بروكر العرب"
+      links={[
+        {
+          label: "عن الموقع",
+          href: routes.about,
+        },
+        {
+          label: "سياسة الخصوصية",
+          href: routes.privacy,
+        },
+        {
+          label: "الشروط والأحكام",
+          href: routes.terms,
+        },
+      ]}
+    />
+
+    <MobileFooterSection
+      title="تواصل معنا"
+      links={[
+        {
+          label: "اتصل بنا",
+          href: routes.contact,
+        },
+        {
+          label: "أعلن معنا",
+          href: routes.advertise,
+        },
+      ]}
+    />
   </div>
 </nav>
-
+  
 
           <RiskWarning mobile />
 

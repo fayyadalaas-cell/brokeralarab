@@ -18,6 +18,7 @@ const routes = {
   home: "/en",
   about: "/en/about",
   contact: "/en/contact",
+  advertise: "/en/advertise",
   privacy: "/en/privacy-policy",
   terms: "/en/terms-and-conditions",
 
@@ -415,6 +416,10 @@ const legalLinks: FooterLink[] = [
     href: routes.contact,
   },
   {
+    label: "Advertise with Us",
+    href: routes.advertise,
+  },
+  {
     label: "Privacy Policy",
     href: routes.privacy,
   },
@@ -609,8 +614,6 @@ export default function EnglishFooter() {
   aria-label="Footer navigation"
   className="border-t border-[#284363] py-4"
 >
-  
-
   <div className="grid grid-cols-2 items-start gap-2">
     {footerSections.map((section) => (
       <MobileFooterSection
@@ -619,15 +622,39 @@ export default function EnglishFooter() {
       />
     ))}
 
-    <div className="col-span-2">
-      <MobileFooterSection
-        title="About Broker Alarab"
-        links={legalLinks}
-      />
-    </div>
+    <MobileFooterSection
+      title="About Broker Alarab"
+      links={[
+        {
+          label: "About Us",
+          href: routes.about,
+        },
+        {
+          label: "Privacy Policy",
+          href: routes.privacy,
+        },
+        {
+          label: "Terms & Conditions",
+          href: routes.terms,
+        },
+      ]}
+    />
+
+    <MobileFooterSection
+      title="Get in Touch"
+      links={[
+        {
+          label: "Contact Us",
+          href: routes.contact,
+        },
+        {
+          label: "Advertise with Us",
+          href: routes.advertise,
+        },
+      ]}
+    />
   </div>
 </nav>
-
 
 
           {/* MOBILE RISK WARNING */}
