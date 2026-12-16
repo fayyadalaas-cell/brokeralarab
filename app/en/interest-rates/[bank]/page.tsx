@@ -351,7 +351,6 @@ function decisionColor(
  // =====================================================
 
 function upcomingMeetings(bank: Bank): Meeting[] {
-  const today = new Date().toISOString().slice(0, 10);
   const lastDecisionDate = dateOnly(bank.last_decision_date);
 
   return (Array.isArray(bank.meetings) ? bank.meetings : [])
@@ -360,7 +359,7 @@ function upcomingMeetings(bank: Bank): Meeting[] {
 
       if (!date) return false;
 
-      // Exclude completed or cancelled meetings.
+      // Exclude completed and cancelled meetings.
       if (
         meeting.status === "completed" ||
         meeting.status === "cancelled"
@@ -368,12 +367,12 @@ function upcomingMeetings(bank: Bank): Meeting[] {
         return false;
       }
 
-      // Exclude dates before today.
-      if (date < today) return false;
+      // Keep unresolved scheduled meetings.
+      if (meeting.status !== "scheduled") {
+        return false;
+      }
 
-      // The latest recorded decision has already taken place.
-      // Do not show its meeting as upcoming, even if
-      // the meeting status has not yet been updated.
+      // Exclude decisions already recorded in Supabase.
       if (
         lastDecisionDate &&
         date <= lastDecisionDate
@@ -381,6 +380,7 @@ function upcomingMeetings(bank: Bank): Meeting[] {
         return false;
       }
 
+      // Keep the meeting visible until its result is recorded.
       return true;
     })
     .sort((a, b) =>

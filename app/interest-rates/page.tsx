@@ -391,7 +391,7 @@ const calendarSource = (bank: Bank) =>
 function isUpcomingMeeting(
   bank: Bank,
   meeting: Meeting,
-  today: string
+  _today: string
 ): boolean {
   const meetingDate = dateOnly(meeting.meeting_date);
   const latestDecisionDate = dateOnly(bank.last_decision_date);
@@ -406,17 +406,12 @@ function isUpcomingMeeting(
     return false;
   }
 
-  // Only scheduled meetings can be upcoming.
+  // Keep unresolved scheduled meetings.
   if (meeting.status !== "scheduled") {
     return false;
   }
 
-  // Exclude past meetings.
-  if (meetingDate < today) {
-    return false;
-  }
-
-  // Exclude meetings whose decisions are already recorded.
+  // Exclude decisions already recorded in Supabase.
   if (
     latestDecisionDate &&
     meetingDate <= latestDecisionDate
@@ -424,6 +419,7 @@ function isUpcomingMeeting(
     return false;
   }
 
+  // Keep the meeting visible until its result is recorded.
   return true;
 }
 
