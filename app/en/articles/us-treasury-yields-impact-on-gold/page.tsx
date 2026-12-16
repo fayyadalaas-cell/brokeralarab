@@ -907,7 +907,7 @@ function YieldGoldRelationship() {
         </>
       }
     >
-      <div className="grid grid-cols-2 gap-2.5 p-3 sm:gap-4 sm:p-4">
+      <div className="grid grid-cols-2 grid-rows-[auto_auto_auto_auto_auto] items-stretch gap-x-2.5 p-3 sm:gap-x-4 sm:p-4">
         {scenarios.map((item) => {
           const Icon = item.icon;
 
@@ -917,7 +917,7 @@ function YieldGoldRelationship() {
           return (
             <div
               key={item.title}
-              className="flex min-w-0 flex-col"
+              className="row-span-5 grid min-w-0 grid-rows-[subgrid]"
             >
               <div className="flex min-h-[90px] flex-col items-center justify-center gap-2 rounded-xl bg-[#102747] p-2.5 text-center sm:min-h-[105px] sm:p-4">
                 <Icon
