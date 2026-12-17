@@ -1,6 +1,10 @@
 import "server-only";
 
 import {
+  applyVerifiedCalendarCorrections,
+} from "./tickatlas-verified-corrections";
+
+import {
   getCalendarDatabase,
 } from "./database";
 
@@ -169,20 +173,6 @@ function preserveExistingValues(
 
   }
 
-  // Preserve the verified previous value
-  // for this specific BoE release only.
-
-  if (
-    row.event_key === "ta:44200477797f987e" &&
-    existing.previous === "4.00%" &&
-    existing.previous_origin === "secondary"
-  ) {
-
-    row.previous = "4.00%";
-
-    row.previous_origin = "secondary";
-
-  }
 
   if (
     row.secondary_event_id === null &&
@@ -248,6 +238,16 @@ export async function storeTickAtlasCalendarEvents(
   normalized: TickAtlasNormalizationResult
 
 ): Promise<CalendarStorageResult> {
+
+    normalized = {
+
+    ...normalized,
+
+    events: await applyVerifiedCalendarCorrections(
+      normalized.events
+    ),
+
+  };
 
   const database = getCalendarDatabase();
 
@@ -499,6 +499,8 @@ export async function insertReprocessedCalendarEvents(
   observedAtByPrimaryId: ReadonlyMap<string, string>
 
 ) {
+
+    events = await applyVerifiedCalendarCorrections(events);
 
   const database = getCalendarDatabase();
 

@@ -653,14 +653,6 @@ export function normalizeTickAtlasEvents(
         const isBoeRate =
           primary.series_id === "e7287c2033da976d";
 
-        // Verified correction for this specific release only.
-        const verifiedPreviousCorrection =
-          isBoeRate &&
-          previousDisagreement &&
-          primary.id === "44200477797f987e" &&
-          secondary.id === "7d63dee97d761475" &&
-          secondaryPrevious === "4.00%";
-
         if (!previousDisagreement || isBoeRate) {
 
           let appliedSecondaryValue = false;
@@ -674,12 +666,9 @@ export function normalizeTickAtlasEvents(
             appliedSecondaryValue = true;
           }
 
-          if (
-            secondaryPrevious !== null &&
-            (
-              previous === null ||
-              verifiedPreviousCorrection
-            )
+                    if (
+            previous === null &&
+            secondaryPrevious !== null
           ) {
             previous = secondaryPrevious;
             previousOrigin = "secondary";
