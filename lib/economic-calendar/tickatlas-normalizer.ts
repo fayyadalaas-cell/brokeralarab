@@ -137,6 +137,15 @@ const SECONDARY_ALIASES: Record<
   "GBP:official bank rate":
     "e7287c2033da976d",
 
+  "NZD:official cash rate":
+    "52161ea2a91ba52c",
+
+  "AUD:cash rate":
+    "ceed97dcfcf2c08a",
+
+  "JPY:boj policy rate":
+    "aa2d2ae627b45ef6",
+
 };
 
 // ==========================================
@@ -284,6 +293,33 @@ function getSecondarySeriesId(
     normalizeName(event.event),
 
   ].join(":");
+
+  // Do not merge ambiguous Japanese
+  // policy rate values.
+
+  if (key === "JPY:boj policy rate") {
+
+    const rateValues = [
+
+      cleanValue(event.forecast),
+
+      cleanValue(event.previous),
+
+    ];
+
+    if (
+      rateValues.some(
+        value =>
+          value !== null &&
+          !/^[+-]?\d+(?:\.\d+)?\s*%$/.test(value)
+      )
+    ) {
+
+      return null;
+
+    }
+
+  }
 
   return SECONDARY_ALIASES[key] ?? null;
 
