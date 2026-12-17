@@ -2,22 +2,25 @@ import "server-only";
 
 import { getCalendarDatabase } from "./database";
 
+import type { TickAtlasEvent } from "./tickatlas-provider";
+
 import type {
   NormalizedTickAtlasEvent as NormalizedEvent,
 } from "./tickatlas-normalizer";
 
 type ValueOrigin = "primary" | "secondary";
 
-interface VerifiedCorrection {
+export interface VerifiedCorrection {
   event_key: string;
   provider_series_id: string;
   original_event_datetime: string;
   corrected_event_datetime: string | null;
+  apply_schedule_before_normalization: boolean;
   actual_value: string | null;
   forecast_value: string | null;
   previous_value: string | null;
   forecast_origin: ValueOrigin | null;
-  previous_origin: ValueOrigin | null;
+  previous_origin: ValueOrigin | "official" | null;
   secondary_event_id: string | null;
   excluded_event_key: string | null;
   excluded_event_datetime: string | null;
@@ -113,6 +116,7 @@ function applyCorrections(
 
     if (
       !correction ||
+      correction.apply_schedule_before_normalization ||
       correction.provider_series_id !== event.provider_series_code ||
       !Number.isFinite(timestamp)
     ) {
@@ -205,13 +209,7 @@ function applyCorrections(
 // LOAD ACTIVE VERIFIED CORRECTIONS
 // ==========================================
 
-export async function applyVerifiedCalendarCorrections(
-  events: NormalizedEvent[]
-): Promise<NormalizedEvent[]> {
-
-  if (events.length === 0) {
-    return events;
-  }
+export async function loadVerifiedCalendarCorrections(): Promise<VerifiedCorrection[]> {
 
   const database = getCalendarDatabase();
 
@@ -234,6 +232,7 @@ export async function applyVerifiedCalendarCorrections(
         provider_series_id,
         original_event_datetime,
         corrected_event_datetime,
+        apply_schedule_before_normalization,
         actual_value,
         forecast_value,
         previous_value,
@@ -264,7 +263,7 @@ export async function applyVerifiedCalendarCorrections(
 
     if (rows.length < PAGE_SIZE) {
 
-      return applyCorrections(events, corrections);
+      return corrections;
 
     }
 
@@ -273,5 +272,88 @@ export async function applyVerifiedCalendarCorrections(
   throw new Error(
     "Verified calendar corrections pagination limit reached"
   );
+
+}
+
+// ==========================================
+// VERIFIED SCHEDULE CORRECTIONS
+// ==========================================
+
+export function applyVerifiedScheduleCorrections(
+  events: TickAtlasEvent[],
+  corrections: VerifiedCorrection[]
+): TickAtlasEvent[] {
+
+  const schedules = new Map(
+    corrections
+      .filter(c => c.apply_schedule_before_normalization)
+      .map(c => [c.event_key, c])
+  );
+
+  return events.map(event => {
+
+    if (event.source !== "primary") {
+      return event;
+    }
+
+    const correction = schedules.get("ta:" + event.id);
+
+    if (
+      !correction ||
+      correction.provider_series_id !== event.series_id ||
+      !correction.corrected_event_datetime ||
+      correction.actual_value !== null ||
+      correction.forecast_value !== null ||
+      correction.previous_value !== null ||
+      correction.excluded_event_key !== null
+    ) {
+      return event;
+    }
+
+    const incoming = Date.parse(event.datetime);
+
+    const original = Date.parse(
+      correction.original_event_datetime
+    );
+
+    const corrected = Date.parse(
+      correction.corrected_event_datetime
+    );
+
+    if (
+      !Number.isFinite(incoming) ||
+      !Number.isFinite(original) ||
+      !Number.isFinite(corrected) ||
+      (incoming !== original && incoming !== corrected)
+    ) {
+      return event;
+    }
+
+    return {
+      ...event,
+      datetime: new Date(corrected).toISOString(),
+    };
+
+  });
+
+}
+
+// ==========================================
+// APPLY VERIFIED CALENDAR VALUE CORRECTIONS
+// ==========================================
+
+export async function applyVerifiedCalendarCorrections(
+  events: NormalizedEvent[],
+  corrections?: VerifiedCorrection[]
+): Promise<NormalizedEvent[]> {
+
+  if (events.length === 0) {
+    return events;
+  }
+
+  const activeCorrections =
+    corrections ?? await loadVerifiedCalendarCorrections();
+
+  return applyCorrections(events, activeCorrections);
 
 }

@@ -6,6 +6,11 @@ import { loadTickAtlasRegistry } from "./tickatlas-registry";
 
 import { normalizeTickAtlasEvents } from "./tickatlas-normalizer";
 
+import {
+  loadVerifiedCalendarCorrections,
+  applyVerifiedScheduleCorrections,
+} from "./tickatlas-verified-corrections";
+
 import type { TickAtlasEvent } from "./tickatlas-provider";
 
 import { randomUUID } from "node:crypto";
@@ -177,9 +182,15 @@ async function runStoredReprocess(
   // NORMALIZE USING CURRENT REGISTRY
   // ----------------------------------------
 
+  const verifiedCorrections =
+    await loadVerifiedCalendarCorrections();
+
   const normalized = normalizeTickAtlasEvents(
 
-    rawEvents,
+    applyVerifiedScheduleCorrections(
+      rawEvents,
+      verifiedCorrections
+    ),
 
     registry
 

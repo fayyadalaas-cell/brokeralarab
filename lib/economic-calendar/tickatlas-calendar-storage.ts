@@ -2,6 +2,7 @@ import "server-only";
 
 import {
   applyVerifiedCalendarCorrections,
+  type VerifiedCorrection,
 } from "./tickatlas-verified-corrections";
 
 import {
@@ -213,7 +214,8 @@ function preserveExistingValues(
 
     if (
       existing.previous_origin === "primary" ||
-      existing.previous_origin === "secondary"
+      existing.previous_origin === "secondary" ||
+      existing.previous_origin === "official"
     ) {
 
       row.previous_origin =
@@ -285,7 +287,9 @@ function hasChanged(
 
 export async function storeTickAtlasCalendarEvents(
 
-  normalized: TickAtlasNormalizationResult
+  normalized: TickAtlasNormalizationResult,
+
+  verifiedCorrections?: VerifiedCorrection[]
 
 ): Promise<CalendarStorageResult> {
 
@@ -294,7 +298,8 @@ export async function storeTickAtlasCalendarEvents(
     ...normalized,
 
     events: await applyVerifiedCalendarCorrections(
-      normalized.events
+      normalized.events,
+      verifiedCorrections
     ),
 
   };

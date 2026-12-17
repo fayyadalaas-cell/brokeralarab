@@ -65,6 +65,7 @@ export interface NormalizedTickAtlasEvent {
   previous_origin:
     | "primary"
     | "secondary"
+    | "official"
     | null;
 
   actual_status:

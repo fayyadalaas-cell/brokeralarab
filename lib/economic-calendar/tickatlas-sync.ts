@@ -19,6 +19,11 @@ import {
 } from "./tickatlas-normalizer";
 
 import {
+  loadVerifiedCalendarCorrections,
+  applyVerifiedScheduleCorrections,
+} from "./tickatlas-verified-corrections";
+
+import {
   storeTickAtlasRawEvents,
 } from "./tickatlas-storage";
 
@@ -216,10 +221,16 @@ export async function syncTickAtlasCalendar(
     // NORMALIZE EVENTS
     // ======================================
 
+    const verifiedCorrections =
+      await loadVerifiedCalendarCorrections();
+
     const normalized =
       normalizeTickAtlasEvents(
 
-        rawEvents,
+        applyVerifiedScheduleCorrections(
+          rawEvents,
+          verifiedCorrections
+        ),
 
         registry
 
@@ -399,7 +410,8 @@ export async function syncTickAtlasCalendar(
 
       const calendarStorage =
   await storeTickAtlasCalendarEvents(
-    normalized
+    normalized,
+    verifiedCorrections
   );
 
   const archiveStorage =
