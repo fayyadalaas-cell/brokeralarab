@@ -41,6 +41,56 @@ export interface CalendarStorageResult {
 // PREPARE DATABASE ROW
 // ==========================================
 
+// ==========================================
+// PRIORITY FOR SIMULTANEOUS RATE DECISIONS
+// ==========================================
+
+function getCalendarSortOrder(
+  event: NormalizedEvent
+): number {
+
+  if (event.event_code === "ecb_rate") {
+
+    switch (event.provider_measure_key) {
+
+      case "deposit-rate":
+        return -30;
+
+      case "main":
+        return -20;
+
+      case "lending-rate":
+        return -10;
+
+      default:
+        return 0;
+
+    }
+
+  }
+
+  if (
+    event.provider_measure_key === "main" &&
+    event.event_code !== null &&
+    [
+      "fed_rate",
+      "boe_rate",
+      "boc_rate",
+      "boj_rate",
+      "rba_rate",
+      "rbnz_rate",
+      "snb_rate",
+    ].includes(event.event_code)
+  ) {
+
+    return -30;
+
+  }
+
+  return 0;
+
+}
+
 function prepareRow(event: NormalizedEvent) {
 
   return {
@@ -77,7 +127,7 @@ function prepareRow(event: NormalizedEvent) {
 
     week_start: event.week_start,
 
-    sort_order: 0,
+    sort_order: getCalendarSortOrder(event),
 
     data_provider: PROVIDER,
 
