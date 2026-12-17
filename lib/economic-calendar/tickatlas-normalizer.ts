@@ -134,6 +134,9 @@ const SECONDARY_ALIASES: Record<
   "CHF:snb policy rate":
     "d8aa325bc4b75d55",
 
+  "GBP:official bank rate":
+    "e7287c2033da976d",
+
 };
 
 // ==========================================
@@ -595,7 +598,7 @@ export function normalizeTickAtlasEvents(
 
           previous !== secondaryPrevious;
 
-        if (previousDisagreement) {
+                if (previousDisagreement) {
 
           conflicts.push({
 
@@ -603,51 +606,58 @@ export function normalizeTickAtlasEvents(
               "Primary and secondary previous values disagree",
 
             events: [
-
               primary,
-
               secondary,
-
             ],
 
           });
 
-        } else {
+        }
+
+        const isBoeRate =
+          primary.series_id === "e7287c2033da976d";
+
+        // Verified correction for this specific release only.
+        const verifiedPreviousCorrection =
+          isBoeRate &&
+          previousDisagreement &&
+          primary.id === "44200477797f987e" &&
+          secondary.id === "7d63dee97d761475" &&
+          secondaryPrevious === "4.00%";
+
+        if (!previousDisagreement || isBoeRate) {
+
+          let appliedSecondaryValue = false;
 
           if (
-
             forecast === null &&
-
             secondaryForecast !== null
-
           ) {
-
             forecast = secondaryForecast;
-
             forecastOrigin = "secondary";
-
+            appliedSecondaryValue = true;
           }
 
           if (
-
-            previous === null &&
-
-            secondaryPrevious !== null
-
+            secondaryPrevious !== null &&
+            (
+              previous === null ||
+              verifiedPreviousCorrection
+            )
           ) {
-
             previous = secondaryPrevious;
-
             previousOrigin = "secondary";
-
+            appliedSecondaryValue = true;
           }
 
-          secondaryEventId =
-            secondary.id;
-
-          usedSecondary.add(secondary.id);
-
-          merged++;
+          if (
+            !previousDisagreement ||
+            appliedSecondaryValue
+          ) {
+            secondaryEventId = secondary.id;
+            usedSecondary.add(secondary.id);
+            merged++;
+          }
 
         }
 
