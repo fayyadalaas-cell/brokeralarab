@@ -2016,19 +2016,56 @@ const safetyWinner = getSafetyWinner(
       className="min-w-0 rounded-[22px] border border-[#dbeafe] bg-white px-2 pb-4 pt-2 shadow-sm"
     >
       {/* Logo */}
-      <div className="flex h-[94px] items-center justify-center overflow-hidden rounded-[17px] bg-[#f8fafc]">
-        {broker.logo ? (
-          <img
-            src={broker.logo}
-            alt={`شعار ${broker.name || "شركة التداول"}`}
-            className="h-[74px] w-full scale-[1.28] object-contain"
-          />
-        ) : (
-          <span className="text-sm font-black text-slate-300">
-            {broker.name}
-          </span>
-        )}
+
+<div className="flex h-[94px] min-w-0 items-center justify-center overflow-hidden rounded-[17px] bg-[#f8fafc]">
+
+  {broker.logo ? (
+
+    broker.slug === "capital-com" ? (
+
+      <div className="flex h-full w-full min-w-0 items-center justify-center px-2">
+
+        <img
+          src={broker.logo}
+          alt={`شعار ${broker.name || "شركة التداول"}`}
+          className="
+            !block
+            !h-[74px]
+            !w-full
+            !max-w-full
+            !object-contain
+            !object-center
+            !scale-100
+            !transform-none
+          "
+          style={{
+            transform: "none",
+            objectFit: "contain",
+            objectPosition: "center",
+          }}
+        />
+
       </div>
+
+    ) : (
+
+      <img
+        src={broker.logo}
+        alt={`شعار ${broker.name || "شركة التداول"}`}
+        className="h-[74px] w-full scale-[1.28] object-contain"
+      />
+
+    )
+
+  ) : (
+
+    <span className="text-sm font-black text-slate-300">
+      {broker.name}
+    </span>
+
+  )}
+
+</div>
 
       {/* Broker identity */}
       <div className="mt-3 text-center">

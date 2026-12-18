@@ -1146,7 +1146,7 @@ const whyBrokerAlarabItems = [
               style={{
                 transform: `scale(${
                   broker.slug === "capital-com"
-                    ? 1.30
+                    ? 1.40
                     : broker.slug === "oneroyal"
                       ? 1.15
                       : broker.slug === "icmarkets"
@@ -1569,7 +1569,7 @@ const whyBrokerAlarabItems = [
               : broker.slug === "exness"
                 ? "scale(1.85)"
                 : broker.slug === "capital-com"
-                  ? "scale(1.95)"
+                  ? "scale(1.85)"
                   : broker.slug === "xs"
                     ? "scale(1.85)"
                     : broker.slug === "fxpro"

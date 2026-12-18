@@ -78,7 +78,7 @@ const LOGO_SETTINGS: Record<string, LogoSetting> = {
   },
 
   "capital-com": {
-    scale: 1.55,
+    scale: 1.35,
     x: 0,
     y: 0,
   },

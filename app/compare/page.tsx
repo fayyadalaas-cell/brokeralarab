@@ -567,7 +567,7 @@ const featuredComparisonsMobile = sortedComparisons.slice(0, 5);
                     <img
                       src={item.a.logo}
                       alt={item.a.name || "Broker logo"}
-                      className="max-h-20 w-auto object-contain"
+                      className="h-full w-full object-contain"
                     />
                   ) : (
                     <span className="text-xs text-slate-400">No logo</span>

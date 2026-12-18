@@ -1455,7 +1455,7 @@ return (
                           : broker.slug === "exness"
                             ? "scale(1.85)"
                             : broker.slug === "capital-com"
-                              ? "scale(1.95)"
+                              ? "scale(1.85)"
                               : broker.slug === "xs"
                                 ? "scale(1.85)"
                                 : broker.slug === "fxpro"

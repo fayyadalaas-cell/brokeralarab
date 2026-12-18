@@ -3141,119 +3141,165 @@ const structuredData = {
 
       <div className="mt-5 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-7 max-sm:mt-3 max-sm:grid max-sm:grid-cols-[76px_minmax(0,1fr)] max-sm:items-center max-sm:gap-x-3 max-sm:gap-y-3">
         {/* Prominent Logo */}
+
 <div className="flex h-32 w-44 shrink-0 items-center justify-center overflow-hidden rounded-[20px] border border-white bg-white shadow-sm sm:h-36 sm:w-48 max-sm:h-[76px] max-sm:w-[76px] max-sm:rounded-2xl">
+
   {broker.logo ? (
-    <img
-  src={broker.logo}
-  alt={`شعار ${broker.name}`}
-  width={192}
-  height={144}
-  className={
-    broker.name?.toLowerCase().includes("capital")
-      ? "block object-contain"
-      : "h-full w-full object-contain max-sm:p-2"
-  }
-  style={
-    broker.name?.toLowerCase().includes("capital")
-      ? {
-          width: "78%",
-          height: "auto",
-          maxHeight: "80%",
-          objectFit: "contain",
-          display: "block",
-        }
-      : undefined
-  }
-/>
+
+    broker.slug === "capital-com" ? (
+
+      <div className="flex h-full w-full min-w-0 items-center justify-center p-2 sm:p-3">
+
+        <img
+          src={broker.logo}
+          alt={`شعار ${broker.name}`}
+          width={192}
+          height={144}
+          className="!block !h-full !w-full !max-h-full !max-w-full !object-contain !object-center !scale-100 !transform-none"
+          style={{
+            transform: "none",
+            objectFit: "contain",
+            objectPosition: "center",
+          }}
+        />
+
+      </div>
+
+    ) : (
+
+      <img
+        src={broker.logo}
+        alt={`شعار ${broker.name}`}
+        width={192}
+        height={144}
+        className="h-full w-full object-contain max-sm:p-2"
+      />
+
+    )
+
   ) : (
+
     <span className="px-4 text-center text-2xl font-black text-slate-900 max-sm:px-2 max-sm:text-sm">
       {broker.name}
     </span>
+
   )}
+
 </div>
 
-        <div className="min-w-0 flex-1 max-sm:contents">
-          <div className="max-sm:min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-bold text-brand-600 sm:text-[13px] max-sm:text-[11px]">
-                مراجعة بروكر العرب
-              </span>
+<div className="min-w-0 flex-1 max-sm:contents">
 
-              <span
-                aria-hidden="true"
-                className="text-slate-300 max-sm:hidden"
-              >
-                •
-              </span>
+  <div className="max-sm:min-w-0">
 
-              <span className="text-xs font-medium text-slate-600 sm:text-[13px] max-sm:hidden">
-                الحسابات والتكاليف والتراخيص
-              </span>
-            </div>
+    <div className="flex flex-wrap items-center gap-2">
 
-            
-
-<h1
-  id="broker-review-title"
-  className="mt-3 break-words text-[30px] font-black leading-tight tracking-tight text-slate-950 sm:text-[38px] xl:text-[46px] max-sm:mt-1.5 max-sm:text-[23px] max-sm:leading-[1.35]"
->
-  تقييم <bdi>{broker.name}</bdi>
-</h1>
-
-
-          </div>
-
-         <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-[13px] font-medium leading-6 text-slate-600 sm:text-sm max-sm:col-span-2 max-sm:mt-0 max-sm:gap-x-4 max-sm:gap-y-1 max-sm:border-t max-sm:border-slate-200/70 max-sm:pt-3 max-sm:text-xs max-sm:leading-6">
-  {broker.founded_year && (
-    <span>
-      سنة التأسيس:{" "}
-      <span className="font-bold text-slate-900">
-        {broker.founded_year}
+      <span className="text-xs font-bold text-brand-600 sm:text-[13px] max-sm:text-[11px]">
+        مراجعة بروكر العرب
       </span>
-    </span>
-  )}
 
-  {broker.headquarters && (
-    <span>
-      المقر:{" "}
-      <span className="font-bold text-slate-900">
-        {broker.headquarters}
+      <span
+        aria-hidden="true"
+        className="text-slate-300 max-sm:hidden"
+      >
+        •
       </span>
-    </span>
-  )}
 
-  <span className="inline-flex items-center gap-1.5">
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="h-3.5 w-3.5 shrink-0 text-slate-400"
+      <span className="text-xs font-medium text-slate-600 sm:text-[13px] max-sm:hidden">
+        الحسابات والتكاليف والتراخيص
+      </span>
+
+    </div>
+
+    <h1
+      id="broker-review-title"
+      className="mt-3 break-words text-[30px] font-black leading-tight tracking-tight text-slate-950 sm:text-[38px] xl:text-[46px] max-sm:mt-1.5 max-sm:text-[23px] max-sm:leading-[1.35]"
     >
-      <rect x="3" y="5" width="18" height="16" rx="2" />
-      <path d="M16 3v4M8 3v4M3 11h18" />
-    </svg>
+      تقييم <bdi>{broker.name}</bdi>
+    </h1>
 
-    <span>آخر تحديث:</span>
+  </div>
 
-    <time dateTime="2026-09" className="font-bold text-slate-900">
-  سبتمبر 2026
-</time>
-  </span>
+  <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-[13px] font-medium leading-6 text-slate-600 sm:text-sm max-sm:col-span-2 max-sm:mt-0 max-sm:gap-x-4 max-sm:gap-y-1 max-sm:border-t max-sm:border-slate-200/70 max-sm:pt-3 max-sm:text-xs max-sm:leading-6">
 
-  <Link
-    href="/how-we-review-brokers"
-    target="_blank"
-    rel="noopener noreferrer"
-    className="font-bold text-brand-600 underline underline-offset-4 max-sm:flex max-sm:min-h-[32px] max-sm:w-full max-sm:items-center max-sm:text-[11px]"
-  >
-    منهجية المراجعة ↗
-  </Link>
+    {broker.founded_year && (
+
+      <span>
+
+        سنة التأسيس:{" "}
+
+        <span className="font-bold text-slate-900">
+          {broker.founded_year}
+        </span>
+
+      </span>
+
+    )}
+
+    {broker.headquarters && (
+
+      <span>
+
+        المقر:{" "}
+
+        <span className="font-bold text-slate-900">
+          {broker.headquarters}
+        </span>
+
+      </span>
+
+    )}
+
+    <span className="inline-flex items-center gap-1.5">
+
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="h-3.5 w-3.5 shrink-0 text-slate-400"
+      >
+
+        <rect
+          x="3"
+          y="5"
+          width="18"
+          height="16"
+          rx="2"
+        />
+
+        <path d="M16 3v4M8 3v4M3 11h18" />
+
+      </svg>
+
+      <span>آخر تحديث:</span>
+
+      <time
+        dateTime="2026-09"
+        className="font-bold text-slate-900"
+      >
+        سبتمبر 2026
+      </time>
+
+    </span>
+
+    <Link
+      href="/how-we-review-brokers"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="font-bold text-brand-600 underline underline-offset-4 max-sm:flex max-sm:min-h-[32px] max-sm:w-full max-sm:items-center max-sm:text-[11px]"
+    >
+
+      منهجية المراجعة ↗
+
+    </Link>
+
+  </div>
+
 </div>
-        </div>
+
       </div>
     </div>
   </section>

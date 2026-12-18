@@ -42,7 +42,7 @@ const LOGO_SCALES: Record<string, number> = {
   equiti: 1.95,
   pepperstone: 1.75,
   exness: 1.75,
-  "capital-com": 1.55,
+  "capital-com": 1.45,
   xs: 1.75,
   fxpro: 1.85,
 };
@@ -170,7 +170,7 @@ export default function HomeClosingSectionEn({
                           broker.slug === "equiti"
                             ? 1.40
                             : broker.slug === "capital-com"
-                              ? 1.25
+                              ? 1.15
                               : broker.slug === "pepperstone"
                                 ? 1.30
                                 : broker.slug === "exness"

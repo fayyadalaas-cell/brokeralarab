@@ -1704,7 +1704,7 @@ function BrokerLogo({
     broker.slug;
 
   const logoScale: Record<string, string> = {
-    "capital-com": "scale-[3.4]",
+    "capital-com": "scale-[1.8]",
     xs: "scale-[1.8]",
     activtrade: "scale-[1.8]",
     multibank: "scale-[2.0]",

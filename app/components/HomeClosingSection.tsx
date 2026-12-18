@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import type { CSSProperties } from "react";
+
 import {
   Headset,
   ArrowLeft,
@@ -35,16 +37,80 @@ const FEATURED_BROKER_SLUGS = [
 ];
 
 /* =========================================================
-   INDIVIDUAL LOGO SIZE CONTROL
+   INDIVIDUAL LOGO CONTROL
+   DESKTOP AND MOBILE
 ========================================================= */
 
-const LOGO_SCALES: Record<string, number> = {
-  equiti: 1.95,
-  pepperstone: 1.75,
-  exness: 1.75,
-  "capital-com": 1.55,
-  xs: 1.75,
-  fxpro: 1.85,
+type LogoSettings = {
+  desktop: number;
+  mobile: number;
+  x: number;
+  y: number;
+};
+
+const DEFAULT_LOGO_SETTINGS: LogoSettings = {
+  desktop: 1.65,
+  mobile: 1.25,
+  x: 0,
+  y: 0,
+};
+
+const LOGO_SETTINGS: Record<string, LogoSettings> = {
+
+  /* EQUITI */
+
+  equiti: {
+    desktop: 2.10,
+    mobile: 1.45,
+    x: 0,
+    y: 0,
+  },
+
+  /* PEPPERSTONE */
+
+  pepperstone: {
+    desktop: 1.55,
+    mobile: 1.20,
+    x: 0,
+    y: 0,
+  },
+
+  /* EXNESS — NEW LOGO */
+
+  exness: {
+    desktop: 1.45,
+    mobile: 1.15,
+    x: 0,
+    y: 0,
+  },
+
+  /* CAPITAL.COM */
+
+  "capital-com": {
+    desktop: 1.45,
+    mobile: 1.15,
+    x: 0,
+    y: 0,
+  },
+
+  /* XS */
+
+  xs: {
+    desktop: 1.75,
+    mobile: 1.40,
+    x: 0,
+    y: 0,
+  },
+
+  /* FXPRO */
+
+  fxpro: {
+    desktop: 2.00,
+    mobile: 1.50,
+    x: 0,
+    y: 0,
+  },
+
 };
 
 /* =========================================================
@@ -72,9 +138,9 @@ export default function HomeClosingSection({
   return (
 
     <div
-  dir="rtl"
-  className="mx-auto w-full min-w-0 pb-1 sm:pb-2"
->
+      dir="rtl"
+      className="mx-auto w-full min-w-0 pb-1 sm:pb-2"
+    >
 
       {/* =================================================
           SELECTED BROKER LOGOS + ADVERTISEMENT
@@ -94,12 +160,28 @@ export default function HomeClosingSection({
 
           <h2
             id="home-final-brokers-title"
-            className="min-w-0 text-[18px] font-black leading-8 tracking-tight text-[#10233f] sm:text-[24px]"
+            className="
+              min-w-0
+              text-[18px]
+              font-black
+              leading-8
+              tracking-tight
+              text-[#10233f]
+              sm:text-[24px]
+            "
           >
 
             <Link
               href="/brokers"
-              className="group/title inline-flex items-center gap-2 transition duration-200 hover:text-brand-600"
+              className="
+                group/title
+                inline-flex
+                items-center
+                gap-2
+                transition
+                duration-200
+                hover:text-brand-600
+              "
             >
 
               شركات تداول مختارة
@@ -108,7 +190,12 @@ export default function HomeClosingSection({
                 size={18}
                 strokeWidth={2.2}
                 aria-hidden="true"
-                className="shrink-0 transition-transform duration-200 group-hover/title:-translate-x-1"
+                className="
+                  shrink-0
+                  transition-transform
+                  duration-200
+                  group-hover/title:-translate-x-1
+                "
               />
 
             </Link>
@@ -121,95 +208,238 @@ export default function HomeClosingSection({
             MAIN GRID
         ================================================ */}
 
-        <div className="grid grid-cols-1 gap-3 xl:grid-cols-[minmax(0,1fr)_310px] xl:items-stretch">
+        <div
+          className="
+            grid
+            grid-cols-1
+            gap-3
+            xl:grid-cols-[minmax(0,1fr)_310px]
+            xl:items-stretch
+          "
+        >
 
           {/* =============================================
               FEATURED BROKER LOGOS CONTAINER
           ============================================== */}
 
-          <div className="flex min-w-0 flex-col overflow-hidden rounded-[18px] border border-slate-200 bg-white">
+          <div
+            className="
+              flex
+              min-w-0
+              flex-col
+              overflow-hidden
+              rounded-[18px]
+              border
+              border-slate-200
+              bg-white
+            "
+          >
 
-            {/* =====================================================
-    LOGOS GRID
-    MOBILE: 3 COLUMNS / 2 ROWS
-    DESKTOP: ORIGINAL DESIGN
-====================================================== */}
+            {/* ===========================================
+                LOGOS GRID
 
-<div className="grid flex-1 grid-cols-3 items-stretch">
+                MOBILE  : 3 COLUMNS / 2 ROWS
+                DESKTOP : 3 COLUMNS / 2 ROWS
+            ============================================ */}
 
-  {visibleBrokers.map((broker) => (
+            <div
+              className="
+                grid
+                flex-1
+                grid-cols-3
+                items-stretch
+              "
+            >
 
-    <Link
-      key={broker.id}
-      href={`/brokers/${broker.slug}`}
-      aria-label={`عرض تقييم ${broker.name}`}
-      className="group relative flex min-h-[90px] min-w-0 flex-col items-center justify-center overflow-hidden border-b border-l border-slate-200/80 px-1.5 py-2 transition duration-300 hover:bg-[#f0f6ff] [&:nth-child(3n)]:border-l-0 sm:min-h-[135px] sm:px-3 sm:py-3"
-    >
+              {visibleBrokers.map((broker) => {
 
-      {/* SUBTLE HOVER ACCENT */}
+                const settings =
+                  LOGO_SETTINGS[
+                    (broker.slug || "").toLowerCase()
+                  ] ?? DEFAULT_LOGO_SETTINGS;
 
-      <span
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-[3px] origin-center scale-x-0 bg-[#194b92] opacity-0 transition duration-300 group-hover:scale-x-100 group-hover:opacity-100"
-      />
+                return (
 
-      {/* ===============================================
-          BROKER LOGO — RESPONSIVE SIZE
-      ================================================ */}
+                  <Link
+                    key={broker.id}
+                    href={`/brokers/${broker.slug}`}
+                    aria-label={`عرض تقييم ${broker.name}`}
+                    title={`تقييم شركة ${broker.name}`}
+                    className="
+                      group
+                      relative
+                      flex
+                      min-h-[90px]
+                      min-w-0
+                      flex-col
+                      items-center
+                      justify-center
+                      overflow-hidden
+                      border-b
+                      border-l
+                      border-slate-200/80
+                      px-1.5
+                      py-2
+                      transition
+                      duration-300
+                      hover:bg-[#f0f6ff]
+                      [&:nth-child(3n)]:border-l-0
+                      sm:min-h-[135px]
+                      sm:px-3
+                      sm:py-3
+                    "
+                  >
 
-      <div className="flex h-[53px] w-full max-w-[110px] items-center justify-center overflow-hidden sm:h-[85px] sm:max-w-[240px]">
+                    {/* ===================================
+                        SUBTLE HOVER ACCENT
+                    ==================================== */}
 
-        <img
-          src={broker.logo!}
-          alt={`شعار ${broker.name}`}
-          loading="lazy"
-          className="h-[46px] w-[95px] max-w-full scale-[var(--mobile-logo-scale)] object-contain mix-blend-multiply transition duration-300 sm:h-[85px] sm:w-[170px] sm:scale-[var(--desktop-logo-scale)]"
-          style={{
-            "--mobile-logo-scale":
-              broker.slug === "equiti"
-                ? 1.40
-                : broker.slug === "capital-com"
-                  ? 1.25
-                  : broker.slug === "pepperstone"
-                    ? 1.30
-                    : broker.slug === "exness"
-                      ? 1.30
-                      : broker.slug === "xs"
-                        ? 1.40
-                        : broker.slug === "fxpro"
-                          ? 1.40
-                          : 1.25,
+                    <span
+                      aria-hidden="true"
+                      className="
+                        absolute
+                        inset-x-0
+                        top-0
+                        h-[3px]
+                        origin-center
+                        scale-x-0
+                        bg-[#194b92]
+                        opacity-0
+                        transition
+                        duration-300
+                        group-hover:scale-x-100
+                        group-hover:opacity-100
+                      "
+                    />
 
-            "--desktop-logo-scale":
-              LOGO_SCALES[broker.slug || ""] || 1.65,
+                    {/* ===================================
+                        FIXED LOGO AREA
+                    ==================================== */}
 
-          } as React.CSSProperties}
-        />
+                    <div
+                      className="
+                        flex
+                        h-[53px]
+                        w-full
+                        max-w-[110px]
+                        shrink-0
+                        items-center
+                        justify-center
+                        overflow-hidden
+                        sm:h-[85px]
+                        sm:max-w-[240px]
+                      "
+                    >
 
-      </div>
+                      {/* INDIVIDUAL LOGO POSITION */}
 
-      {/* ===============================================
-          REVIEW LINK
-      ================================================ */}
+                      <div
+                        className="
+                          flex
+                          h-full
+                          w-full
+                          min-w-0
+                          items-center
+                          justify-center
+                        "
+                        style={{
+                          transform: `translate(
+                            ${settings.x}px,
+                            ${settings.y}px
+                          )`,
+                        }}
+                      >
 
-      <span className="mt-0.5 inline-flex items-center justify-center gap-1 text-[10px] font-semibold text-slate-500 transition duration-200 group-hover:text-[#194b92] sm:mt-1 sm:gap-1.5 sm:text-[11px]">
+                        {/* BROKER LOGO */}
 
-        عرض التقييم
+                        <img
+                          src={broker.logo!}
+                          alt={`شعار ${broker.name}`}
+                          loading="lazy"
+                          decoding="async"
+                          className="
+                            block
+                            h-[46px]
+                            w-[95px]
+                            max-w-full
+                            origin-center
+                            scale-[var(--mobile-logo-scale)]
+                            object-contain
+                            object-center
+                            mix-blend-multiply
+                            transition-opacity
+                            duration-300
+                            group-hover:opacity-90
+                            sm:h-[85px]
+                            sm:w-[170px]
+                            sm:scale-[var(--desktop-logo-scale)]
+                          "
+                          style={
+                            {
+                              "--mobile-logo-scale":
+                                settings.mobile,
 
-        <ChevronLeft
-          size={13}
-          strokeWidth={2}
-          aria-hidden="true"
-          className="h-[11px] w-[11px] transition-transform duration-200 group-hover:-translate-x-1 sm:h-[13px] sm:w-[13px]"
-        />
+                              "--desktop-logo-scale":
+                                settings.desktop,
 
-      </span>
+                            } as CSSProperties
+                          }
+                        />
 
-    </Link>
+                      </div>
 
-  ))}
+                    </div>
 
-</div>
+                    {/* ===================================
+                        FIXED REVIEW LINK POSITION
+                    ==================================== */}
+
+                    <span
+                      className="
+                        mt-0.5
+                        inline-flex
+                        shrink-0
+                        items-center
+                        justify-center
+                        gap-1
+                        text-[10px]
+                        font-semibold
+                        text-slate-500
+                        transition
+                        duration-200
+                        group-hover:text-[#194b92]
+                        sm:mt-1
+                        sm:gap-1.5
+                        sm:text-[11px]
+                      "
+                    >
+
+                      عرض التقييم
+
+                      <ChevronLeft
+                        size={13}
+                        strokeWidth={2}
+                        aria-hidden="true"
+                        className="
+                          h-[11px]
+                          w-[11px]
+                          transition-transform
+                          duration-200
+                          group-hover:-translate-x-1
+                          sm:h-[13px]
+                          sm:w-[13px]
+                        "
+                      />
+
+                    </span>
+
+                  </Link>
+
+                );
+
+              })}
+
+            </div>
 
             {/* ===========================================
                 DARK FOOTER — ALL BROKERS
@@ -217,7 +447,25 @@ export default function HomeClosingSection({
 
             <Link
               href="/brokers"
-              className="group flex min-h-[46px] shrink-0 items-center justify-center gap-3 bg-[linear-gradient(110deg,#10233f_0%,#102e55_60%,#194b92_100%)] px-4 py-3 text-[12px] font-bold text-white transition duration-200 hover:brightness-110 sm:text-[13px]"
+              className="
+                group
+                flex
+                min-h-[46px]
+                shrink-0
+                items-center
+                justify-center
+                gap-3
+                bg-[linear-gradient(110deg,#10233f_0%,#102e55_60%,#194b92_100%)]
+                px-4
+                py-3
+                text-[12px]
+                font-bold
+                text-white
+                transition
+                duration-200
+                hover:brightness-110
+                sm:text-[13px]
+              "
             >
 
               استكشف جميع شركات التداول
@@ -226,7 +474,11 @@ export default function HomeClosingSection({
                 size={17}
                 strokeWidth={2}
                 aria-hidden="true"
-                className="transition-transform duration-200 group-hover:-translate-x-1"
+                className="
+                  transition-transform
+                  duration-200
+                  group-hover:-translate-x-1
+                "
               />
 
             </Link>
@@ -242,11 +494,39 @@ export default function HomeClosingSection({
             className="hidden min-w-0 xl:flex"
           >
 
-            <div className="relative flex w-full flex-col items-center justify-center overflow-hidden rounded-[18px] border border-slate-200 bg-white px-2 pb-3 pt-6">
+            <div
+              className="
+                relative
+                flex
+                w-full
+                flex-col
+                items-center
+                justify-center
+                overflow-hidden
+                rounded-[18px]
+                border
+                border-slate-200
+                bg-white
+                px-2
+                pb-3
+                pt-6
+              "
+            >
 
               {/* ADVERTISEMENT LABEL */}
 
-              <span className="absolute left-1/2 top-1.5 z-10 -translate-x-1/2 text-[10px] font-medium text-slate-400">
+              <span
+                className="
+                  absolute
+                  left-1/2
+                  top-1.5
+                  z-10
+                  -translate-x-1/2
+                  text-[10px]
+                  font-medium
+                  text-slate-400
+                "
+              >
 
                 إعلان
 
@@ -259,7 +539,13 @@ export default function HomeClosingSection({
                 target="_blank"
                 rel="nofollow sponsored noopener noreferrer"
                 aria-label="إعلان Capital.com"
-                className="block w-full max-w-[300px] overflow-hidden rounded-[12px]"
+                className="
+                  block
+                  w-full
+                  max-w-[300px]
+                  overflow-hidden
+                  rounded-[12px]
+                "
               >
 
                 <img
@@ -268,7 +554,18 @@ export default function HomeClosingSection({
                   width={300}
                   height={250}
                   loading="lazy"
-                  className="mx-auto !block !h-auto !w-full !max-h-none !max-w-full !object-contain !object-center !transform-none !scale-100"
+                  className="
+                    mx-auto
+                    !block
+                    !h-auto
+                    !w-full
+                    !max-h-none
+                    !max-w-full
+                    !object-contain
+                    !object-center
+                    !transform-none
+                    !scale-100
+                  "
                 />
 
               </a>
@@ -290,13 +587,53 @@ export default function HomeClosingSection({
         className="py-3 sm:py-4"
       >
 
-        <div className="flex flex-col items-start gap-4 rounded-[18px] border border-[#d7e3f2] bg-[#edf3fc] p-5 sm:p-6 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+        <div
+          className="
+            flex
+            flex-col
+            items-start
+            gap-4
+            rounded-[18px]
+            border
+            border-[#d7e3f2]
+            bg-[#edf3fc]
+            p-5
+            sm:p-6
+            lg:flex-row
+            lg:items-center
+            lg:justify-between
+            lg:gap-6
+          "
+        >
 
           {/* CONTACT ICON AND CONTENT */}
 
-          <div className="flex min-w-0 flex-1 items-start gap-4 sm:items-center">
+          <div
+            className="
+              flex
+              min-w-0
+              flex-1
+              items-start
+              gap-4
+              sm:items-center
+            "
+          >
 
-            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[15px] bg-white text-[#194b92] sm:h-16 sm:w-16">
+            <span
+              className="
+                flex
+                h-14
+                w-14
+                shrink-0
+                items-center
+                justify-center
+                rounded-[15px]
+                bg-white
+                text-[#194b92]
+                sm:h-16
+                sm:w-16
+              "
+            >
 
               <Headset
                 size={30}
@@ -310,21 +647,45 @@ export default function HomeClosingSection({
 
               <h2
                 id="home-assistance-title"
-                className="text-[18px] font-black leading-8 text-[#10233f] sm:text-[22px]"
+                className="
+                  text-[18px]
+                  font-black
+                  leading-8
+                  text-[#10233f]
+                  sm:text-[22px]
+                "
               >
 
                 تحتاج مساعدة في اختيار وسيط التداول؟
 
               </h2>
 
-              <p className="mt-1 text-[12px] font-medium leading-6 text-slate-600 sm:text-[14px]">
+              <p
+                className="
+                  mt-1
+                  text-[12px]
+                  font-medium
+                  leading-6
+                  text-slate-600
+                  sm:text-[14px]
+                "
+              >
 
                 أخبرنا ببلدك ومستوى خبرتك وما تبحث عنه،
                 وسنساعدك في مقارنة الوسطاء وفهم الخيارات المتاحة.
 
               </p>
 
-              <p className="mt-1 text-[10px] font-medium leading-5 text-slate-500 sm:text-[11px]">
+              <p
+                className="
+                  mt-1
+                  text-[10px]
+                  font-medium
+                  leading-5
+                  text-slate-500
+                  sm:text-[11px]
+                "
+              >
 
                 خدمة معلوماتية مجانية، وليست استشارة استثمارية.
 
@@ -338,7 +699,27 @@ export default function HomeClosingSection({
 
           <Link
             href="/contact"
-            className="group flex min-h-[46px] w-full shrink-0 items-center justify-center gap-3 rounded-[12px] bg-[#194b92] px-6 text-[13px] font-black text-white transition duration-200 hover:bg-brand-600 sm:w-auto sm:min-w-[180px]"
+            className="
+              group
+              flex
+              min-h-[46px]
+              w-full
+              shrink-0
+              items-center
+              justify-center
+              gap-3
+              rounded-[12px]
+              bg-[#194b92]
+              px-6
+              text-[13px]
+              font-black
+              text-white
+              transition
+              duration-200
+              hover:bg-brand-600
+              sm:w-auto
+              sm:min-w-[180px]
+            "
           >
 
             تواصل معنا
@@ -347,7 +728,10 @@ export default function HomeClosingSection({
               size={17}
               strokeWidth={2}
               aria-hidden="true"
-              className="transition-transform group-hover:-translate-x-1"
+              className="
+                transition-transform
+                group-hover:-translate-x-1
+              "
             />
 
           </Link>
@@ -359,4 +743,5 @@ export default function HomeClosingSection({
     </div>
 
   );
+
 }
