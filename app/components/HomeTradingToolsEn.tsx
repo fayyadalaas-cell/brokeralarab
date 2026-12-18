@@ -641,137 +641,285 @@ export default function HomeTradingToolsEn() {
 
 </div>
 
-        {/* =================================================
+        {/* =========================================================
     DESKTOP — PREMIUM REGULATORY AUTHORITIES
-================================================== */}
+    SIX REGULATORY AUTHORITIES
+========================================================= */}
 
-<div className="hidden min-w-0 flex-1 flex-col overflow-hidden rounded-[24px] border border-slate-200 bg-[#f5f8fc] shadow-[0_16px_45px_rgba(15,23,42,0.07)] xl:flex">
+<div
+  className="
+    hidden
+    min-h-0
+    min-w-0
+    flex-1
+    flex-col
+    overflow-hidden
+    rounded-[24px]
+    border
+    border-slate-200
+    bg-[#f6f9fc]
+    shadow-[0_16px_45px_rgba(15,23,42,0.065)]
+    xl:flex
+  "
+>
 
-  {/* ===============================================
+  {/* =====================================================
       SIDEBAR HEADER
-  ================================================ */}
+  ====================================================== */}
 
-  <div className="shrink-0 border-b border-slate-200 px-3 py-2.5">
+  <div
+    className="
+      flex
+      shrink-0
+      items-center
+      justify-between
+      gap-3
+      border-b
+      border-slate-200
+      px-4
+      py-3
+    "
+  >
 
-    <div className="flex items-center justify-between gap-2">
+    <div className="flex min-w-0 items-center gap-2">
 
-      <div className="flex min-w-0 items-center gap-2">
+      {/* TITLE ACCENT */}
 
-        <span
-          aria-hidden="true"
-          className="h-[22px] w-[4px] shrink-0 rounded-full bg-brand-600"
-        />
-
-        <span className="text-[15px] font-black text-[#10233f]">
-
-          Global Regulations
-
-        </span>
-
-      </div>
-
-      <ShieldCheck
-        size={17}
-        strokeWidth={1.8}
+      <span
         aria-hidden="true"
-        className="shrink-0 text-brand-600"
+        className="
+          h-[19px]
+          w-[4px]
+          shrink-0
+          rounded-full
+          bg-[#194b92]
+        "
       />
+
+      <h3
+        className="
+          text-[16px]
+          font-black
+          leading-6
+          text-[#10233f]
+        "
+      >
+
+        Global Regulations
+
+      </h3>
 
     </div>
 
+    {/* SHIELD ICON */}
+
+    <span
+      className="
+        flex
+        h-8
+        w-8
+        shrink-0
+        items-center
+        justify-center
+        rounded-[10px]
+        border
+        border-[#dce7f7]
+        bg-[#edf3fc]
+        text-[#194b92]
+      "
+    >
+
+      <ShieldCheck
+        size={18}
+        strokeWidth={1.8}
+        aria-hidden="true"
+      />
+
+    </span>
+
   </div>
 
-  {/* ===============================================
-      REGULATORY AUTHORITY ROWS
-  ================================================ */}
+  {/* =====================================================
+      REGULATORY AUTHORITIES LIST
+  ====================================================== */}
 
-  <div className="flex min-h-0 flex-1 flex-col px-3">
+  <div
+    className="
+      flex
+      min-h-0
+      flex-1
+      flex-col
+      divide-y
+      divide-slate-200/90
+      px-3
+      py-1
+    "
+  >
 
-    {LICENSES.map((item) => (
+    {LICENSES.slice(0, 6).map((item) => (
 
       <Link
         key={item.code}
         href={item.href}
         aria-label={`${item.code} — ${item.title}`}
         title={item.title}
-        className="group flex min-h-[42px] min-w-0 flex-1 flex-col justify-center rounded-[8px] px-1 py-0.5 transition-colors duration-200 hover:bg-[#eaf2ff]"
+        className="
+          group
+          flex
+          min-h-[49px]
+          min-w-0
+          flex-1
+          items-center
+          justify-between
+          gap-3
+          px-1.5
+          py-1.5
+          transition-colors
+          duration-200
+          hover:bg-[#edf3fc]
+        "
       >
 
-        <div className="flex min-w-0 items-center justify-between gap-2">
+        {/* ===============================================
+            FLAG AND REGULATORY INFORMATION
+        ================================================ */}
 
-          {/* =====================================
-              FLAG AND REGULATORY INFORMATION
-          ====================================== */}
+        <div
+          className="
+            flex
+            min-w-0
+            items-center
+            gap-3
+          "
+        >
 
-          <div className="flex min-w-0 items-center gap-2.5">
+          {/* COUNTRY FLAG */}
 
-            {/* REGULATORY FLAG */}
+          <span
+            className="
+              flex
+              h-[34px]
+              w-[34px]
+              shrink-0
+              items-center
+              justify-center
+              overflow-hidden
+              rounded-full
+              bg-white
+              ring-2
+              ring-white
+              shadow-[0_2px_6px_rgba(15,23,42,0.10)]
+            "
+          >
 
-            <span className="flex h-[29px] w-[29px] shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-white bg-slate-100 shadow-sm ring-1 ring-slate-200 transition duration-300 group-hover:ring-brand-400">
-
-              <img
-                src={`https://flagcdn.com/w80/${item.flag}.png`}
-                alt=""
-                width={29}
-                height={29}
-                loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110 motion-reduce:transform-none"
-              />
-
-            </span>
-
-            {/* REGULATORY NAME */}
-
-            <div className="min-w-0">
-
-              <div
-                dir="ltr"
-                className="w-fit text-[13px] font-black leading-4 tracking-tight text-brand-600 transition-colors duration-200 group-hover:text-brand-700"
-              >
-
-                {item.code}
-
-              </div>
-
-              <div className="mt-0.5 truncate text-[10px] font-medium leading-3 text-slate-500">
-
-                {item.title}
-
-              </div>
-
-            </div>
-
-          </div>
-
-          {/* =====================================
-              NAVIGATION ARROW
-          ====================================== */}
-
-          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#eaf2ff] text-brand-600 transition duration-200 group-hover:bg-brand-600 group-hover:text-white">
-
-            <ChevronRight
-              size={13}
-              strokeWidth={2}
-              aria-hidden="true"
-              className="transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transform-none"
+            <img
+              src={`https://flagcdn.com/w80/${item.flag}.png`}
+              alt=""
+              width={40}
+              height={40}
+              loading="lazy"
+              decoding="async"
+              className="
+                block
+                h-full
+                w-full
+                object-cover
+                object-center
+              "
             />
 
           </span>
 
+          {/* REGULATORY CODE AND TITLE */}
+
+          <div className="min-w-0">
+
+            <div
+              className="
+                flex
+                items-center
+                gap-1.5
+              "
+            >
+
+              <span
+                dir="ltr"
+                className="
+                  text-[15px]
+                  font-black
+                  leading-5
+                  tracking-tight
+                  text-[#10233f]
+                  transition-colors
+                  duration-200
+                  group-hover:text-[#194b92]
+                "
+              >
+
+                {item.code}
+
+              </span>
+
+            </div>
+
+            <p
+              className="
+                mt-0.5
+                text-[11px]
+                font-medium
+                leading-4
+                text-slate-500
+                transition-colors
+                duration-200
+                group-hover:text-slate-700
+              "
+            >
+
+              {item.title}
+
+            </p>
+
+          </div>
+
         </div>
 
-        {/* =====================================
-            BLUE ACCENT LINE
-        ====================================== */}
+        {/* ===============================================
+            REGULATORY LINK ARROW
+        ================================================ */}
 
-        <div
-          aria-hidden="true"
-          className="mt-1 h-[2px] w-full overflow-hidden rounded-full bg-[#e1eaf7]"
+        <span
+          className="
+            flex
+            h-[28px]
+            w-[28px]
+            shrink-0
+            items-center
+            justify-center
+            rounded-full
+            border
+            border-transparent
+            bg-[#edf3fc]
+            text-[#194b92]
+            transition-all
+            duration-200
+            group-hover:border-[#194b92]
+            group-hover:bg-[#194b92]
+            group-hover:text-white
+          "
         >
 
-          <div className="h-full w-full rounded-full bg-brand-500/50 transition-colors duration-300 group-hover:bg-brand-600" />
+          <ChevronRight
+            size={15}
+            strokeWidth={2}
+            aria-hidden="true"
+            className="
+              transition-transform
+              duration-200
+              group-hover:translate-x-0.5
+            "
+          />
 
-        </div>
+        </span>
 
       </Link>
 
@@ -779,24 +927,48 @@ export default function HomeTradingToolsEn() {
 
   </div>
 
-  {/* ===============================================
-      PREMIUM FOOTER BUTTON
-  ================================================ */}
+  {/* =====================================================
+      VIEW ALL REGULATORY AUTHORITIES
+  ====================================================== */}
 
-  <div className="shrink-0 px-3 pb-2.5 pt-2">
+  <div className="shrink-0 px-3 pb-3 pt-2">
 
     <Link
       href="/en/licenses"
-      className="group flex min-h-[38px] w-full items-center justify-center gap-2 rounded-[12px] bg-gradient-to-r from-brand-500 to-brand-600 px-3 text-[11px] font-extrabold text-white shadow-[0_8px_20px_rgba(37,99,235,0.20)] transition duration-300 hover:-translate-y-0.5 hover:brightness-110 motion-reduce:transform-none"
+      className="
+        group
+        flex
+        min-h-[46px]
+        w-full
+        items-center
+        justify-center
+        gap-2.5
+        rounded-[13px]
+        bg-[linear-gradient(110deg,#194b92_0%,#1d56aa_55%,#245fbc_100%)]
+        px-3
+        py-3
+        text-[13px]
+        font-black
+        text-white
+        shadow-[0_5px_14px_rgba(25,75,146,0.16)]
+        transition
+        duration-300
+        hover:brightness-110
+      "
     >
 
       View All Regulatory Authorities
 
       <ArrowRight
-        size={14}
+        size={17}
         strokeWidth={2}
         aria-hidden="true"
-        className="transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transform-none"
+        className="
+          shrink-0
+          transition-transform
+          duration-200
+          group-hover:translate-x-1
+        "
       />
 
     </Link>

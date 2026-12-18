@@ -694,29 +694,103 @@ export default function MarketHoursSidebarEn() {
       ? formatVisitorTime(now, timezone)
       : "";
 
-  const utcOffset =
+    const utcOffset =
     now && timezone
       ? getUTCOffset(now, timezone)
       : "";
 
+  /* =========================================================
+     ACTIVE SESSION PROGRESS
+  ========================================================= */
+
+  const activeSession = featuredMarket?.isOpen
+    ? featuredMarket.market.sessions.find(
+        (session) =>
+          featuredMarket.currentMinutes >= session.open &&
+          featuredMarket.currentMinutes < session.close
+      )
+    : undefined;
+
+  const sessionProgress =
+    featuredMarket && activeSession
+      ? Math.min(
+          100,
+          Math.max(
+            0,
+            (
+              (featuredMarket.currentMinutes -
+                activeSession.open) /
+              (activeSession.close - activeSession.open)
+            ) * 100
+          )
+        )
+      : 0;
+
+  /* =========================================================
+     REMAINING MARKETS
+  ========================================================= */
+
+  const remainingMarkets = marketStates
+    .filter(
+      (item) =>
+        item.market.id !== featuredMarket?.market.id
+    )
+    .sort((a, b) => {
+
+      if (a.isOpen !== b.isOpen) {
+        return Number(b.isOpen) - Number(a.isOpen);
+      }
+
+      return a.nextChangeMinutes - b.nextChangeMinutes;
+
+    });
+
+  /* =========================================================
+     MAIN COMPONENT
+  ========================================================= */
+
   return (
+
     <div
       dir="ltr"
       lang="en"
-      className="flex h-full min-w-0 flex-1 flex-col"
+      className="
+        flex
+        h-full
+        min-w-0
+        flex-1
+        flex-col
+      "
     >
 
-      {/* ===============================================
+      {/* =====================================================
           EXTERNAL SECTION HEADER
-      ================================================ */}
+      ====================================================== */}
 
       <div className="mb-4 flex min-h-[44px] shrink-0 items-center">
 
-        <h2 className="min-w-0 text-[24px] font-black leading-8 tracking-tight text-[#10233f]">
+        <h2
+          className="
+            min-w-0
+            text-[24px]
+            font-black
+            leading-8
+            tracking-tight
+            text-[#10233f]
+          "
+        >
 
           <Link
             href="/en/tools/market-hours"
-            className="group/title inline-flex items-center gap-2 transition duration-200 hover:text-brand-600"
+            className="
+              group/title
+              inline-flex
+              items-center
+              gap-2
+              transition
+              duration-200
+              hover:text-brand-600
+            "
           >
 
             Market Status
@@ -731,9 +805,16 @@ export default function MarketHoursSidebarEn() {
               strokeLinecap="round"
               strokeLinejoin="round"
               aria-hidden="true"
-              className="shrink-0 transition-transform duration-200 group-hover/title:translate-x-1"
+              className="
+                shrink-0
+                transition-transform
+                duration-200
+                group-hover/title:translate-x-1
+              "
             >
+
               <path d="m9 18 6-6-6-6" />
+
             </svg>
 
           </Link>
@@ -742,157 +823,234 @@ export default function MarketHoursSidebarEn() {
 
       </div>
 
-      {/* ===============================================
-          PREMIUM MARKET SIDEBAR
-      ================================================ */}
+      {/* =====================================================
+          MARKET HOURS SIDEBAR
+      ====================================================== */}
 
-      <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[24px] border border-slate-200 bg-[#f5f8fc] shadow-[0_16px_45px_rgba(15,23,42,0.07)]">
+      <div
+        className="
+          flex
+          min-h-0
+          flex-1
+          flex-col
+          overflow-hidden
+          rounded-[24px]
+          border
+          border-slate-200
+          bg-[#f6f9fc]
+          shadow-[0_16px_45px_rgba(15,23,42,0.065)]
+        "
+      >
 
-        {/* ===========================================
-            INTERNAL SIDEBAR HEADER
-        ============================================ */}
+        {/* =================================================
+            HEADER — MARKET STATUS AND LOCAL TIME
+        ================================================== */}
 
-        <div className="flex shrink-0 flex-col justify-center border-b border-slate-200 bg-[#f5f8fc] px-4 py-3">
+        <div
+          className="
+            flex
+            shrink-0
+            items-center
+            justify-between
+            gap-3
+            border-b
+            border-slate-200
+            px-4
+            py-4
+          "
+        >
 
-          <div className="flex items-center justify-between gap-2">
+          {/* LEFT SIDE — TITLE */}
 
-            <div className="flex min-w-0 items-center gap-2">
+          <div className="min-w-0 flex-1">
+
+            <div className="flex items-center gap-2">
 
               <span
                 aria-hidden="true"
-                className="h-[22px] w-[4px] shrink-0 rounded-full bg-brand-600"
+                className="
+                  h-[19px]
+                  w-[4px]
+                  shrink-0
+                  rounded-full
+                  bg-[#194b92]
+                "
               />
 
-              <span className="text-[16px] font-black leading-6 text-[#10233f]">
+              <h3
+                className="
+                  text-[16px]
+                  font-black
+                  leading-6
+                  text-[#10233f]
+                "
+              >
 
                 Global Markets
 
+              </h3>
+
+            </div>
+
+            <div
+              className="
+                mt-1
+                flex
+                items-center
+                gap-1.5
+                text-[11px]
+                font-medium
+                text-slate-500
+              "
+            >
+
+              <svg
+                width="13"
+                height="13"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                className="shrink-0 text-slate-400"
+              >
+
+                <circle cx="12" cy="12" r="9" />
+
+                <path d="M12 7v5l3 2" />
+
+              </svg>
+
+              <span className="truncate">
+
+                {timezone
+                  ? `${formatTimezoneName(timezone)} time`
+                  : "Your local time"}
+
               </span>
 
             </div>
 
-            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-1 text-[9px] font-black text-emerald-700">
-
-              <span className="relative flex h-1.5 w-1.5">
-
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:animate-none" />
-
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
-
-              </span>
-
-              LIVE
-
-            </span>
-
           </div>
 
-          <p className="mt-1 pl-3 text-[10px] font-medium leading-4 text-slate-500">
+          {/* RIGHT SIDE — VISITOR TIME */}
 
-            Based on your local time
+          <div
+            dir="ltr"
+            className="
+              shrink-0
+              text-right
+            "
+          >
 
-          </p>
+            <div
+              className="
+                whitespace-nowrap
+                text-[19px]
+                font-black
+                leading-6
+                tracking-tight
+                tabular-nums
+                text-[#194b92]
+              "
+            >
+
+              {visitorTime || "--:--"}
+
+            </div>
+
+            <div
+              className="
+                mt-0.5
+                text-[10px]
+                font-semibold
+                text-slate-400
+              "
+            >
+
+              {utcOffset || "UTC"}
+
+            </div>
+
+          </div>
 
         </div>
 
-        {/* ===========================================
-            MAIN SIDEBAR CONTENT
-        ============================================ */}
+        {/* =================================================
+            CONTENT
+        ================================================== */}
 
-        <div className="flex min-h-0 flex-1 flex-col px-3 pb-3 pt-3">
+        <div
+          className="
+            flex
+            min-h-0
+            flex-1
+            flex-col
+            px-3
+            pb-3
+            pt-3
+          "
+        >
 
-          {/* =========================================
-              PREMIUM LOCAL TIME CARD
-          ========================================== */}
+          {!now || !featuredMarket ? (
 
-          <div className="group relative shrink-0 overflow-hidden rounded-[16px] border border-[#d7e6ff] bg-[linear-gradient(145deg,#ffffff_0%,#eaf2ff_100%)] px-3 py-2.5 transition duration-300 hover:border-brand-400 hover:shadow-[0_8px_22px_rgba(37,99,235,0.10)]">
+            /* =============================================
+               LOADING STATE
+            ============================================== */
 
-            {/* TOP BLUE ACCENT */}
+            <div
+              className="
+                flex
+                flex-1
+                animate-pulse
+                flex-col
+                gap-3
+              "
+            >
 
-            <span
-              aria-hidden="true"
-              className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-brand-600 via-blue-400 to-blue-100"
-            />
+              <div
+                className="
+                  h-[150px]
+                  rounded-[18px]
+                  border
+                  border-slate-200
+                  bg-white
+                "
+              />
 
-            <div className="flex items-center justify-between gap-2">
-
-              <div className="flex min-w-0 items-center gap-2.5">
-
-                {/* CLOCK ICON */}
-
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[11px] border border-[#d7e6ff] bg-white text-brand-600 transition duration-300 group-hover:border-brand-400">
-
-                  <svg
-                    width="21"
-                    height="21"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <circle cx="12" cy="12" r="9" />
-                    <path d="M12 7v5l3 2" />
-                  </svg>
-
-                </div>
-
-                <div className="min-w-0">
-
-                  <div className="text-[9px] font-bold text-slate-500">
-
-                    Your Local Time
-
-                  </div>
-
-                  <div className="mt-0.5 truncate text-[12px] font-black text-[#10233f]">
-
-                    {timezone
-                      ? formatTimezoneName(timezone)
-                      : "Detecting..."}
-
-                  </div>
-
-                </div>
-
-              </div>
-
-              <div className="shrink-0 text-right">
-
-                <div className="whitespace-nowrap text-[21px] font-black leading-none tracking-tight tabular-nums text-brand-600">
-
-                  {visitorTime || "--:--"}
-
-                </div>
-
-                <div className="mt-1 text-[9px] font-semibold text-slate-500">
-
-                  {utcOffset || "UTC"}
-
-                </div>
-
-              </div>
-
-            </div>
-
-          </div>
-
-          {/* =========================================
-              LOADING STATE
-          ========================================== */}
-
-          {!now ? (
-
-            <div className="flex flex-1 flex-col gap-2 py-3">
-
-              {[1, 2, 3, 4].map((item) => (
+              {[1, 2, 3].map((item) => (
 
                 <div
                   key={item}
-                  className="min-h-[48px] flex-1 animate-pulse rounded-[12px] bg-slate-200/70 motion-reduce:animate-none"
-                />
+                  className="
+                    flex
+                    min-h-[58px]
+                    flex-1
+                    items-center
+                    justify-between
+                    gap-3
+                  "
+                >
+
+                  <div className="flex items-center gap-3">
+
+                    <div className="h-9 w-9 rounded-full bg-slate-200" />
+
+                    <div className="space-y-2">
+
+                      <div className="h-3 w-20 rounded-full bg-slate-200" />
+
+                      <div className="h-2 w-12 rounded-full bg-slate-200" />
+
+                    </div>
+
+                  </div>
+
+                  <div className="h-4 w-16 rounded-full bg-slate-200" />
+
+                </div>
 
               ))}
 
@@ -902,125 +1060,121 @@ export default function MarketHoursSidebarEn() {
 
             <>
 
-              {/* =====================================
+              {/* ===========================================
                   FEATURED MARKET
-              ====================================== */}
+              ============================================ */}
 
-              {featuredMarket && (
+              <div
+                className="
+                  relative
+                  shrink-0
+                  overflow-hidden
+                  rounded-[18px]
+                  border
+                  border-[#d8e5f7]
+                  bg-[linear-gradient(215deg,#ffffff_0%,#f3f7fe_55%,#e9f1fd_100%)]
+                  px-3.5
+                  pb-3
+                  pt-3.5
+                  shadow-[0_4px_14px_rgba(25,75,146,0.045)]
+                "
+              >
+
+                {/* TOP ACCENT */}
 
                 <div
-                  className={`group relative mt-2.5 shrink-0 overflow-hidden rounded-[16px] border px-3 py-2.5 transition duration-300 hover:shadow-[0_8px_20px_rgba(37,99,235,0.08)] ${
-                    featuredMarket.isOpen
-                      ? "border-emerald-200 bg-[linear-gradient(145deg,#ffffff_0%,#edf9f3_100%)]"
-                      : "border-[#d7e6ff] bg-white hover:border-brand-400"
-                  }`}
+                  aria-hidden="true"
+                  className="
+                    absolute
+                    inset-x-0
+                    top-0
+                    h-[3px]
+                    bg-gradient-to-r
+                    from-[#194b92]
+                    via-[#6799e5]
+                    to-[#c6daf7]
+                  "
+                />
+
+                {/* MARKET IDENTITY */}
+
+                <div
+                  className="
+                    flex
+                    items-center
+                    justify-between
+                    gap-2
+                  "
                 >
 
-                  {/* TOP ACCENT */}
+                  <div className="flex min-w-0 items-center gap-2.5">
 
-                  <span
-                    aria-hidden="true"
-                    className={`absolute inset-x-0 top-0 h-[3px] ${
-                      featuredMarket.isOpen
-                        ? "bg-gradient-to-r from-emerald-500 to-emerald-200"
-                        : "bg-gradient-to-r from-brand-600 to-blue-200"
-                    }`}
-                  />
+                    {/* COUNTRY FLAG */}
 
-                  <div className="mb-2 flex items-center justify-between gap-2">
-
-                    <span className="text-[9px] font-black uppercase tracking-wide text-brand-600">
-
-                      {featuredMarket.isOpen
-                        ? "Featured Market"
-                        : "Next to Open"}
-
-                    </span>
-
-                    <span
-                      className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-1 text-[9px] font-black ${
-                        featuredMarket.isOpen
-                          ? "bg-emerald-100 text-emerald-700"
-                          : "bg-slate-100 text-slate-500"
-                      }`}
+                    <div
+                      className="
+                        flex
+                        h-[40px]
+                        w-[40px]
+                        shrink-0
+                        items-center
+                        justify-center
+                        overflow-hidden
+                        rounded-full
+                        bg-white
+                        ring-2
+                        ring-white
+                        shadow-[0_2px_7px_rgba(15,23,42,0.12)]
+                      "
                     >
 
-                      <span
-                        className={`h-1.5 w-1.5 rounded-full ${
-                          featuredMarket.isOpen
-                            ? "animate-pulse bg-emerald-500 motion-reduce:animate-none"
-                            : "bg-slate-400"
-                        }`}
+                      <FlagIcon
+                        country={
+                          featuredMarket.market.code as
+                            | "US"
+                            | "GB"
+                            | "JP"
+                            | "AU"
+                        }
+                        className="
+                          h-[40px]
+                          w-[60px]
+                          max-w-none
+                          shrink-0
+                        "
                       />
 
-                      {featuredMarket.isOpen
-                        ? "Open Now"
-                        : "Closed"}
-
-                    </span>
-
-                  </div>
-
-                  {/* FEATURED FLAG + COUNTDOWN */}
-
-                  <div className="flex items-center justify-between gap-2">
-
-                    <div className="flex min-w-0 items-center gap-2.5">
-
-                      <div className="flex h-[38px] w-[38px] shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-white bg-slate-100 shadow-sm ring-1 ring-slate-200">
-
-                        <FlagIcon
-                          country={
-                            featuredMarket.market.code as
-                              | "US"
-                              | "GB"
-                              | "JP"
-                              | "AU"
-                          }
-                          className="h-full w-full scale-[1.45] transition-transform duration-300 group-hover:scale-[1.55]"
-                        />
-
-                      </div>
-
-                      <div className="min-w-0">
-
-                        <div className="truncate text-[12px] font-black leading-tight text-[#10233f]">
-
-                          {featuredMarket.market.name}
-
-                        </div>
-
-                        <div className="mt-1 truncate text-[9px] font-medium text-slate-500">
-
-                          {featuredMarket.market.shortName}
-
-                        </div>
-
-                      </div>
-
                     </div>
 
-                    <div className="shrink-0 border-l border-[#d7e6ff] pl-2 text-right">
+                    {/* MARKET NAME */}
+
+                    <div className="min-w-0">
 
                       <div
-                        className={`whitespace-nowrap text-[19px] font-black leading-none tracking-tight tabular-nums ${
-                          featuredMarket.isOpen
-                            ? "text-emerald-700"
-                            : "text-brand-600"
-                        }`}
+                        className="
+                          text-[14px]
+                          font-black
+                          leading-5
+                          text-[#10233f]
+                        "
                       >
 
-                        {formatCountdown(
-                          featuredMarket.nextChangeMinutes
-                        )}
+                        {featuredMarket.market.name}
 
                       </div>
 
-                      <div className="mt-1 text-[9px] font-semibold text-slate-500">
+                      <div
+                        className="
+                          mt-0.5
+                          text-left
+                          text-[10px]
+                          font-medium
+                          leading-4
+                          text-slate-500
+                        "
+                      >
 
-                        {featuredMarket.nextChangeType === "close"
-                          ? "Closes in"
-                          : "Opens in"}
+                        {featuredMarket.market.shortName}
 
                       </div>
 
@@ -1028,209 +1182,475 @@ export default function MarketHoursSidebarEn() {
 
                   </div>
 
-                  {/* DECORATIVE BLUE / GREEN LINE */}
+                  {/* MARKET STATUS */}
+
+                  <span
+                    className={`
+                      inline-flex
+                      shrink-0
+                      items-center
+                      gap-1.5
+                      rounded-full
+                      border
+                      px-2
+                      py-1
+                      text-[10px]
+                      font-bold
+                      leading-4
+
+                      ${
+                        featuredMarket.isOpen
+                          ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                          : "border-slate-200 bg-white text-slate-600"
+                      }
+                    `}
+                  >
+
+                    <span
+                      className={`
+                        h-1.5
+                        w-1.5
+                        rounded-full
+
+                        ${
+                          featuredMarket.isOpen
+                            ? "bg-emerald-500"
+                            : "bg-slate-400"
+                        }
+                      `}
+                    />
+
+                    {featuredMarket.isOpen
+                      ? "Open Now"
+                      : "Closed"}
+
+                  </span>
+
+                </div>
+
+                {/* =========================================
+                    MAIN COUNTDOWN
+                ========================================= */}
+
+                <div
+                  className="
+                    mt-3
+                    flex
+                    min-h-[45px]
+                    items-center
+                    justify-between
+                    gap-2
+                    border-t
+                    border-[#dce7f6]
+                    pt-2.5
+                  "
+                >
+
+                  <span
+                    className="
+                      shrink-0
+                      text-[11px]
+                      font-semibold
+                      text-slate-500
+                    "
+                  >
+
+                    {featuredMarket.isOpen
+                      ? "Closes in"
+                      : "Opens in"}
+
+                  </span>
+
+                  <span
+                    className="
+                      text-right
+                      text-[18px]
+                      font-black
+                      leading-6
+                      tabular-nums
+                      text-[#194b92]
+                    "
+                  >
+
+                    {formatCountdown(
+                      featuredMarket.nextChangeMinutes
+                    )}
+
+                  </span>
+
+                </div>
+
+                {/* =========================================
+                    SESSION PROGRESS
+                ========================================= */}
+
+                {featuredMarket.isOpen && activeSession ? (
 
                   <div
-                    aria-hidden="true"
-                    className="mt-3 h-[3px] w-full overflow-hidden rounded-full bg-[#e1eaf7]"
+                    className="
+                      mt-2.5
+                      h-[5px]
+                      overflow-hidden
+                      rounded-full
+                      bg-[#dce7f7]
+                    "
+                    role="progressbar"
+                    aria-label="Trading session progress"
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={Math.round(sessionProgress)}
                   >
 
                     <div
-                      className={`h-full w-full rounded-full transition-colors duration-300 ${
-                        featuredMarket.isOpen
-                          ? "bg-emerald-500"
-                          : "bg-brand-600"
-                      }`}
+                      className="
+                        h-full
+                        rounded-full
+                        bg-gradient-to-r
+                        from-[#194b92]
+                        to-[#6198e8]
+                        transition-all
+                        duration-700
+                      "
+                      style={{
+                        width: `${sessionProgress}%`,
+                      }}
                     />
 
                   </div>
 
-                </div>
+                ) : (
 
-              )}
+                  <div
+                    className="
+                      mt-2.5
+                      text-[10px]
+                      font-semibold
+                      text-[#5277aa]
+                    "
+                  >
 
-              {/* =====================================
-                  MARKET LIST HEADER
-              ====================================== */}
+                    Next market to open
 
-              <div className="mt-2.5 flex shrink-0 items-center justify-between gap-2 border-b border-slate-200 px-1 pb-1.5">
+                  </div>
 
-                <span className="text-[11px] font-black text-[#10233f]">
+                )}
+
+              </div>
+
+              {/* ===========================================
+                  REMAINING MARKETS HEADER
+              ============================================ */}
+
+              <div
+                className="
+                  mt-4
+                  flex
+                  shrink-0
+                  items-center
+                  justify-between
+                  gap-2
+                  px-1
+                  pb-1.5
+                "
+              >
+
+                <span
+                  className="
+                    text-[13px]
+                    font-black
+                    text-[#10233f]
+                  "
+                >
 
                   Trading Sessions
 
                 </span>
 
-                <span className="text-[9px] font-semibold text-slate-500">
+                <span
+                  className="
+                    text-[10px]
+                    font-medium
+                    text-slate-400
+                  "
+                >
 
-                  Market Status
+                  Time Remaining
 
                 </span>
 
               </div>
 
-              {/* =====================================
-                  MARKET ROWS — PREMIUM STYLE
-              ====================================== */}
+              {/* ===========================================
+                  CLEAN MARKET LIST
+              ============================================ */}
 
-              <div className="flex min-h-0 flex-1 flex-col divide-y divide-slate-200">
+              <div
+                className="
+                  flex
+                  min-h-0
+                  flex-1
+                  flex-col
+                  divide-y
+                  divide-slate-200/90
+                "
+              >
 
-                {marketStates
-                  .filter(
-                    (item) =>
-                      item.market.id !==
-                      featuredMarket?.market.id
-                  )
-                  .map((item) => (
+                {remainingMarkets.map((item) => (
+
+                  <div
+                    key={item.market.id}
+                    className="
+                      flex
+                      min-h-[61px]
+                      flex-1
+                      items-center
+                      justify-between
+                      gap-2
+                      px-1
+                      py-2
+                    "
+                  >
+
+                    {/* =====================================
+                        MARKET FLAG AND NAME
+                    ====================================== */}
 
                     <div
-                      key={item.market.id}
-                      className="group flex min-h-[59px] flex-1 flex-col justify-center rounded-[8px] px-1 py-1.5 transition-colors duration-200 hover:bg-[#eaf2ff]"
+                      className="
+                        flex
+                        min-w-0
+                        items-center
+                        gap-2.5
+                      "
                     >
 
-                      <div className="grid min-w-0 grid-cols-[34px_minmax(0,1fr)_78px] items-center gap-2">
+                      {/* FLAG */}
 
-                        {/* MARKET FLAG */}
+                      <div
+                        className="
+                          flex
+                          h-[34px]
+                          w-[34px]
+                          shrink-0
+                          items-center
+                          justify-center
+                          overflow-hidden
+                          rounded-full
+                          bg-white
+                          ring-2
+                          ring-white
+                          shadow-[0_2px_6px_rgba(15,23,42,0.10)]
+                        "
+                      >
 
-                        <div className="flex h-[33px] w-[33px] shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-white bg-slate-100 shadow-sm ring-1 ring-slate-200 transition duration-300 group-hover:ring-brand-400">
-
-                          <FlagIcon
-                            country={
-                              item.market.code as
-                                | "US"
-                                | "GB"
-                                | "JP"
-                                | "AU"
-                            }
-                            className="h-full w-full scale-[1.42] transition-transform duration-300 group-hover:scale-[1.52]"
-                          />
-
-                        </div>
-
-                        {/* MARKET NAME */}
-
-                        <div className="min-w-0">
-
-                          <div className="truncate text-[12px] font-black text-[#10233f] transition-colors duration-200 group-hover:text-brand-600">
-
-                            {item.market.name}
-
-                          </div>
-
-                          <div className="mt-0.5 flex items-center gap-1.5">
-
-                            <span
-                              className={`h-1.5 w-1.5 shrink-0 rounded-full ${
-                                item.isOpen
-                                  ? "animate-pulse bg-emerald-500 motion-reduce:animate-none"
-                                  : "bg-slate-400"
-                              }`}
-                            />
-
-                            <span
-                              className={`text-[9px] font-bold ${
-                                item.isOpen
-                                  ? "text-emerald-600"
-                                  : "text-slate-500"
-                              }`}
-                            >
-
-                              {item.isOpen
-                                ? "Open"
-                                : "Closed"}
-
-                            </span>
-
-                          </div>
-
-                        </div>
-
-                        {/* MARKET COUNTDOWN */}
-
-                        <div className="min-w-0 text-right">
-
-                          <div
-                            className={`whitespace-nowrap text-[15px] font-black leading-none tracking-tight tabular-nums ${
-                              item.isOpen
-                                ? "text-emerald-700"
-                                : "text-brand-600"
-                            }`}
-                          >
-
-                            {formatCountdown(
-                              item.nextChangeMinutes
-                            )}
-
-                          </div>
-
-                          <div className="mt-1 text-[9px] font-semibold text-slate-500">
-
-                            {item.nextChangeType === "close"
-                              ? "Closes in"
-                              : "Opens in"}
-
-                          </div>
-
-                        </div>
+                        <FlagIcon
+                          country={
+                            item.market.code as
+                              | "US"
+                              | "GB"
+                              | "JP"
+                              | "AU"
+                          }
+                          className="
+                            h-[34px]
+                            w-[51px]
+                            max-w-none
+                            shrink-0
+                          "
+                        />
 
                       </div>
 
-                      {/* BLUE ACCENT LINE */}
+                      {/* MARKET INFORMATION */}
 
-                      <div
-                        aria-hidden="true"
-                        className="relative mt-2 h-[3px] w-full overflow-hidden rounded-full bg-[#e1eaf7]"
-                      >
+                      <div className="min-w-0">
 
                         <div
-                          className={`h-full w-full rounded-full transition-colors duration-300 ${
-                            item.isOpen
-                              ? "bg-emerald-500/70 group-hover:bg-emerald-600"
-                              : "bg-brand-500/50 group-hover:bg-brand-600"
-                          }`}
-                        />
+                          className="
+                            text-[13px]
+                            font-bold
+                            leading-5
+                            text-[#10233f]
+                          "
+                        >
+
+                          {item.market.name}
+
+                        </div>
+
+                        <div
+                          className={`
+                            mt-0.5
+                            flex
+                            items-center
+                            gap-1.5
+                            text-[11px]
+                            font-medium
+                            leading-4
+
+                            ${
+                              item.isOpen
+                                ? "text-emerald-700"
+                                : "text-slate-500"
+                            }
+                          `}
+                        >
+
+                          <span
+                            aria-hidden="true"
+                            className={`
+                              h-1.5
+                              w-1.5
+                              shrink-0
+                              rounded-full
+
+                              ${
+                                item.isOpen
+                                  ? "bg-emerald-500"
+                                  : "bg-slate-400"
+                              }
+                            `}
+                          />
+
+                          {item.isOpen
+                            ? "Open"
+                            : "Closed"}
+
+                        </div>
 
                       </div>
 
                     </div>
 
-                  ))}
+                    {/* =====================================
+                        MARKET COUNTDOWN
+                    ====================================== */}
+
+                    <div
+                      className="
+                        shrink-0
+                        text-right
+                      "
+                      aria-label={`${
+                        item.isOpen
+                          ? "Closes in"
+                          : "Opens in"
+                      } ${formatCountdown(
+                        item.nextChangeMinutes
+                      )}`}
+                    >
+
+                      <div
+                        className="
+                          whitespace-nowrap
+                          text-[15px]
+                          font-black
+                          leading-5
+                          tabular-nums
+                          text-[#194b92]
+                        "
+                      >
+
+                        {formatCountdown(
+                          item.nextChangeMinutes
+                        )}
+
+                      </div>
+
+                      <div
+                        className="
+                          mt-0.5
+                          text-[10px]
+                          font-medium
+                          leading-4
+                          text-slate-400
+                        "
+                      >
+
+                        {item.nextChangeType === "close"
+                          ? "Until close"
+                          : "Until open"}
+
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                ))}
 
               </div>
-
-              
-
-              {/* =====================================
-                  PREMIUM FOOTER BUTTON
-              ====================================== */}
-
-              <Link
-                href="/en/tools/market-hours"
-                className="group mt-2.5 flex min-h-[48px] w-full shrink-0 items-center justify-center gap-2 rounded-[16px] bg-gradient-to-r from-brand-500 to-brand-600 px-3 text-[12px] font-extrabold text-white shadow-[0_14px_28px_rgba(37,99,235,0.24)] transition duration-300 hover:-translate-y-0.5 hover:brightness-110 motion-reduce:transform-none"
-              >
-
-                View All Market Hours
-
-                <span
-                  aria-hidden="true"
-                  className="text-[15px] transition-transform duration-200 group-hover:translate-x-1"
-                >
-
-                  →
-
-                </span>
-
-              </Link>
 
             </>
 
           )}
+
+          {/* ===============================================
+              VIEW ALL MARKET HOURS BUTTON
+          ================================================ */}
+
+          <div className="mt-3 shrink-0">
+
+            <Link
+              href="/en/tools/market-hours"
+              className="
+                group
+                flex
+                min-h-[48px]
+                w-full
+                items-center
+                justify-center
+                gap-2.5
+                rounded-[13px]
+                bg-[linear-gradient(110deg,#194b92_0%,#1d56aa_55%,#245fbc_100%)]
+                px-3
+                py-3
+                text-[13px]
+                font-black
+                text-white
+                shadow-[0_5px_14px_rgba(25,75,146,0.16)]
+                transition
+                duration-300
+                hover:brightness-110
+              "
+            >
+
+              View All Market Hours
+
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                className="
+                  shrink-0
+                  transition-transform
+                  duration-200
+                  group-hover:translate-x-1
+                "
+              >
+
+                <path d="M5 12h14" />
+
+                <path d="m12 5 7 7-7 7" />
+
+              </svg>
+
+            </Link>
+
+          </div>
 
         </div>
 
       </div>
 
     </div>
+
   );
 
 }
