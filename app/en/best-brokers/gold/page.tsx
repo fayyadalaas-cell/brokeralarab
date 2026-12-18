@@ -127,6 +127,51 @@ async function getTopGoldBrokers(): Promise<Broker[]> {
   return (data || []) as Broker[];
 }
 
+type FeaturedGoldPartner = {
+  id: number;
+  name: string;
+  slug: string;
+  logo: string | null;
+  min_deposit: number | null;
+  platforms: string | null;
+  real_account_url: string | null;
+};
+
+async function getFeaturedGoldPartner(): Promise<FeaturedGoldPartner | null> {
+  const campaignEnd = Date.parse(
+    "2027-03-18T00:00:00-04:00"
+  );
+
+  if (Date.now() >= campaignEnd) {
+    return null;
+  }
+
+  const supabase = await createClient();
+
+  const { data, error } = await supabase
+    .from("brokers")
+    .select(`
+      id,
+      name,
+      slug,
+      logo,
+      min_deposit,
+      platforms,
+      real_account_url
+    `)
+    .eq("id", 36)
+    .eq("slug", "pu-prime")
+    .eq("publication_status", "published")
+    .eq("is_full_review", true)
+    .maybeSingle();
+
+  if (error || !data) {
+    return null;
+  }
+
+  return data as FeaturedGoldPartner;
+}
+
 function formatDeposit(value: number | null) {
   if (value === null || Number.isNaN(value))
     return "Not specified";
@@ -458,7 +503,10 @@ const faqItems = [
 ];
 
 export default async function BestGoldBrokersPage() {
-  const brokers = await getTopGoldBrokers();
+  const [brokers, goldPartner] = await Promise.all([
+    getTopGoldBrokers(),
+    getFeaturedGoldPartner(),
+  ]);
   const featured = brokers.slice(0, 3);
 
   const breadcrumbSchema = {
@@ -673,6 +721,201 @@ const collectionPageSchema = {
         </div>
       </section>
 
+{/* =========================================================
+    FEATURED GOLD TRADING PARTNER — DESKTOP
+========================================================= */}
+
+{goldPartner && (
+  <section
+    id="featured-gold-partner"
+    dir="ltr"
+    className="mx-auto hidden max-w-[1520px] px-4 pb-6 md:block md:px-6 lg:px-8"
+  >
+
+    <div className="relative isolate overflow-hidden rounded-[24px] border border-[#25466f] bg-[linear-gradient(235deg,#081b32_0%,#102c4c_55%,#194b78_100%)] shadow-[0_12px_35px_rgba(15,35,65,0.13)]">
+
+      {/* GOLD ACCENT */}
+
+      <div className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-amber-300 via-amber-500 to-amber-200" />
+
+      {/* BACKGROUND */}
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+      >
+        <div className="absolute -left-24 -top-40 h-[340px] w-[340px] rounded-full bg-blue-500/15 blur-[80px]" />
+
+        <div className="absolute -bottom-36 right-16 h-[280px] w-[280px] rounded-full bg-amber-400/10 blur-[80px]" />
+
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:45px_45px]" />
+      </div>
+
+      {/* HEADER */}
+
+      <div className="flex items-center justify-between border-b border-white/10 px-5 py-3 lg:px-6">
+
+        <div className="flex items-center gap-2.5">
+
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-amber-300/25 bg-amber-400/10 text-[18px] text-amber-300">
+            ★
+          </span>
+
+          <h2 className="text-[17px] font-black text-amber-200 lg:text-[20px]">
+            Featured Gold Trading Partner
+          </h2>
+
+        </div>
+
+        <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-semibold text-slate-300">
+          Sponsored
+        </span>
+
+      </div>
+
+      {/* MAIN CONTENT */}
+
+      <div className="grid grid-cols-[115px_minmax(0,1fr)_160px] items-center gap-4 p-5 lg:grid-cols-[175px_minmax(0,1fr)_250px] lg:gap-7 lg:p-7">
+
+        {/* LOGO */}
+
+        <div className="flex h-[85px] items-center justify-center overflow-hidden rounded-[14px] bg-white p-2 lg:h-[120px] lg:p-3">
+
+          {goldPartner.logo ? (
+
+            <Image
+              src={goldPartner.logo}
+              alt={`${goldPartner.name} logo`}
+              width={170}
+              height={100}
+              className="h-full w-full scale-[1.20] object-contain"
+            />
+
+          ) : (
+
+            <span className="text-lg font-black text-slate-950">
+              {goldPartner.name}
+            </span>
+
+          )}
+
+        </div>
+
+        {/* INFORMATION */}
+
+        <div className="min-w-0">
+
+          <h3 className="text-[25px] font-black tracking-tight text-white lg:text-[32px]">
+            {goldPartner.name}
+          </h3>
+
+          <p className="mt-2 text-[13px] font-medium leading-6 text-slate-200 lg:text-[15px] lg:leading-7">
+
+            Explore PU Prime's trading accounts,
+            platforms and conditions for gold and
+            other financial markets. Trading conditions
+            vary by account type and applicable
+            regulatory entity.
+
+          </p>
+
+          {/* TRADING FACTS */}
+
+          <div className="mt-4 grid grid-cols-3 gap-2">
+
+            <div className="rounded-xl border border-white/10 bg-white/[0.06] px-2 py-2.5 text-center">
+
+              <span className="block text-[10px] text-blue-200">
+                Minimum Deposit
+              </span>
+
+              <strong className="mt-1 block text-[14px] text-white">
+                {formatDeposit(goldPartner.min_deposit)}
+              </strong>
+
+            </div>
+
+            <div className="rounded-xl border border-white/10 bg-white/[0.06] px-2 py-2.5 text-center">
+
+              <span className="block text-[10px] text-blue-200">
+                Platforms
+              </span>
+
+              <strong className="mt-1 block text-[13px] text-white">
+                {goldPartner.platforms
+                  ?.split("|")
+                  .map((platform) => platform.trim())
+                  .filter(Boolean)
+                  .slice(0, 2)
+                  .join(" • ") || "—"}
+              </strong>
+
+            </div>
+
+            <div className="rounded-xl border border-white/10 bg-white/[0.06] px-2 py-2.5 text-center">
+
+              <span className="block text-[10px] text-blue-200">
+                Account Types
+              </span>
+
+              <strong className="mt-1 block text-[12px] text-white lg:text-[13px]">
+                Multiple Account Types
+              </strong>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        {/* BUTTONS */}
+
+        <div className="grid grid-cols-1 gap-2.5">
+
+          <a
+            href={
+              goldPartner.real_account_url ||
+              "https://www.puprime.com/"
+            }
+            target="_blank"
+            rel="sponsored nofollow noopener noreferrer"
+            className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-400 to-amber-300 px-3 text-[13px] font-black text-[#17283e] transition hover:brightness-110"
+          >
+            Open Account →
+          </a>
+
+          <a
+            href="https://www.puprime.com/"
+            target="_blank"
+            rel="sponsored nofollow noopener noreferrer"
+            className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/[0.07] px-3 text-[13px] font-bold text-white transition hover:bg-white/10"
+          >
+            Visit Broker ↗
+          </a>
+
+        </div>
+
+      </div>
+
+      {/* DISCLOSURE */}
+
+      <div className="border-t border-white/10 px-4 py-2.5 text-center text-[11px] leading-5 text-slate-300">
+
+        Sponsored placement independent of our editorial
+        rankings. CFD trading involves the risk of
+        losing your capital.
+
+      </div>
+
+    </div>
+
+  </section>
+)}
+
+{/* END FEATURED GOLD TRADING PARTNER — DESKTOP */}
+
+{/* END FEATURED GOLD TRADING PARTNER */}
+
       {/* TOP 3 */}
       {featured.length > 0 && (
         <section className="hidden md:block mx-auto max-w-[1520px] px-4 pb-6 md:px-6 lg:px-8">
@@ -804,6 +1047,121 @@ const collectionPageSchema = {
           </div>
 
           <div className="px-4 py-6 md:px-6">
+            {/* =========================================================
+    FEATURED GOLD PARTNER — COMPACT MOBILE STRIP
+========================================================= */}
+
+{goldPartner && (
+  <div
+    dir="ltr"
+    className="relative mb-4 overflow-hidden rounded-[12px] border border-[#25466f] bg-gradient-to-r from-[#102b49] to-[#153d66] p-2.5 md:hidden"
+  >
+
+    {/* GOLD ACCENT */}
+
+    <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-amber-300 to-amber-500" />
+
+    {/* LOGO + COMPANY */}
+
+    <div className="flex min-w-0 items-center gap-2.5">
+
+      {/* LOGO */}
+
+      <div className="flex h-[44px] w-[65px] shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white p-1">
+
+        {goldPartner.logo ? (
+
+          <Image
+            src={goldPartner.logo}
+            alt={`${goldPartner.name} logo`}
+            width={65}
+            height={44}
+            className="h-full w-full scale-[1.20] object-contain"
+          />
+
+        ) : (
+
+          <span className="text-[10px] font-bold text-slate-950">
+            PU Prime
+          </span>
+
+        )}
+
+      </div>
+
+      {/* TEXT */}
+
+      <div className="min-w-0 flex-1">
+
+        <div className="flex items-center justify-between gap-1">
+
+          <span className="truncate text-[9px] font-bold leading-4 text-amber-300">
+            ★ Featured Gold Partner
+          </span>
+
+          <span className="shrink-0 text-[8px] leading-4 text-slate-300">
+            Sponsored
+          </span>
+
+        </div>
+
+        <div className="text-[15px] font-black leading-5 text-white">
+          {goldPartner.name}
+        </div>
+
+        <div className="mt-0.5 text-[10px] leading-4 text-blue-100">
+
+          Min. Deposit:{" "}
+          {formatDeposit(goldPartner.min_deposit)}
+          {" · "}
+          {goldPartner.platforms
+            ?.split("|")
+            .map((platform) => platform.trim())
+            .filter(Boolean)
+            .slice(0, 2)
+            .join(" / ") || "—"}
+
+        </div>
+
+      </div>
+
+    </div>
+
+    {/* COMPACT BUTTONS */}
+
+    <div className="mt-2 grid grid-cols-2 gap-2">
+
+      <a
+        href={
+          goldPartner.real_account_url ||
+          "https://www.puprime.com/"
+        }
+        target="_blank"
+        rel="sponsored nofollow noopener noreferrer"
+        className="flex min-h-[34px] items-center justify-center rounded-lg bg-amber-400 px-2 text-[11px] font-extrabold text-[#17283e]"
+      >
+        Open Account →
+      </a>
+
+      <a
+        href="https://www.puprime.com/"
+        target="_blank"
+        rel="sponsored nofollow noopener noreferrer"
+        className="flex min-h-[34px] items-center justify-center rounded-lg border border-white/20 bg-white/5 px-2 text-[11px] font-bold text-white"
+      >
+        Visit Broker ↗
+      </a>
+
+    </div>
+
+    <p className="mt-1.5 text-center text-[9px] leading-3.5 text-slate-300">
+      Sponsored placement. CFD trading involves risk of loss.
+    </p>
+
+  </div>
+)}
+
+{/* END FEATURED GOLD PARTNER — MOBILE */}
             {brokers.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-6 py-12 text-center text-slate-500">
                 No broker data is currently available.

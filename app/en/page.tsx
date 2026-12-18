@@ -288,23 +288,38 @@ export default async function HomePage() {
   ====================================================== */
 
   const sidebarBrokers = brokers
+  .filter(
+    (broker) =>
+      broker.is_full_review === true &&
+      broker.logo &&
+      broker.slug &&
+      broker.name &&
+      broker.slug.toLowerCase() !== "xm"
+  )
+  .sort(
+    (a, b) =>
+      Number(b.rating || 0) - Number(a.rating || 0)
+  )
+  .slice(0, 6);
 
-    .filter(
-      (broker) =>
-        broker.is_full_review === true &&
-        broker.logo &&
-        broker.slug &&
-        broker.name &&
-        broker.slug.toLowerCase() !== "xm"
-    )
+const puPrimeSidebar = brokers.find(
+  (broker) =>
+    broker.id === 36 &&
+    broker.is_full_review === true &&
+    broker.logo
+);
 
-    .sort(
-      (a, b) =>
-        Number(b.rating || 0) -
-        Number(a.rating || 0)
-    )
+const fxProSidebarIndex = sidebarBrokers.findIndex(
+  (broker) => broker.slug === "fxpro"
+);
 
-    .slice(0, 6);
+if (
+  puPrimeSidebar &&
+  fxProSidebarIndex !== -1 &&
+  !sidebarBrokers.some((broker) => broker.id === 36)
+) {
+  sidebarBrokers[fxProSidebarIndex] = puPrimeSidebar;
+}
 
   /* =====================================================
      HOME — ALL FULL REVIEW BROKER COMPARISONS
@@ -575,7 +590,7 @@ return (
         ====================================================== */
 
         const heroBrokerIds = [
-          1, 2, 18, 14, 25, 11,
+          1, 2, 18, 14, 36, 11,
         ];
 
         const allHeroBrokers = heroBrokerIds
@@ -1433,7 +1448,11 @@ return (
                 className="text-center text-[11px] font-bold tabular-nums text-slate-400 transition-colors group-hover:text-brand-600"
               >
 
-                {String(index + 2).padStart(2, "0")}
+                {broker.slug === "pu-prime" ? (
+  <span className="text-[8px]">Ad</span>
+) : (
+  String(index + 2).padStart(2, "0")
+)}
 
               </span>
 

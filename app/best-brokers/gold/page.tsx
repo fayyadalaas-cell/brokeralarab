@@ -92,6 +92,51 @@ async function getTopGoldBrokers(): Promise<Broker[]> {
   return (data || []) as Broker[];
 }
 
+type FeaturedGoldPartner = {
+  id: number;
+  name: string;
+  slug: string;
+  logo: string | null;
+  min_deposit: number | null;
+  platforms: string | null;
+  real_account_url: string | null;
+};
+
+async function getFeaturedGoldPartner(): Promise<FeaturedGoldPartner | null> {
+  const campaignEnd = Date.parse(
+    "2027-03-18T00:00:00-04:00"
+  );
+
+  if (Date.now() >= campaignEnd) {
+    return null;
+  }
+
+  const supabase = await createClient();
+
+  const { data, error } = await supabase
+    .from("brokers")
+    .select(`
+      id,
+      name,
+      slug,
+      logo,
+      min_deposit,
+      platforms,
+      real_account_url
+    `)
+    .eq("id", 36)
+    .eq("slug", "pu-prime")
+    .eq("publication_status", "published")
+    .eq("is_full_review", true)
+    .maybeSingle();
+
+  if (error || !data) {
+    return null;
+  }
+
+  return data as FeaturedGoldPartner;
+}
+
 function formatDeposit(value: number | null) {
   if (value === null || Number.isNaN(value)) return "غير محدد";
   return `$${value}`;
@@ -409,7 +454,10 @@ const faqItems = [
 ];
 
 export default async function BestGoldTradingPlatformsPage() {
-  const brokers = await getTopGoldBrokers();
+  const [brokers, goldPartner] = await Promise.all([
+    getTopGoldBrokers(),
+    getFeaturedGoldPartner(),
+  ]);
   const featured = brokers.slice(0, 3);
   const winner = brokers[0] || null;
 
@@ -619,6 +667,211 @@ const collectionPageSchema = {
   </div>
 </section>
 
+{/* =========================================================
+    FEATURED GOLD TRADING PARTNER — PU PRIME
+========================================================= */}
+
+{goldPartner && (
+  <section
+  id="featured-gold-partner"
+  dir="rtl"
+  className="mx-auto hidden max-w-[1520px] px-4 pb-6 md:block md:px-6 lg:px-8"
+>
+
+    <div className="relative isolate overflow-hidden rounded-[22px] border border-[#25466f] bg-[linear-gradient(125deg,#081b32_0%,#102c4c_55%,#194b78_100%)] shadow-[0_12px_35px_rgba(15,35,65,0.13)] sm:rounded-[28px]">
+
+      {/* GOLD ACCENT */}
+
+      <div className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-l from-amber-300 via-amber-500 to-amber-200" />
+
+      {/* BACKGROUND EFFECTS */}
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+      >
+
+        <div className="absolute -right-24 -top-40 h-[340px] w-[340px] rounded-full bg-blue-500/15 blur-[80px]" />
+
+        <div className="absolute -bottom-36 left-16 h-[280px] w-[280px] rounded-full bg-amber-400/10 blur-[80px]" />
+
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:45px_45px]" />
+
+      </div>
+
+      {/* HEADER */}
+
+      <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-6">
+
+        <div className="flex items-center gap-2">
+
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-amber-300/25 bg-amber-400/10 text-[17px] text-amber-300">
+            ★
+          </span>
+
+          <h2 className="text-[14px] font-black text-amber-200 sm:text-[18px]">
+            شريك تداول الذهب المميز
+          </h2>
+
+        </div>
+
+        <span className="shrink-0 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[10px] font-semibold text-slate-300 sm:text-[11px]">
+          إعلان مدفوع
+        </span>
+
+      </div>
+
+      {/* MAIN CONTENT */}
+
+      <div className="grid grid-cols-[115px_minmax(0,1fr)_160px] items-center gap-4 p-5 lg:grid-cols-[175px_minmax(0,1fr)_250px] lg:gap-7 lg:p-7">
+
+        {/* BROKER LOGO */}
+
+        <div className="mx-auto flex h-[90px] w-full max-w-[175px] shrink-0 items-center justify-center overflow-hidden rounded-[15px] border border-white/80 bg-white p-3 shadow-sm lg:h-[120px]">
+
+          {goldPartner.logo ? (
+
+            <Image
+              src={goldPartner.logo}
+              alt={`شعار ${goldPartner.name}`}
+              width={170}
+              height={100}
+              className="h-full w-full scale-[1.20] object-contain"
+            />
+
+          ) : (
+
+            <span className="text-xl font-black text-slate-950">
+              {goldPartner.name}
+            </span>
+
+          )}
+
+        </div>
+
+        {/* COMPANY INFORMATION */}
+
+        <div className="min-w-0 text-center lg:text-right">
+
+          <h3
+            dir="ltr"
+            className="text-[26px] font-black tracking-tight text-white sm:text-[32px] lg:text-right"
+          >
+            {goldPartner.name}
+          </h3>
+
+          <p className="mt-2 text-[13px] font-medium leading-7 text-slate-200 sm:text-[14px] sm:leading-8">
+
+            تعرّف على حسابات التداول ومنصات PU Prime
+            وشروط تداول الذهب والأسواق المالية.
+            تختلف شروط التداول بحسب نوع الحساب والكيان
+            الذي يقدم الخدمة.
+
+          </p>
+
+          {/* TRADING INFORMATION */}
+
+          <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
+
+            <div className="rounded-xl border border-white/10 bg-white/[0.06] px-3 py-2.5 text-center">
+
+              <span className="block text-[10px] font-semibold text-blue-200">
+                أقل إيداع
+              </span>
+
+              <span
+                dir="ltr"
+                className="mt-1 block text-[14px] font-black text-white"
+              >
+                {formatDeposit(
+                  goldPartner.min_deposit
+                )}
+              </span>
+
+            </div>
+
+            <div className="rounded-xl border border-white/10 bg-white/[0.06] px-3 py-2.5 text-center">
+
+              <span className="block text-[10px] font-semibold text-blue-200">
+                منصات التداول
+              </span>
+
+              <span
+                dir="ltr"
+                className="mt-1 block text-[13px] font-black text-white"
+              >
+                {goldPartner.platforms
+                  ?.split("|")
+                  .map((platform) => platform.trim())
+                  .filter(Boolean)
+                  .slice(0, 2)
+                  .join(" • ") || "—"}
+              </span>
+
+            </div>
+
+            <div className="col-span-2 rounded-xl border border-white/10 bg-white/[0.06] px-3 py-2.5 text-center sm:col-span-1">
+
+              <span className="block text-[10px] font-semibold text-blue-200">
+                الحسابات
+              </span>
+
+              <span className="mt-1 block text-[13px] font-black text-white">
+                حسابات تداول متنوعة
+              </span>
+
+            </div>
+
+          </div>
+        </div>
+
+        {/* ACTION BUTTONS */}
+
+        <div className="grid grid-cols-1 gap-2.5">
+
+          <a
+            href={
+              goldPartner.real_account_url ||
+              "https://www.puprime.com/"
+            }
+            target="_blank"
+            rel="sponsored nofollow noopener noreferrer"
+            className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-amber-400 to-amber-300 px-3 text-[13px] font-black text-[#17283e] shadow-md transition duration-200 hover:-translate-y-0.5 hover:brightness-110 sm:min-h-[49px]"
+          >
+            فتح حساب
+            <span aria-hidden="true">←</span>
+          </a>
+
+          <a
+            href="https://www.puprime.com/"
+            target="_blank"
+            rel="sponsored nofollow noopener noreferrer"
+            className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/[0.07] px-3 text-[13px] font-bold text-white transition duration-200 hover:border-white/50 hover:bg-white/10 sm:min-h-[49px]"
+          >
+            زيارة الشركة
+            <span aria-hidden="true">↗</span>
+          </a>
+
+        </div>
+
+      </div>
+
+      {/* DISCLOSURE */}
+
+      <div className="border-t border-white/10 px-4 py-2.5 text-center text-[10px] leading-5 text-slate-300 sm:px-6 sm:text-[11px]">
+
+        ظهور إعلاني مستقل عن الترتيب التحريري.
+        ينطوي تداول العقود مقابل الفروقات على مخاطر خسارة رأس المال.
+
+      </div>
+
+    </div>
+
+  </section>
+)}
+
+{/* END FEATURED GOLD TRADING PARTNER */}
+
       {/* TOP 3 */}
 {featured.length > 0 && (
   <section className="hidden md:block mx-auto max-w-[1520px] px-4 pb-6 md:px-6 lg:px-8">
@@ -757,6 +1010,133 @@ const collectionPageSchema = {
     </div>
 
     <div className="px-4 py-6 md:px-6">
+      {/* =========================================================
+    FEATURED GOLD PARTNER — COMPACT MOBILE STRIP
+========================================================= */}
+
+{goldPartner && (
+  <div
+    dir="rtl"
+    className="relative mb-4 overflow-hidden rounded-[12px] border border-[#25466f] bg-gradient-to-l from-[#102b49] to-[#153d66] p-2.5 md:hidden"
+  >
+
+    {/* GOLD ACCENT */}
+
+    <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-l from-amber-300 to-amber-500" />
+
+    {/* LOGO + COMPANY */}
+
+    <div className="flex min-w-0 items-center gap-2.5">
+
+      {/* LOGO */}
+
+      <div className="flex h-[44px] w-[65px] shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white p-1">
+
+        {goldPartner.logo ? (
+
+          <Image
+            src={goldPartner.logo}
+            alt={`شعار ${goldPartner.name}`}
+            width={65}
+            height={44}
+            className="h-full w-full scale-[1.20] object-contain"
+          />
+
+        ) : (
+
+          <span className="text-[10px] font-bold text-slate-950">
+            PU Prime
+          </span>
+
+        )}
+
+      </div>
+
+      {/* TEXT */}
+
+      <div className="min-w-0 flex-1">
+
+        <div className="flex items-center justify-between gap-1">
+
+          <span className="truncate text-[9px] font-bold leading-4 text-amber-300">
+            ★ شريك تداول الذهب المميز
+          </span>
+
+          <span className="shrink-0 text-[8px] leading-4 text-slate-300">
+            إعلان
+          </span>
+
+        </div>
+
+        <div
+          dir="ltr"
+          className="text-right text-[15px] font-black leading-5 text-white"
+        >
+          {goldPartner.name}
+        </div>
+
+        <div className="mt-0.5 text-[10px] leading-4 text-blue-100">
+
+          أقل إيداع:{" "}
+
+          <span dir="ltr">
+            {formatDeposit(goldPartner.min_deposit)}
+          </span>
+
+          {" · "}
+
+          <span dir="ltr">
+            {goldPartner.platforms
+              ?.split("|")
+              .map((platform) => platform.trim())
+              .filter(Boolean)
+              .slice(0, 2)
+              .join(" / ") || "—"}
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    {/* COMPACT BUTTONS */}
+
+    <div className="mt-2 grid grid-cols-2 gap-2">
+
+      <a
+        href={
+          goldPartner.real_account_url ||
+          "https://www.puprime.com/"
+        }
+        target="_blank"
+        rel="sponsored nofollow noopener noreferrer"
+        className="flex min-h-[34px] items-center justify-center rounded-lg bg-amber-400 px-2 text-[11px] font-extrabold text-[#17283e]"
+      >
+        فتح حساب ←
+      </a>
+
+      <a
+        href="https://www.puprime.com/"
+        target="_blank"
+        rel="sponsored nofollow noopener noreferrer"
+        className="flex min-h-[34px] items-center justify-center rounded-lg border border-white/20 bg-white/5 px-2 text-[11px] font-bold text-white"
+      >
+        زيارة الشركة ↗
+      </a>
+
+    </div>
+
+    {/* DISCLOSURE */}
+
+    <p className="mt-1.5 text-center text-[9px] leading-3.5 text-slate-300">
+      إعلان مدفوع. ينطوي تداول العقود مقابل الفروقات على مخاطر الخسارة.
+    </p>
+
+  </div>
+)}
+
+{/* END FEATURED GOLD PARTNER — MOBILE */}
       {brokers.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-6 py-12 text-center text-slate-500">
           لا توجد بيانات متاحة حاليًا.

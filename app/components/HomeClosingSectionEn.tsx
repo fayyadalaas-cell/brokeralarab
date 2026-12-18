@@ -31,7 +31,7 @@ const FEATURED_BROKER_SLUGS = [
   "exness",
   "capital-com",
   "xs",
-  "fxpro",
+  "pu-prime",
 ];
 
 /* =========================================================

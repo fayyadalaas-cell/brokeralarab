@@ -465,19 +465,24 @@ const homePivot =
   )
   .slice(0, 6);
 
-  const footerFeaturedBrokers = brokers
-  .filter(
-    (broker) =>
-      broker.is_full_review === true &&
-      broker.logo &&
-      broker.slug &&
-      broker.name
-  )
-  .sort(
-    (a, b) =>
-      Number(b.rating || 0) - Number(a.rating || 0)
-  )
-  .slice(0, 5);
+const puPrimeSidebar = brokers.find(
+  (broker) =>
+    broker.id === 36 &&
+    broker.is_full_review === true &&
+    broker.logo
+);
+
+const fxProSidebarIndex = sidebarBrokers.findIndex(
+  (broker) => broker.slug === "fxpro"
+);
+
+if (
+  puPrimeSidebar &&
+  fxProSidebarIndex !== -1 &&
+  !sidebarBrokers.some((broker) => broker.id === 36)
+) {
+  sidebarBrokers[fxProSidebarIndex] = puPrimeSidebar;
+}
 
   /* =========================================================
    HOME — ALL FULL REVIEW BROKER COMPARISONS
@@ -763,7 +768,7 @@ const whyBrokerAlarabItems = [
        MANUAL HERO BROKER SELECTION
     ====================================================== */
 
-    const heroBrokerIds = [1, 2, 18, 14, 25, 11];
+    const heroBrokerIds = [1, 2, 18, 14, 36, 11];
 
     const allHeroBrokers = heroBrokerIds
       .map((id) =>
