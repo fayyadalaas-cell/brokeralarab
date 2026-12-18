@@ -1318,125 +1318,211 @@ function EnhancedCountryContent({
   );
 }
 
-function QuickPicks({
+async function QuickPicks({
   rows,
   countryName,
+  countrySlug,
+  locale,
 }: {
   rows: RankingRow[];
   countryName: string;
+  countrySlug: string;
+  locale: "ar" | "en";
 }) {
-  const picks = rows.slice(0, 3);
+  const isArabic = locale === "ar";
+
+  const picks: (Omit<RankingRow, "rank_position"> & {
+    rank_position: number | null;
+  })[] = rows.slice(0, 3);
+
+  const campaignEnabled = true;
+
+  const campaignEnd = Date.parse(
+    "2027-03-18T00:00:00-04:00"
+  );
+
+  const replacements: Record<string, string> = {
+    "saudi-arabia": "capital-com",
+    "uae": "capital-com",
+    "qatar": "pepperstone",
+  };
+
+  const replaceSlug = replacements[countrySlug];
+
+  if (
+    campaignEnabled &&
+    Date.now() < campaignEnd &&
+    replaceSlug
+  ) {
+    const slot = picks.findIndex(
+      (row) => oneBroker(row.brokers)?.slug === replaceSlug
+    );
+
+    const alreadyShown = picks.some(
+      (row) => oneBroker(row.brokers)?.slug === "pu-prime"
+    );
+
+    if (slot !== -1 && !alreadyShown) {
+      const supabase = await createClient();
+
+      const { data: sponsor, error } = await supabase
+        .from("brokers")
+        .select(`
+          id,
+          name,
+          slug,
+          logo,
+          rating,
+          is_full_review,
+          min_deposit,
+          platforms,
+          regulation,
+          regulation_short,
+          best_for,
+          best_for_en,
+          pros,
+          real_account_url,
+          islamic_account,
+          arabic_support
+        `)
+        .eq("id", 36)
+        .eq("slug", "pu-prime")
+        .maybeSingle();
+
+      if (!error && sponsor?.is_full_review) {
+        picks[slot] = {
+          id: -36,
+          rank_position: null,
+          country_rating: null,
+          best_for: isArabic
+            ? "منصات MetaTrader وتنوع الحسابات"
+            : "MetaTrader platforms and account choices",
+          local_note: isArabic
+            ? "تقدم PU Prime مجموعة متنوعة من حسابات التداول ومنصات MT4 وMT5. تعرّف على شروط التداول والتكاليف والكيان التنظيمي الذي يقدم خدماته في بلدك قبل فتح الحساب."
+            : "PU Prime offers a range of trading accounts and access to MT4 and MT5. Review its trading conditions, costs and applicable regulatory entity before opening an account.",
+          featured: null,
+          brokers: sponsor as Broker,
+        };
+      }
+    }
+  }
 
   if (!picks.length) return null;
 
+  const hasSponsor = picks.some(
+    (row) => row.rank_position === null
+  );
+
   return (
-  <section
-    id="top-brokers"
-    className="scroll-mt-[90px] pt-1"
-  >
+    <section
+      id="top-brokers"
+      className="scroll-mt-[90px] pt-1"
+    >
       <div className="overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-[0_14px_38px_rgba(15,23,42,0.055)] sm:rounded-[28px]">
 
         {/* HEADER */}
-<div className="relative overflow-hidden border-b border-slate-200 bg-[linear-gradient(135deg,#ffffff_0%,#f4f8fe_62%,#eaf3ff_100%)] px-4 py-4 sm:px-6 sm:py-5">
+        <div className="relative overflow-hidden border-b border-slate-200 bg-[linear-gradient(135deg,#ffffff_0%,#f4f8fe_62%,#eaf3ff_100%)] px-4 py-4 sm:px-6 sm:py-5">
 
-  <div
-    aria-hidden="true"
-    className="pointer-events-none absolute inset-0"
-  >
-    <div className="absolute -right-20 -top-24 h-[210px] w-[210px] rounded-full bg-brand-100/65 blur-[75px]" />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+          >
+            <div className="absolute -right-20 -top-24 h-[210px] w-[210px] rounded-full bg-brand-100/65 blur-[75px]" />
+            <div className="absolute -left-20 bottom-[-135px] h-[205px] w-[205px] rounded-full bg-blue-100/45 blur-[80px]" />
+          </div>
 
-    <div className="absolute -left-20 bottom-[-135px] h-[205px] w-[205px] rounded-full bg-blue-100/45 blur-[80px]" />
-  </div>
+          <div className="relative flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 
-  <div className="relative flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-3">
 
-    <div className="flex items-center gap-3">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[15px] bg-brand-600 text-[17px] font-black text-white shadow-[0_8px_20px_rgba(30,91,184,0.19)] sm:h-12 sm:w-12 sm:text-[18px]">
+                ✓
+              </span>
 
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[15px] bg-brand-600 text-[17px] font-black text-white shadow-[0_8px_20px_rgba(30,91,184,0.19)] sm:h-12 sm:w-12 sm:text-[18px]">
-        ✓
-      </span>
+              <div>
+                <span className="block text-[10px] font-black text-brand-600 sm:text-[11px]">
+                  {isArabic ? "قرار سريع" : "Quick Picks"}
+                </span>
 
-      <div>
+                <h2 className="mt-0.5 text-[21px] font-black leading-[1.18] tracking-[-0.025em] text-slate-950 sm:text-[28px]">
+                  {hasSponsor
+                    ? isArabic
+                      ? `مختارات شركات التداول في ${countryName}`
+                      : `Featured Brokers in ${countryName}`
+                    : forexRankingTitle(
+                        picks.length,
+                        countryName
+                      )}
+                </h2>
 
-        <span className="block text-[10px] font-black text-brand-600 sm:text-[11px]">
-          قرار سريع
-        </span>
+                <p className="mt-1 text-[11px] font-semibold leading-5 text-slate-600 sm:text-[12px]">
+                  {hasSponsor
+                    ? isArabic
+                      ? "مختارات من الترتيب التحريري إلى جانب شريك إعلاني."
+                      : "Editorial selections alongside a sponsored partner."
+                    : isArabic
+                      ? "اختيارات سريعة لأفضل الوسطاء المناسبين لتداول الفوركس والأسواق الأخرى قبل الانتقال إلى الترتيب الكامل."
+                      : `A quick shortlist of leading forex brokers available to traders in ${countryName} before reviewing the full account and broker comparison.`}
+                </p>
+              </div>
+            </div>
 
-        <h2 className="mt-0.5 text-[21px] font-black leading-[1.18] tracking-[-0.025em] text-slate-950 sm:text-[28px]">
-          {forexRankingTitle(
-            picks.length,
-            countryName
-          )}
-        </h2>
+            <a
+              href="#comparison"
+              className="inline-flex min-h-[40px] w-fit shrink-0 self-start items-center justify-center rounded-xl border border-brand-100 bg-white px-5 text-[11px] font-black text-brand-700 shadow-sm transition hover:-translate-y-0.5 hover:bg-brand-50 sm:self-auto sm:text-[12px]"
+            >
+              {isArabic
+                ? "عرض الترتيب الكامل"
+                : "Compare All Accounts"}
+            </a>
 
-        <p className="mt-1 text-[11px] font-semibold leading-5 text-slate-600 sm:text-[12px]">
-          اختيارات سريعة لأفضل الوسطاء المناسبين لتداول الفوركس والأسواق الأخرى قبل الانتقال إلى الترتيب الكامل.
-        </p>
-
-      </div>
-    </div>
-
-    <a
-      href="#top-brokers"
-      className="inline-flex min-h-[40px] w-fit shrink-0 self-start items-center justify-center rounded-xl border border-brand-100 bg-white px-5 text-[11px] font-black text-brand-700 shadow-sm transition hover:-translate-y-0.5 hover:bg-brand-50 sm:self-auto sm:text-[12px]"
-    >
-      عرض الترتيب الكامل
-    </a>
-
-  </div>
-</div>
-
-{/* CARDS */}
+          </div>
+        </div>
 
         {/* CARDS */}
         <div
-  className={
-    picks.length === 2
-      ? `
-          grid
-          md:mx-auto
-          md:my-4
-          md:w-[calc(100%-80px)]
-          md:max-w-[1080px]
-          md:grid-cols-2
-          md:overflow-hidden
-          md:rounded-[20px]
-          md:border
-          md:border-slate-200
-          md:divide-x
-          md:divide-x-reverse
-          md:divide-slate-200
-          md:shadow-[0_8px_24px_rgba(15,23,42,0.035)]
-        `
-      : picks.length === 1
-      ? `
-          grid
-          md:mx-auto
-          md:my-4
-          md:w-[520px]
-          md:max-w-[calc(100%-48px)]
-          md:overflow-hidden
-          md:rounded-[20px]
-          md:border
-          md:border-slate-200
-          md:shadow-[0_8px_24px_rgba(15,23,42,0.035)]
-        `
-      : `
-          grid
-          md:grid-cols-3
-          md:divide-x
-          md:divide-x-reverse
-          md:divide-slate-200
-        `
-  }
->
+          className={
+            picks.length === 2
+              ? `grid md:mx-auto md:my-4 md:w-[calc(100%-80px)] md:max-w-[1080px] md:grid-cols-2 md:overflow-hidden md:rounded-[20px] md:border md:border-slate-200 md:divide-x md:divide-slate-200 md:shadow-[0_8px_24px_rgba(15,23,42,0.035)] ${
+                  isArabic ? "md:divide-x-reverse" : ""
+                }`
+              : picks.length === 1
+                ? "grid md:mx-auto md:my-4 md:w-[520px] md:max-w-[calc(100%-48px)] md:overflow-hidden md:rounded-[20px] md:border md:border-slate-200 md:shadow-[0_8px_24px_rgba(15,23,42,0.035)]"
+                : `grid md:grid-cols-3 md:divide-x md:divide-slate-200 ${
+                    isArabic ? "md:divide-x-reverse" : ""
+                  }`
+          }
+        >
 
           {picks.map((row) => {
             const broker = oneBroker(row.brokers);
 
             if (!broker) return null;
 
-            const isFirst = row.rank_position === 1;
+            const isSponsored =
+              row.rank_position === null;
+
+            const isFirst =
+              row.rank_position === 1;
+
+            const rating =
+              row.country_rating || broker.rating;
+
+            const englishBestFor = (
+              broker as Broker & {
+                best_for_en?: string | null;
+              }
+            ).best_for_en;
+
+            const brokerBestFor = isSponsored
+              ? row.best_for
+              : isArabic
+                ? row.best_for ||
+                  "اختيار قوي للمتداول المحلي"
+                : englishBestFor &&
+                    !/[\u0600-\u06FF]/.test(englishBestFor)
+                  ? englishBestFor
+                  : "Its overall trading offering";
 
             return (
               <article
@@ -1451,9 +1537,13 @@ function QuickPicks({
                 {/* TOP ACCENT */}
                 <div
                   className={`absolute inset-x-0 top-0 h-[4px] ${
+                    isArabic
+                      ? "bg-gradient-to-l"
+                      : "bg-gradient-to-r"
+                  } ${
                     isFirst
-                      ? "bg-gradient-to-l from-amber-400 via-brand-600 to-brand-300"
-                      : "bg-gradient-to-l from-brand-600 via-brand-400 to-brand-100"
+                      ? "from-amber-400 via-brand-600 to-brand-300"
+                      : "from-brand-600 via-brand-400 to-brand-100"
                   }`}
                 />
 
@@ -1467,154 +1557,156 @@ function QuickPicks({
                         : "bg-brand-50 text-brand-700 ring-brand-100"
                     }`}
                   >
+                    {isSponsored ? (
+                      isArabic
+                        ? "شريك إعلاني"
+                        : "Sponsored Partner"
+                    ) : (
+                      <>
+                        <span
+                          className={`flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[9px] text-white ${
+                            isFirst
+                              ? "bg-amber-500"
+                              : "bg-brand-600"
+                          }`}
+                        >
+                          {row.rank_position}
+                        </span>
+
+                        {isArabic
+                          ? isFirst
+                            ? "المركز الأول"
+                            : `المركز ${row.rank_position}`
+                          : isFirst
+                            ? "Top Pick"
+                            : `Rank #${row.rank_position}`}
+                      </>
+                    )}
+                  </span>
+
+                  {!isSponsored && (
                     <span
-                      className={`flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[9px] text-white ${
-                        isFirst
-                          ? "bg-amber-500"
-                          : "bg-brand-600"
-                      }`}
+                      dir="ltr"
+                      className="inline-flex min-h-[29px] items-center rounded-full bg-slate-50 px-3 text-[10px] font-black text-slate-800 ring-1 ring-slate-200"
                     >
-                      {row.rank_position}
+                      {formatRating(rating)}/5
                     </span>
-
-                    {isFirst
-                      ? "المركز الأول"
-                      : `المركز ${row.rank_position}`}
-                  </span>
-
-                  <span
-                    dir="ltr"
-                    className="inline-flex min-h-[29px] items-center rounded-full bg-slate-50 px-3 text-[10px] font-black text-slate-800 ring-1 ring-slate-200"
-                  >
-                    {formatRating(
-                      row.country_rating ||
-                      broker.rating
-                    )}/5
-                  </span>
+                  )}
                 </div>
 
                 {/* BROKER */}
-<div className="mt-4">
+                <div className="mt-4">
 
-  {/* MOBILE */}
-  <div className="sm:hidden">
+                  {/* MOBILE */}
+                  <div className="sm:hidden">
 
-    <div className="flex items-center justify-between gap-4">
+                    <div className="flex items-center justify-between gap-4">
 
-      {/* TEXT */}
-      <div className="min-w-0 flex-1">
+                      <div className="min-w-0 flex-1">
 
-        <span className="block max-w-[210px] text-[10px] font-black leading-[1.55] text-brand-600">
-          {row.best_for ||
-            "اختيار قوي للمتداول المحلي"}
-        </span>
+                        <span className="block max-w-[210px] text-[10px] font-black leading-[1.55] text-brand-600">
+                          {brokerBestFor}
+                        </span>
 
-        <Link
-          href={brokerHref(broker)}
-          target="_blank"
-          rel="noopener noreferrer"
-          dir="ltr"
-          className="mt-1.5 block w-fit text-left text-[19px] font-black tracking-[-0.02em] text-slate-950 transition hover:text-brand-700"
-        >
-          {broker.name}
-        </Link>
+                        <Link
+                          href={brokerHref(broker)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          dir="ltr"
+                          className="mt-1.5 block w-fit text-left text-[19px] font-black tracking-[-0.02em] text-slate-950 transition hover:text-brand-700"
+                        >
+                          {broker.name}
+                        </Link>
 
-      </div>
+                      </div>
 
-      {/* LOGO */}
-      <div className="flex w-[82px] shrink-0 items-center justify-center">
-        <BrokerLogo
-          broker={broker}
-          size="small"
-        />
-      </div>
+                      <div className="flex w-[82px] shrink-0 items-center justify-center">
+                        <BrokerLogo
+                          broker={broker}
+                          size="small"
+                        />
+                      </div>
+                    </div>
 
-    </div>
+                    {!isSponsored && (
+                      <div className="mt-2 flex items-center gap-2">
+                        <span
+                          dir="ltr"
+                          className="text-[10px] font-black text-slate-500"
+                        >
+                          {formatRating(rating)}
+                        </span>
 
-    {/* RATING */}
-    <div className="mt-2 flex items-center gap-2">
+                        {renderStars(rating)}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* TABLET + DESKTOP */}
+                  <div className="hidden sm:grid sm:grid-cols-[125px_minmax(0,1fr)] sm:items-center sm:gap-4">
+
+                    <BrokerLogo
+                      broker={broker}
+                      size="medium"
+                    />
+
+                    <div className="min-w-0">
+
+                      <span className="block text-[11px] font-black leading-5 text-brand-600">
+                        {brokerBestFor}
+                      </span>
+
+                      <Link
+                        href={brokerHref(broker)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        dir="ltr"
+                        className="mt-1 block truncate text-left text-[22px] font-black tracking-[-0.02em] text-slate-950 transition hover:text-brand-700"
+                      >
+                        {broker.name}
+                      </Link>
+
+                      <div className="mt-2 flex min-h-[16px] items-center gap-2">
+
+  {!isSponsored && (
+    <>
+      {renderStars(rating)}
+
       <span
         dir="ltr"
-        className="text-[10px] font-black text-slate-500"
+        className="text-[11px] font-black text-slate-500"
       >
-        {formatRating(
-          row.country_rating ||
-          broker.rating
-        )}
+        {formatRating(rating)}
       </span>
-
-      {renderStars(
-        row.country_rating ||
-        broker.rating
-      )}
-    </div>
-
-  </div>
-
-
-  {/* TABLET + DESKTOP */}
-  <div className="hidden sm:grid sm:grid-cols-[125px_minmax(0,1fr)] sm:items-center sm:gap-4">
-
-    <BrokerLogo
-      broker={broker}
-      size="medium"
-    />
-
-    <div className="min-w-0">
-
-      <span className="block text-[11px] font-black leading-5 text-brand-600">
-        {row.best_for ||
-          "اختيار قوي للمتداول المحلي"}
-      </span>
-
-      <Link
-        href={brokerHref(broker)}
-        target="_blank"
-        rel="noopener noreferrer"
-        dir="ltr"
-        className="mt-1 block truncate text-left text-[22px] font-black tracking-[-0.02em] text-slate-950 transition hover:text-brand-700"
-      >
-        {broker.name}
-      </Link>
-
-      <div className="mt-2 flex items-center gap-2">
-
-        {renderStars(
-          row.country_rating ||
-          broker.rating
-        )}
-
-        <span
-          dir="ltr"
-          className="text-[11px] font-black text-slate-500"
-        >
-          {formatRating(
-            row.country_rating ||
-            broker.rating
-          )}
-        </span>
-
-      </div>
-    </div>
-
-  </div>
+    </>
+  )}
 
 </div>
 
+                    </div>
+                  </div>
+                </div>
+
                 {/* NOTE */}
-<p className="mt-4 text-justify text-[12px] font-semibold leading-[1.9] text-slate-600 sm:text-[13px] sm:leading-[2]">
-  {row.local_note ||
-    broker.best_for ||
-    "خيار مناسب حسب بيانات المقارنة المحلية."}
-</p>
+                <p className="mt-4 text-justify text-[12px] font-semibold leading-[1.9] text-slate-600 sm:text-[13px] sm:leading-[2]">
+                  {isSponsored
+                    ? row.local_note
+                    : isArabic
+                      ? row.local_note ||
+                        broker.best_for ||
+                        "خيار مناسب حسب بيانات المقارنة المحلية."
+                      : `${broker.name} is a competitive forex broker option for traders in ${countryName}, with ${(brokerBestFor || "its overall trading offering").toLowerCase()} among its key strengths. Compare its regulation, spreads, account terms, trading platforms and funding conditions before making a decision.`}
+                </p>
 
                 {/* MINI FACTS */}
-                <div className="mt-4 grid grid-cols-2 gap-2.5">
+                <div className="mt-auto grid grid-cols-2 gap-2.5 pt-4">
 
                   <div className="rounded-xl bg-slate-50 px-3 py-2.5 text-center ring-1 ring-slate-200">
 
                     <span className="block text-[10px] font-black text-slate-500">
-                      أقل إيداع
+                      {isArabic
+                        ? "أقل إيداع"
+                        : "Minimum Deposit"}
                     </span>
 
                     <span
@@ -1623,12 +1715,15 @@ function QuickPicks({
                     >
                       {money(broker.min_deposit)}
                     </span>
+
                   </div>
 
                   <div className="rounded-xl bg-slate-50 px-3 py-2.5 text-center ring-1 ring-slate-200">
 
                     <span className="block text-[10px] font-black text-slate-500">
-                      المنصات
+                      {isArabic
+                        ? "المنصات"
+                        : "Platforms"}
                     </span>
 
                     <span
@@ -1638,27 +1733,31 @@ function QuickPicks({
                       {splitValues(
                         broker.platforms,
                         2
-                      ).join(" • ") || "غير محدد"}
+                      ).join(" • ") ||
+                        (isArabic
+                          ? "غير محدد"
+                          : "Not specified")}
                     </span>
+
                   </div>
                 </div>
 
                 {/* ACTIONS */}
-                <div className="mt-auto grid grid-cols-2 gap-2.5 pt-4">
+                <div className="grid grid-cols-2 gap-2.5 pt-4">
 
-                  <PrimaryLink
-                    href={realHref(broker)}
-                  >
-                    فتح حساب
+                  <PrimaryLink href={realHref(broker)}>
+                    {isArabic
+                      ? "فتح حساب"
+                      : "Open Account"}
                   </PrimaryLink>
 
-                  <SecondaryLink
-                    href={brokerHref(broker)}
-                  >
-                    التقييم الكامل
+                  <SecondaryLink href={brokerHref(broker)}>
+                    {isArabic
+                      ? "التقييم الكامل"
+                      : "Full Review"}
                   </SecondaryLink>
-                </div>
 
+                </div>
               </article>
             );
           })}
@@ -1667,7 +1766,6 @@ function QuickPicks({
     </section>
   );
 }
-
 function FullRanking({
   rows,
   accounts,
@@ -5160,11 +5258,11 @@ return (
             QUICK PICKS
         ================================================= */}
         <QuickPicks
-          rows={topFive}
-          countryName={
-            page.country_name_ar
-          }
-        />
+  rows={topFive}
+  countryName={page.country_name_ar}
+  countrySlug={page.slug}
+  locale="ar"
+/>
 
 
         {/* =================================================
