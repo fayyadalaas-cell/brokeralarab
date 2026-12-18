@@ -25,7 +25,7 @@ const PAGE_URL = `${SITE_URL}/en/tools/economic-calendar`;
 const AR_PAGE_URL = `${SITE_URL}/tools/economic-calendar`;
 
 const PAGE_TITLE =
-  "Economic Calendar Today – Forex & Gold News";
+  "Economic Calendar Today | Forex & Gold News";
 
 const PAGE_DESCRIPTION =
   "Follow today's economic calendar, forex and gold news, central bank decisions, actual results and forecasts. Explore market reactions, volatility and upcoming economic events in your local time.";
