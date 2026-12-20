@@ -522,14 +522,89 @@ function DataTable({
   );
 }
 
+function ArabicTimeRange({
+  range,
+}: {
+  range: string;
+}) {
+  const [opening, closing] = range
+    .split(/\s*[–—-]\s*/)
+    .map((time) => time.trim());
+
+  if (!opening || !closing) {
+    return <bdi dir="ltr">{range}</bdi>;
+  }
+
+  return (
+    <span
+      dir="rtl"
+      className="inline-grid max-w-full grid-cols-2 items-center gap-1 whitespace-nowrap tabular-nums sm:inline-flex sm:gap-2"
+    >
+
+      <span className="inline-flex min-w-0 flex-col items-center gap-0.5 sm:flex-row sm:gap-1">
+
+        <span className="text-[9px] font-medium leading-3 opacity-80 sm:text-[12px]">
+
+          من
+
+        </span>
+
+        <bdi
+          dir="ltr"
+          className="font-black"
+        >
+
+          {opening}
+
+        </bdi>
+
+      </span>
+
+      <span className="inline-flex min-w-0 flex-col items-center gap-0.5 sm:flex-row sm:gap-1">
+
+        <span className="text-[9px] font-medium leading-3 opacity-80 sm:text-[12px]">
+
+          إلى
+
+        </span>
+
+        <bdi
+          dir="ltr"
+          className="font-black"
+        >
+
+          {closing}
+
+        </bdi>
+
+      </span>
+
+    </span>
+  );
+}
+
 function Value({
   children,
 }: {
   children: ReactNode;
 }) {
+  const isTimeRange =
+    typeof children === "string" &&
+    /^\s*\d{1,2}:\d{2}\s*[–—-]\s*\d{1,2}:\d{2}\s*$/.test(
+      children
+    );
+
+  if (isTimeRange) {
+    return (
+      <span className="inline-block text-[11px] font-black text-[#176ac8] sm:text-[13px]">
+
+        <ArabicTimeRange range={children} />
+
+      </span>
+    );
+  }
 
   return (
-
     <bdi
       dir="ltr"
       className="whitespace-nowrap font-black tabular-nums text-[#176ac8]"
@@ -538,7 +613,6 @@ function Value({
       {children}
 
     </bdi>
-
   );
 }
 
@@ -785,20 +859,19 @@ const countryHours = [
 ];
 
 function LondonHoursTable() {
-
   return (
-
     <DataTable
       headers={[
         "الدولة",
         "صيف لندن (BST)",
         "شتاء لندن (GMT)",
       ]}
+
       rows={countryHours.map((item) => [
 
         <div
           key={item.code}
-          className="flex min-w-0 items-center justify-start gap-3 pr-2 text-right sm:pr-4"
+          className="flex min-w-0 items-center justify-start gap-1.5 text-right sm:gap-3 sm:pr-4"
         >
 
           <CountryFlag
@@ -806,7 +879,7 @@ function LondonHoursTable() {
             name={item.country}
           />
 
-          <span>
+          <span className="min-w-0 text-[10px] font-black leading-4 sm:text-[13px] sm:leading-6">
 
             {item.country}
 
@@ -827,9 +900,9 @@ function LondonHoursTable() {
         </Value>,
 
       ])}
+
       caption="جميع الساعات بنظام 24 ساعة وبالتوقيت المحلي لكل دولة. يشير الصيف والشتاء هنا إلى التوقيت البريطاني."
     />
-
   );
 }
 
@@ -940,18 +1013,39 @@ function MarketHoursCard() {
 ========================================================= */
 
 function SessionOverlapChart() {
-
   const ticks = [
     0, 4, 8, 12, 16, 20, 24,
   ];
 
-  return (
+  const sessions = [
+    {
+      name: "لندن",
+      flag: "gb",
+      country: "المملكة المتحدة",
+      start: 8,
+      duration: 9,
+      range: "08:00 – 17:00",
+      color: "#176ac8",
+    },
+    {
+      name: "نيويورك",
+      flag: "us",
+      country: "الولايات المتحدة",
+      start: 13,
+      duration: 9,
+      range: "13:00 – 22:00",
+      color: "#0d9488",
+    },
+  ];
 
+  return (
     <figure className="!my-7 overflow-hidden rounded-[17px] border border-[#dce6ef] bg-white">
 
-      <div className="flex items-center gap-3 border-b border-[#dce6ef] bg-[#edf4fc] p-4 sm:p-5">
+      {/* Header */}
 
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-blue-100 bg-white text-[#176ac8]">
+      <div className="flex items-center gap-3 border-b border-[#dce6ef] bg-[#edf4fc] p-3 sm:p-5">
+
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-100 bg-white text-[#176ac8] sm:h-11 sm:w-11">
 
           <ArrowLeftRight size={24} />
 
@@ -959,13 +1053,13 @@ function SessionOverlapChart() {
 
         <div className="min-w-0 flex-1">
 
-          <h3 className="!m-0 text-[16px] font-black leading-7 text-[#102747] sm:text-[21px]">
+          <h3 className="!m-0 text-[15px] font-black leading-6 text-[#102747] sm:text-[21px] sm:leading-7">
 
             تداخل جلستي لندن ونيويورك
 
           </h3>
 
-          <p className="!mb-0 mt-1 text-[11px] leading-6 text-slate-500 sm:text-[12px]">
+          <p className="!mb-0 mt-1 text-[10px] leading-5 text-slate-500 sm:text-[12px] sm:leading-6">
 
             التوقيت العالمي UTC خلال الشتاء البريطاني والأمريكي
 
@@ -975,161 +1069,135 @@ function SessionOverlapChart() {
 
       </div>
 
+      {/* Timeline */}
+
       <div className="p-3 sm:p-5">
 
         <div
-          dir="ltr"
+          dir="rtl"
           className="w-full"
         >
 
-          <div className="relative h-8">
+          {/* Time Axis */}
+
+          <div className="relative h-6 sm:h-8">
 
             {ticks.map((hour) => (
-
-              <span
+              <bdi
                 key={hour}
+                dir="ltr"
                 style={{
-                  left: `${(hour / 24) * 100}%`,
+                  right: `${(hour / 24) * 100}%`,
                 }}
-                className={`absolute top-0 text-[9px] font-bold tabular-nums text-slate-500 sm:text-[11px] ${
+                className={`absolute top-0 whitespace-nowrap text-[9px] font-bold tabular-nums text-slate-500 sm:text-[11px] ${
                   hour === 0
                     ? ""
                     : hour === 24
-                      ? "-translate-x-full"
-                      : "-translate-x-1/2"
+                      ? "translate-x-full"
+                      : "translate-x-1/2"
                 }`}
               >
 
                 {String(hour).padStart(2, "0")}:00
 
-              </span>
-
+              </bdi>
             ))}
 
           </div>
 
-          <div className="relative space-y-5 rounded-xl border border-slate-200 bg-[#f8fafc] px-0 py-4">
+          {/* Trading Sessions */}
+
+          <div className="relative space-y-3 rounded-xl border border-slate-200 bg-[#f8fafc] px-0 py-3 sm:space-y-5 sm:py-4">
+
+            {/* Vertical Time Markers */}
 
             {ticks.slice(1, -1).map((hour) => (
-
               <div
                 key={hour}
                 style={{
-                  left: `${(hour / 24) * 100}%`,
+                  right: `${(hour / 24) * 100}%`,
                 }}
-                className="pointer-events-none absolute inset-y-0 border-l border-dashed border-slate-200"
+                className="pointer-events-none absolute inset-y-0 border-r border-dashed border-slate-200"
               />
-
             ))}
 
-            {/* OVERLAP BACKGROUND */}
+            {/* Overlap Background */}
 
             <div
               style={{
-                left: `${(13 / 24) * 100}%`,
+                right: `${(13 / 24) * 100}%`,
                 width: `${(4 / 24) * 100}%`,
               }}
               className="pointer-events-none absolute inset-y-0 border-x border-amber-300 bg-amber-100/70"
             />
 
-            {/* LONDON SESSION */}
+            {/* Session Rows */}
 
-            <div className="relative">
+            {sessions.map((session) => (
+              <div
+                key={session.name}
+                className="relative"
+              >
 
-              <div className="mb-2 flex items-center gap-2 px-3">
+                <div className="mb-2 flex items-center gap-2 px-3">
 
-                <CountryFlag
-                  code="gb"
-                  name="المملكة المتحدة"
-                />
+                  <CountryFlag
+                    code={session.flag}
+                    name={session.country}
+                  />
 
-                <span className="text-[12px] font-black text-[#102747]">
+                  <span className="text-[12px] font-black text-[#102747]">
 
-                  London
+                    {session.name}
 
-                </span>
+                  </span>
 
-              </div>
+                </div>
 
-              <div className="relative h-10 sm:h-12">
+                <div className="relative h-10 sm:h-12">
 
-                <div
-                  style={{
-                    left: `${(8 / 24) * 100}%`,
-                    width: `${(9 / 24) * 100}%`,
-                  }}
-                  className="absolute inset-y-0 flex items-center justify-center rounded-md bg-[#176ac8] px-1 text-[10px] font-black text-white sm:text-[13px]"
-                >
+                  <div
+                    style={{
+                      right: `${(session.start / 24) * 100}%`,
+                      width: `${(session.duration / 24) * 100}%`,
+                      backgroundColor: session.color,
+                    }}
+                    className="absolute inset-y-0 flex items-center justify-center rounded-md px-1 text-[10px] font-black text-white sm:text-[13px]"
+                  >
 
-                  08:00–17:00
+                    <ArabicTimeRange
+                      range={session.range}
+                    />
+
+                  </div>
 
                 </div>
 
               </div>
-
-            </div>
-
-            {/* NEW YORK SESSION */}
-
-            <div className="relative">
-
-              <div className="mb-2 flex items-center gap-2 px-3">
-
-                <CountryFlag
-                  code="us"
-                  name="الولايات المتحدة"
-                />
-
-                <span className="text-[12px] font-black text-[#102747]">
-
-                  New York
-
-                </span>
-
-              </div>
-
-              <div className="relative h-10 sm:h-12">
-
-                <div
-                  style={{
-                    left: `${(13 / 24) * 100}%`,
-                    width: `${(9 / 24) * 100}%`,
-                  }}
-                  className="absolute inset-y-0 flex items-center justify-center rounded-md bg-[#0d9488] px-1 text-[10px] font-black text-white sm:text-[13px]"
-                >
-
-                  13:00–22:00
-
-                </div>
-
-              </div>
-
-            </div>
+            ))}
 
           </div>
 
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+        {/* Chart Legend */}
+
+        <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 sm:mt-4 sm:gap-x-5">
 
           {[
             {
               name: "جلسة لندن",
-
               color: "bg-[#176ac8]",
             },
             {
               name: "جلسة نيويورك",
-
               color: "bg-[#0d9488]",
             },
             {
               name: "فترة التداخل",
-
               color: "bg-amber-400",
             },
           ].map((item) => (
-
             <div
               key={item.name}
               className="flex items-center gap-1.5"
@@ -1146,12 +1214,13 @@ function SessionOverlapChart() {
               </span>
 
             </div>
-
           ))}
 
         </div>
 
-        <div className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-center">
+        {/* Overlap Duration */}
+
+        <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-center sm:mt-5 sm:p-4">
 
           <div className="text-[11px] font-bold text-amber-800">
 
@@ -1159,18 +1228,29 @@ function SessionOverlapChart() {
 
           </div>
 
-          <div className="mt-1 text-[29px] font-black leading-tight text-[#102747] sm:text-[36px]">
+          <div className="mt-1 text-[26px] font-black leading-tight text-[#102747] sm:text-[36px]">
 
             4 ساعات
 
           </div>
 
           <div
-            dir="ltr"
-            className="mt-1 text-[13px] font-black text-amber-700"
+            dir="rtl"
+            className="mt-2 flex items-center justify-center gap-1.5 text-[13px] font-black text-amber-700"
           >
 
-            13:00 – 17:00 UTC
+            <ArabicTimeRange
+              range="13:00 – 17:00"
+            />
+
+            <bdi
+              dir="ltr"
+              className="text-[10px] sm:text-[12px]"
+            >
+
+              UTC
+
+            </bdi>
 
           </div>
 
@@ -1188,7 +1268,6 @@ function SessionOverlapChart() {
       </figcaption>
 
     </figure>
-
   );
 }
 

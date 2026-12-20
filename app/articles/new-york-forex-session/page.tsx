@@ -586,17 +586,123 @@ function SourceLink({
    TIME VALUE
 ========================================================= */
 
+function ArabicTimeRange({
+  range,
+}: {
+  range: string;
+}) {
+  const [opening, closing] = range
+    .split(/\s*[–—-]\s*/)
+    .map((time) => time.trim());
+
+  if (!opening || !closing) {
+    return <bdi dir="ltr">{range}</bdi>;
+  }
+
+  function toMinutes(time: string) {
+    const [hours, minutes] = time
+      .split(":")
+      .map(Number);
+
+    return hours * 60 + minutes;
+  }
+
+  const nextDay =
+    toMinutes(closing) < toMinutes(opening);
+
+  return (
+    <span
+      dir="rtl"
+      className="inline-grid max-w-full grid-cols-2 items-center gap-1 whitespace-nowrap tabular-nums sm:inline-flex sm:gap-2"
+    >
+
+      {/* Opening */}
+
+      <span className="inline-flex min-w-0 flex-col items-center gap-0.5 sm:flex-row sm:gap-1">
+
+        <span className="text-[9px] font-medium leading-3 opacity-75 sm:text-[11px]">
+
+          من
+
+        </span>
+
+        <bdi
+          dir="ltr"
+          className="font-black"
+        >
+
+          {opening}
+
+        </bdi>
+
+      </span>
+
+      {/* Closing */}
+
+      <span className="inline-flex min-w-0 flex-col items-center gap-0.5 sm:flex-row sm:gap-1">
+
+        <span className="text-[9px] font-medium leading-3 opacity-75 sm:text-[11px]">
+
+          إلى
+
+        </span>
+
+        <bdi
+          dir="ltr"
+          title={
+            nextDay
+              ? "الإغلاق في اليوم التالي"
+              : undefined
+          }
+          className="font-black"
+        >
+
+          {closing}
+
+          {nextDay && (
+            <sup className="ml-0.5 text-[9px]">
+              *
+            </sup>
+          )}
+
+        </bdi>
+
+      </span>
+
+    </span>
+  );
+}
+
 function TimeValue({
   children,
 }: {
   children: ReactNode;
 }) {
+  if (
+    typeof children === "string" &&
+    /^\s*\d{1,2}:\d{2}\s*[–—-]\s*\d{1,2}:\d{2}\s*$/.test(
+      children
+    )
+  ) {
+    return (
+      <span className="inline-block text-[11px] font-black text-[#176ac8] sm:text-[13px]">
+
+        <ArabicTimeRange
+          range={children}
+        />
+
+      </span>
+    );
+  }
+
   return (
     <bdi
       dir="ltr"
       className="font-black tabular-nums text-[#176ac8]"
     >
+
       {children}
+
     </bdi>
   );
 }
@@ -971,62 +1077,271 @@ const COUNTRY_HOURS = [
 ];
 
 function CountryHoursTable() {
+  const caption =
+    "الأوقات محسوبة وفق التوقيت المحلي للدول المذكورة. تشير النجمة (*) إلى أن الإغلاق يقع في اليوم التالي.";
+
+  function renderMobileHours(range: string) {
+    const [opening, closing] = range.split(" – ");
+
+    function toMinutes(time: string) {
+      const [hours, minutes] = time
+        .split(":")
+        .map(Number);
+
+      return hours * 60 + minutes;
+    }
+
+    const nextDay =
+      toMinutes(closing) < toMinutes(opening);
+
+    return (
+      <div
+        dir="rtl"
+        className="grid grid-cols-2 items-center text-center tabular-nums"
+      >
+
+        <div className="min-w-0">
+
+          <bdi
+            dir="ltr"
+            className="whitespace-nowrap text-[12px] font-black"
+          >
+
+            {opening}
+
+          </bdi>
+
+        </div>
+
+        <div className="min-w-0 border-r border-black/10">
+
+          <bdi
+            dir="ltr"
+            className="whitespace-nowrap text-[12px] font-black"
+          >
+
+            {closing}
+
+            {nextDay && (
+              <sup className="ml-0.5 text-[9px]">
+                *
+              </sup>
+            )}
+
+          </bdi>
+
+        </div>
+
+      </div>
+    );
+  }
+
   return (
-    <DataTable
-      headers={[
-        "الدولة",
-        "التوقيت المحلي",
-        "الصيف الأمريكي",
-        "الشتاء الأمريكي",
-      ]}
-      widths={[
-        "24%",
-        "18%",
-        "29%",
-        "29%",
-      ]}
-      rows={COUNTRY_HOURS.map((item) => [
+    <>
 
-        <div
-          key="country"
-          className="flex w-full min-w-0 items-center justify-start gap-3 px-1 text-right sm:px-4"
-          dir="rtl"
-        >
+      {/* Desktop & Tablet */}
 
-          <img
-            src={`https://flagcdn.com/${item.flag}.svg`}
-            alt={`علم ${item.country}`}
-            width={30}
-            height={22}
-            loading="lazy"
-            className="!m-0 !block !h-[22px] !w-[30px] !max-w-none shrink-0 !rounded-[3px] border border-slate-200 object-cover"
-          />
+      <div className="hidden sm:block">
 
-          <span className="text-[14px] font-black text-[#102747] lg:text-[15px]">
-            {item.country}
-          </span>
+        <DataTable
+          headers={[
+            "الدولة",
+            "التوقيت المحلي",
+            "الصيف الأمريكي",
+            "الشتاء الأمريكي",
+          ]}
 
-        </div>,
+          widths={[
+            "24%",
+            "18%",
+            "29%",
+            "29%",
+          ]}
 
-        <bdi
-          key="zone"
-          dir="ltr"
-          className="font-semibold text-slate-600"
-        >
-          {item.zone}
-        </bdi>,
+          rows={COUNTRY_HOURS.map((item) => [
 
-        <TimeValue key="summer">
-          {item.summer}
-        </TimeValue>,
+            <div
+              key="country"
+              className="flex w-full min-w-0 items-center justify-start gap-3 px-1 text-right sm:px-4"
+              dir="rtl"
+            >
 
-        <TimeValue key="winter">
-          {item.winter}
-        </TimeValue>,
+              <img
+                src={`https://flagcdn.com/${item.flag}.svg`}
+                alt={`علم ${item.country}`}
+                width={30}
+                height={22}
+                loading="lazy"
+                className="!m-0 !block !h-[22px] !w-[30px] !max-w-none shrink-0 !rounded-[3px] border border-slate-200 object-cover"
+              />
 
-      ])}
-      caption="الأوقات محسوبة وفق التوقيت المحلي للدول المذكورة، وبافتراض ثبات مناطقها الزمنية الحالية. الإغلاق عند منتصف الليل أو بعده يقع في اليوم التالي."
-    />
+              <span className="text-[13px] font-black text-[#102747] lg:text-[15px]">
+
+                {item.country}
+
+              </span>
+
+            </div>,
+
+            <bdi
+              key="zone"
+              dir="ltr"
+              className="font-semibold text-slate-600"
+            >
+
+              {item.zone}
+
+            </bdi>,
+
+            <TimeValue key="summer">
+
+              {item.summer}
+
+            </TimeValue>,
+
+            <TimeValue key="winter">
+
+              {item.winter}
+
+            </TimeValue>,
+
+          ])}
+
+          caption={caption}
+        />
+
+      </div>
+
+      {/* Compact Mobile Country Cards */}
+
+      <figure
+        dir="rtl"
+        className="!my-5 overflow-hidden rounded-xl border border-[#dce6ef] bg-white sm:hidden"
+      >
+
+        <div className="bg-[#102747] px-3 py-3">
+
+          <h3 className="!m-0 text-[13px] font-black !text-white">
+
+            مواعيد جلسة نيويورك في الدول العربية
+
+          </h3>
+
+        </div>
+
+        <div className="bg-[#f5f8fc] p-2">
+
+          {/* Season Legend */}
+
+          <div className="mb-2 flex flex-wrap items-center justify-center gap-3 rounded-lg border border-[#dce6ef] bg-white px-2 py-2 text-[10px] font-bold text-slate-600">
+
+            <div className="flex items-center gap-1.5">
+
+              <Sun
+                size={14}
+                className="shrink-0 text-amber-600"
+              />
+
+              الصيف الأمريكي
+
+            </div>
+
+            <div className="flex items-center gap-1.5">
+
+              <Snowflake
+                size={14}
+                className="shrink-0 text-[#176ac8]"
+              />
+
+              الشتاء الأمريكي
+
+            </div>
+
+          </div>
+
+          <div className="grid grid-cols-2 gap-2">
+
+            {COUNTRY_HOURS.map((item) => (
+              <div
+                key={item.flag}
+                className="min-w-0 rounded-lg border border-[#dce6ef] bg-white p-2"
+              >
+
+                {/* Country Header */}
+
+                <div className="mb-1.5 flex items-center justify-center gap-1.5">
+
+                  <img
+                    src={`https://flagcdn.com/${item.flag}.svg`}
+                    alt={`علم ${item.country}`}
+                    loading="lazy"
+                    width={24}
+                    height={17}
+                    className="!m-0 !h-[17px] !w-[24px] shrink-0 rounded-[2px] object-cover"
+                  />
+
+                  <span className="text-[11px] font-black leading-4 text-[#102747]">
+
+                    {item.country}
+
+                  </span>
+
+                </div>
+
+                <div className="mb-1.5 text-center text-[9px] text-slate-400">
+
+                  <bdi dir="ltr">
+                    {item.zone}
+                  </bdi>
+
+                </div>
+
+                {/* Opening and Closing Labels */}
+
+                <div className="mb-1 grid grid-cols-2 text-center text-[10px] font-bold leading-3 text-slate-500">
+
+                  <span>الافتتاح</span>
+
+                  <span>الإغلاق</span>
+
+                </div>
+
+                <div className="space-y-1">
+
+                  {/* American Summer */}
+
+                  <div className="rounded-md bg-amber-50 px-1 py-1.5 text-amber-800">
+
+                    {renderMobileHours(item.summer)}
+
+                  </div>
+
+                  {/* American Winter */}
+
+                  <div className="rounded-md bg-[#edf5ff] px-1 py-1.5 text-[#176ac8]">
+
+                    {renderMobileHours(item.winter)}
+
+                  </div>
+
+                </div>
+
+              </div>
+            ))}
+
+          </div>
+
+        </div>
+
+        <figcaption className="border-t border-[#dce6ef] bg-[#f8fafc] px-3 py-2 text-center text-[10px] leading-5 text-slate-500">
+
+          {caption}
+
+        </figcaption>
+
+      </figure>
+
+    </>
   );
 }
 
@@ -1205,11 +1520,10 @@ function DaylightSavingCards() {
 ========================================================= */
 
 function SessionOverlapChart() {
-
   const sessions = [
     {
       name: "جلسة لندن",
-      flag: "🇬🇧",
+      flag: "gb",
       start: 3,
       end: 12,
       color: "#14876b",
@@ -1217,7 +1531,7 @@ function SessionOverlapChart() {
     },
     {
       name: "جلسة نيويورك",
-      flag: "🇺🇸",
+      flag: "us",
       start: 8,
       end: 17,
       color: "#176ac8",
@@ -1225,7 +1539,7 @@ function SessionOverlapChart() {
     },
     {
       name: "فترة التداخل",
-      flag: "🌐",
+      flag: null,
       start: 8,
       end: 12,
       color: "#d0a34e",
@@ -1234,19 +1548,18 @@ function SessionOverlapChart() {
   ];
 
   const ticks = [
-    0,
-    4,
-    8,
-    12,
-    16,
-    20,
-    24,
+    0, 4, 8, 12, 16, 20, 24,
   ];
 
   return (
-    <figure className="!my-6 overflow-hidden rounded-[16px] border border-[#dce6ef] bg-white">
+    <figure
+      dir="rtl"
+      className="!my-6 overflow-hidden rounded-[16px] border border-[#dce6ef] bg-white"
+    >
 
-      <div className="flex items-center gap-3 bg-[#102747] px-4 py-4 sm:px-5">
+      {/* Header */}
+
+      <div className="flex items-center gap-3 bg-[#102747] px-3 py-3.5 sm:px-5 sm:py-4">
 
         <ArrowLeftRight
           size={26}
@@ -1256,83 +1569,97 @@ function SessionOverlapChart() {
         <div className="min-w-0 flex-1">
 
           <div className="text-[15px] font-black !leading-6 !text-white sm:text-[20px]">
+
             تداخل جلسة لندن ونيويورك
+
           </div>
 
-          <div className="mt-1 text-[11px] leading-5 text-slate-300 sm:text-[12px]">
+          <div className="mt-1 text-[10px] leading-5 text-slate-300 sm:text-[12px]">
+
             الساعات المرجعية بتوقيت نيويورك المحلي
+
           </div>
 
         </div>
 
       </div>
 
-      <div className="space-y-5 p-3.5 sm:space-y-6 sm:p-5">
+      {/* Timeline Rows */}
+
+      <div className="space-y-4 p-3 sm:space-y-6 sm:p-5">
 
         {sessions.map((session) => (
-
           <div key={session.name}>
 
             <div className="mb-2 flex items-center justify-between gap-2">
 
-              <div className="flex min-w-0 items-center gap-2">
+              <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
 
-                <span
-                  aria-hidden="true"
-                  className="shrink-0 text-[22px] sm:text-[25px]"
-                >
-                  {session.flag}
-                </span>
+                {session.flag ? (
+                  <img
+                    src={`https://flagcdn.com/${session.flag}.svg`}
+                    alt={`علم ${session.name}`}
+                    loading="lazy"
+                    width={34}
+                    height={23}
+                    className="!m-0 !h-[18px] !w-[27px] shrink-0 rounded-[3px] object-cover sm:!h-[23px] sm:!w-[34px]"
+                  />
+                ) : (
+                  <Globe2
+                    size={22}
+                    className="shrink-0 text-amber-600"
+                  />
+                )}
 
                 <span className="text-[12px] font-black text-[#102747] sm:text-[15px]">
+
                   {session.name}
+
                 </span>
 
               </div>
 
-              <bdi
-                dir="ltr"
-                className="shrink-0 text-[11px] font-black tabular-nums text-slate-600 sm:text-[13px]"
-              >
-                {session.time}
-              </bdi>
+              <span className="shrink-0 text-[11px] font-black text-slate-600 sm:text-[13px]">
+
+                <ArabicTimeRange
+                  range={session.time}
+                />
+
+              </span>
 
             </div>
 
+            {/* RTL Timeline Bar */}
+
             <div
-              dir="ltr"
+              dir="rtl"
               className="relative h-8 overflow-hidden rounded-lg bg-[#edf2f7] sm:h-11"
             >
 
               {ticks.slice(1, -1).map((tick) => (
-
                 <div
                   key={tick}
                   style={{
-                    left: `${(tick / 24) * 100}%`,
+                    right: `${(tick / 24) * 100}%`,
                   }}
                   className="absolute inset-y-0 w-px bg-[#dce6ef]"
                 />
-
               ))}
 
               <div
                 style={{
-                  left:
-                    `${(session.start / 24) * 100}%`,
-
-                  width:
-                    `${((session.end - session.start) / 24) * 100}%`,
-
-                  backgroundColor:
-                    session.color,
+                  right: `${(session.start / 24) * 100}%`,
+                  width: `${
+                    ((session.end - session.start) / 24) * 100
+                  }%`,
+                  backgroundColor: session.color,
                 }}
                 className="absolute inset-y-0 flex items-center justify-center rounded-md"
               >
 
-                <span className="text-[11px] font-black !text-white sm:text-[14px]">
+                <span className="text-[10px] font-black !text-white sm:text-[14px]">
 
-                  {session.end - session.start}h
+                  {session.end - session.start} ساعات
 
                 </span>
 
@@ -1341,55 +1668,61 @@ function SessionOverlapChart() {
             </div>
 
           </div>
-
         ))}
 
+        {/* RTL Time Axis */}
+
         <div
-          dir="ltr"
+          dir="rtl"
           className="relative h-5"
         >
 
           {ticks.map((tick) => (
-
-            <span
+            <bdi
               key={tick}
+              dir="ltr"
               style={{
-                left: `${(tick / 24) * 100}%`,
+                right: `${(tick / 24) * 100}%`,
                 transform:
                   tick === 0
                     ? "none"
                     : tick === 24
-                      ? "translateX(-100%)"
-                      : "translateX(-50%)",
+                      ? "translateX(100%)"
+                      : "translateX(50%)",
               }}
               className="absolute top-0 whitespace-nowrap text-[9px] font-bold tabular-nums text-slate-500 sm:text-[11px]"
             >
 
               {String(tick).padStart(2, "0")}:00
 
-            </span>
-
+            </bdi>
           ))}
 
         </div>
 
-        <div className="flex items-center gap-3 rounded-xl border border-[#dce6ef] bg-[#f5f8fc] p-3.5">
+        {/* Overlap Summary */}
 
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white text-[#176ac8]">
+        <div className="flex items-center gap-2.5 rounded-xl border border-[#dce6ef] bg-[#f5f8fc] p-3 sm:gap-3 sm:p-3.5">
 
-            <Activity size={27} />
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#176ac8] sm:h-12 sm:w-12">
+
+            <Activity size={25} />
 
           </div>
 
           <div className="min-w-0 flex-1">
 
-            <div className="text-[14px] font-black !leading-6 text-[#102747] sm:text-[17px]">
+            <div className="text-[13px] font-black !leading-6 text-[#102747] sm:text-[17px]">
+
               أربع ساعات من النشاط المتزامن
+
             </div>
 
             <div className="mt-1 text-[11px] !leading-6 text-slate-600 sm:text-[13px]">
+
               تتزامن خلالها ساعات نشاط المؤسسات
               المالية في أوروبا وأمريكا الشمالية.
+
             </div>
 
           </div>
@@ -1398,11 +1731,13 @@ function SessionOverlapChart() {
 
       </div>
 
-      <figcaption className="border-t border-[#dce6ef] bg-[#f8fafc] px-3 py-3 text-center text-[11px] leading-6 text-slate-500">
-        الرسم توضيحي لفترة التداخل المعتادة. قد يمتد
-        التداخل حتى الساعة 13:00 بتوقيت نيويورك عند
-        اختلاف مواعيد الانتقال الموسمي بين بريطانيا
-        والولايات المتحدة.
+      <figcaption className="border-t border-[#dce6ef] bg-[#f8fafc] px-3 py-3 text-center text-[10px] leading-5 text-slate-500 sm:text-[11px] sm:leading-6">
+
+        الرسم توضيحي لفترة التداخل المعتادة.
+        قد يمتد التداخل حتى الساعة 13:00 بتوقيت
+        نيويورك عند اختلاف مواعيد الانتقال
+        الموسمي بين بريطانيا والولايات المتحدة.
+
       </figcaption>
 
     </figure>

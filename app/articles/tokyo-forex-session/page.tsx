@@ -318,6 +318,112 @@ function formatSession(offset: number) {
   return `${formatHour(offset)} – ${formatHour(9 + offset)}`;
 }
 
+function ArabicTimeRange({
+  range,
+}: {
+  range: string;
+}) {
+  const [opening, closing] = range
+    .split(/\s*[–—-]\s*/)
+    .map((time) => time.trim());
+
+  if (!opening || !closing) {
+    return <bdi dir="ltr">{range}</bdi>;
+  }
+
+  return (
+    <span
+      dir="rtl"
+      className="inline-flex flex-nowrap items-center justify-center gap-1 whitespace-nowrap tabular-nums sm:gap-1.5"
+    >
+
+      <span className="text-[10px] font-medium opacity-75 sm:text-[12px]">
+        من
+      </span>
+
+      <bdi dir="ltr" className="font-black">
+        {opening}
+      </bdi>
+
+      <span className="text-[10px] font-medium opacity-75 sm:text-[12px]">
+        إلى
+      </span>
+
+      <bdi dir="ltr" className="font-black">
+        {closing}
+      </bdi>
+
+    </span>
+  );
+}
+
+function ArabicSessionClock({
+  range,
+  showLabels = true,
+}: {
+  range: string;
+  showLabels?: boolean;
+}) {
+  const [opening, closing] = range
+    .split(/\s*[–—-]\s*/)
+    .map((time) => time.trim());
+
+  if (!opening || !closing) {
+    return <bdi dir="ltr">{range}</bdi>;
+  }
+
+  return (
+    <div
+      dir="rtl"
+      className="grid w-full grid-cols-2 items-center"
+    >
+
+      <div className="flex min-w-0 flex-col items-center gap-1">
+
+        {showLabels && (
+          <span className="text-[9px] font-medium leading-none opacity-75 sm:text-[11px]">
+
+            الافتتاح
+
+          </span>
+        )}
+
+        <bdi
+          dir="ltr"
+          className="whitespace-nowrap text-[11px] font-black leading-tight tabular-nums sm:text-[17px]"
+        >
+
+          {opening}
+
+        </bdi>
+
+      </div>
+
+      <div className="flex min-w-0 flex-col items-center gap-1 border-r border-black/10">
+
+        {showLabels && (
+          <span className="text-[9px] font-medium leading-none opacity-75 sm:text-[11px]">
+
+            الإغلاق
+
+          </span>
+        )}
+
+        <bdi
+          dir="ltr"
+          className="whitespace-nowrap text-[11px] font-black leading-tight tabular-nums sm:text-[17px]"
+        >
+
+          {closing}
+
+        </bdi>
+
+      </div>
+
+    </div>
+  );
+}
+
 /* =========================================================
    CURRENCY PAIRS
 ========================================================= */
@@ -501,11 +607,15 @@ function TokyoSessionSummary() {
         <div>
 
           <h3 className="!m-0 text-[16px] font-black !text-white sm:text-[23px]">
+
             جلسة طوكيو لتداول الفوركس
+
           </h3>
 
           <div className="mt-1 text-[10px] text-slate-300 sm:text-[12px]">
+
             Tokyo Forex Session
+
           </div>
 
         </div>
@@ -514,38 +624,47 @@ function TokyoSessionSummary() {
 
       </div>
 
-      <div className="grid grid-cols-2 gap-2 px-3 pb-3 sm:grid-cols-3 sm:gap-3 sm:px-5 sm:pb-5">
+      <div
+        dir="rtl"
+        className="grid grid-cols-2 gap-2 px-3 pb-3 sm:grid-cols-3 sm:gap-3 sm:px-5 sm:pb-5"
+      >
 
         {summary.map((item, index) => (
-
           <div
             key={item.label}
-            className={`rounded-xl bg-white p-3 text-center sm:p-5 ${
-              index === 2 ? "col-span-2 sm:col-span-1" : ""
+            className={`min-w-0 rounded-xl bg-white p-3 text-center sm:p-5 ${
+              index === 2
+                ? "col-span-2 sm:col-span-1"
+                : ""
             }`}
           >
 
-            <div className="flex items-center justify-center gap-2">
+            <div className="flex min-h-[27px] items-center justify-center gap-1.5 sm:gap-2">
 
               {item.flag && item.country && (
-                <Flag code={item.flag} country={item.country} />
+                <Flag
+                  code={item.flag}
+                  country={item.country}
+                />
               )}
 
               <span className="text-[10px] font-bold text-slate-500 sm:text-[12px]">
+
                 {item.label}
+
               </span>
 
             </div>
 
-            <div
-              dir="ltr"
-              className="mt-3 whitespace-nowrap text-[20px] font-black tabular-nums text-[#176ac8] sm:text-[24px] lg:text-[30px]"
-            >
-              {item.value}
+            <div className="mt-3 rounded-lg bg-[#edf5ff] px-2 py-2.5 text-[#176ac8] sm:py-3">
+
+              <ArabicSessionClock
+                range={item.value}
+              />
+
             </div>
 
           </div>
-
         ))}
 
       </div>
@@ -553,23 +672,35 @@ function TokyoSessionSummary() {
       <div className="grid grid-cols-2 gap-2 border-t border-white/10 px-4 py-3 text-center sm:px-6">
 
         <div>
+
           <div className="text-[10px] text-slate-300 sm:text-[12px]">
+
             مدة الجلسة المرجعية
+
           </div>
 
           <div className="mt-1 text-[18px] font-black text-white sm:text-[24px]">
+
             9 ساعات
+
           </div>
+
         </div>
 
         <div className="border-r border-white/10">
+
           <div className="text-[10px] text-slate-300 sm:text-[12px]">
+
             العملة الرئيسية المرتبطة بالجلسة
+
           </div>
 
           <div className="mt-1 text-[18px] font-black text-white sm:text-[24px]">
+
             JPY
+
           </div>
+
         </div>
 
       </div>
@@ -632,16 +763,27 @@ function SessionTimeline() {
       caption="رسم مرجعي بتوقيت UTC عند استخدام التوقيت القياسي في سيدني ولندن ونيويورك. لا يمثل بالضرورة تزامن التوقيت القياسي في المدن الثلاث في تاريخ محدد."
     >
 
-      <div dir="ltr" className="rounded-xl border border-slate-200 bg-white p-2.5 sm:p-4">
+      <div
+        dir="rtl"
+        className="rounded-xl border border-slate-200 bg-white p-2.5 sm:p-4"
+      >
 
-        <div className="mb-3 grid grid-cols-[65px_minmax(0,1fr)] gap-2 sm:grid-cols-[120px_minmax(0,1fr)] sm:gap-4">
+        <div className="mb-3 grid grid-cols-[78px_minmax(0,1fr)] gap-2 sm:grid-cols-[120px_minmax(0,1fr)] sm:gap-4">
 
           <div />
 
           <div className="flex justify-between text-[9px] font-bold text-slate-500 sm:text-[11px]">
 
             {["00", "06", "12", "18", "24"].map((hour) => (
-              <span key={hour}>{hour}</span>
+              <bdi
+                key={hour}
+                dir="ltr"
+                className="tabular-nums"
+              >
+
+                {hour}
+
+              </bdi>
             ))}
 
           </div>
@@ -651,18 +793,24 @@ function SessionTimeline() {
         <div className="space-y-3">
 
           {globalSessions.map((session) => (
-
             <div
               key={session.name}
-              className="grid grid-cols-[65px_minmax(0,1fr)] items-center gap-2 sm:grid-cols-[120px_minmax(0,1fr)] sm:gap-4"
+              className="grid grid-cols-[78px_minmax(0,1fr)] items-center gap-2 sm:grid-cols-[120px_minmax(0,1fr)] sm:gap-4"
             >
 
-              <div dir="rtl" className="flex items-center gap-1.5 sm:gap-2">
+              <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
 
-                <Flag code={session.flag} country={session.name} />
+                <img
+                  src={`https://flagcdn.com/${session.flag}.svg`}
+                  alt={`علم ${session.name}`}
+                  loading="lazy"
+                  className="!m-0 !h-[17px] !w-[25px] shrink-0 rounded-[3px] object-cover sm:!h-[27px] sm:!w-[40px]"
+                />
 
-                <span className="text-[10px] font-black text-[#102747] sm:text-[13px]">
+                <span className="min-w-0 text-[10px] font-black text-[#102747] sm:text-[13px]">
+
                   {session.name}
+
                 </span>
 
               </div>
@@ -670,46 +818,47 @@ function SessionTimeline() {
               <div className="relative h-8 overflow-hidden rounded-md bg-[#edf2f7] sm:h-10">
 
                 {[6, 12, 18].map((hour) => (
-
                   <div
                     key={hour}
-                    className="absolute inset-y-0 border-l border-white"
+                    className="absolute inset-y-0 border-r border-white"
                     style={{
-                      left: `${(hour / 24) * 100}%`,
+                      right: `${(hour / 24) * 100}%`,
                     }}
                   />
-
                 ))}
 
                 {session.segments.map((segment) => (
-
                   <div
                     key={`${segment.start}-${segment.end}`}
                     className="absolute inset-y-0 rounded-md"
                     style={{
-                      left: `${(segment.start / 24) * 100}%`,
-                      width: `${((segment.end - segment.start) / 24) * 100}%`,
+                      right: `${(segment.start / 24) * 100}%`,
+                      width: `${
+                        ((segment.end - segment.start) / 24) * 100
+                      }%`,
                       backgroundColor: session.color,
                     }}
                   />
-
                 ))}
 
               </div>
 
             </div>
-
           ))}
 
         </div>
 
       </div>
 
-      <div className="mt-3 flex items-center justify-center gap-2 text-[11px] font-bold text-[#09836f] sm:text-[13px]">
+      <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5 text-[11px] font-bold text-[#09836f] sm:gap-2 sm:text-[13px]">
 
-        <span className="h-3 w-3 rounded-sm bg-[#09836f]" />
+        <span className="h-3 w-3 shrink-0 rounded-sm bg-[#09836f]" />
 
-        جلسة طوكيو: 00:00 – 09:00 UTC
+        <span>جلسة طوكيو:</span>
+
+        <ArabicTimeRange range="00:00 – 09:00" />
+
+        <bdi dir="ltr">UTC</bdi>
 
       </div>
 
@@ -725,101 +874,187 @@ function CountrySessionHours() {
   return (
     <>
 
+      {/* Fixed Time Countries */}
+
       <Panel
         title="مواعيد جلسة طوكيو بتوقيت الدول العربية"
         caption="الأوقات بنظام 24 ساعة وفق التوقيت المحلي. لا تشمل العطلات أو أي توقفات خاصة بمنصات التداول."
       >
 
-        <div className="grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-4">
+        <div
+          dir="rtl"
+          className="grid grid-cols-3 gap-1.5 sm:gap-3 lg:grid-cols-4"
+        >
 
           {fixedTimeCountries.map((country) => (
-
             <div
               key={country.flag}
-              className="min-w-0 rounded-[10px] border border-[#dce6ef] bg-white p-2.5 sm:p-3.5"
+              className="min-w-0 rounded-lg border border-[#dce6ef] bg-white p-1.5 sm:rounded-xl sm:p-3.5"
             >
 
-              <div className="flex items-center gap-2">
+              <div className="mb-1.5 flex min-h-[20px] items-center justify-center gap-1 sm:mb-3 sm:gap-2">
 
-                <Flag code={country.flag} country={country.name} />
+                <img
+                  src={`https://flagcdn.com/${country.flag}.svg`}
+                  alt={`علم ${country.name}`}
+                  loading="lazy"
+                  className="!m-0 !h-[14px] !w-[20px] shrink-0 rounded-[2px] object-cover sm:!h-[25px] sm:!w-[36px]"
+                />
 
-                <span className="min-w-0 text-[11px] font-black leading-5 text-[#102747] sm:text-[13px]">
+                <span className="min-w-0 text-center text-[10px] font-black leading-4 text-[#102747] sm:text-[13px] sm:leading-5">
+
                   {country.name}
+
                 </span>
 
               </div>
 
-              <div
-                dir="ltr"
-                className="mt-2.5 whitespace-nowrap text-center text-[17px] font-black tabular-nums text-[#176ac8] sm:text-[21px]"
-              >
-                {formatSession(country.offset)}
+              <div className="rounded-md bg-[#edf5ff] px-0.5 py-2 text-[#176ac8] sm:px-2 sm:py-3">
+
+                <ArabicSessionClock
+                  range={formatSession(country.offset)}
+                />
+
               </div>
 
-              <div className="mt-1 hidden text-center text-[10px] text-slate-500 sm:block">
-                UTC+{country.offset}
+              <div className="mt-2 hidden text-center text-[10px] text-slate-500 sm:block">
+
+                <bdi dir="ltr">
+                  UTC+{country.offset}
+                </bdi>
+
               </div>
 
             </div>
-
           ))}
 
         </div>
 
       </Panel>
 
+      {/* Seasonal Time Countries */}
+
       <Panel
         title="الدول التي تطبق التوقيت الصيفي"
         caption="تختلف تواريخ تغيير الساعة بين مصر ولبنان وفلسطين. استخدم أداة ساعات الأسواق لمعرفة التوقيت المحلي الفعلي."
       >
 
-        <div className="grid grid-cols-1 gap-2 md:grid-cols-3 sm:gap-3">
+        {/* Season Legend */}
+
+        <div className="mb-2.5 flex flex-wrap items-center justify-center gap-3 rounded-lg border border-[#dce6ef] bg-white p-2 text-[10px] font-bold text-slate-600 sm:justify-start sm:text-[12px]">
+
+          <div className="flex items-center gap-1.5">
+
+            <span className="h-2.5 w-2.5 rounded-sm bg-[#176ac8]" />
+
+            التوقيت القياسي
+
+          </div>
+
+          <div className="flex items-center gap-1.5">
+
+            <span className="h-2.5 w-2.5 rounded-sm bg-[#09836f]" />
+
+            التوقيت الصيفي
+
+          </div>
+
+        </div>
+
+        <div
+          dir="rtl"
+          className="grid grid-cols-3 gap-1.5 sm:gap-3"
+        >
 
           {seasonalCountries.map((country) => (
-
             <div
               key={country.flag}
-              className="overflow-hidden rounded-xl border border-[#dce6ef] bg-white"
+              className="min-w-0 rounded-lg border border-[#dce6ef] bg-white p-1.5 sm:rounded-xl sm:p-3.5"
             >
 
-              <div className="flex items-center gap-2 border-b border-slate-100 bg-[#edf3fa] p-2.5 sm:p-3">
+              <div className="mb-1.5 flex items-center justify-center gap-1 sm:mb-3 sm:gap-2">
 
-                <Flag code={country.flag} country={country.name} />
+                <img
+                  src={`https://flagcdn.com/${country.flag}.svg`}
+                  alt={`علم ${country.name}`}
+                  loading="lazy"
+                  className="!m-0 !h-[14px] !w-[20px] shrink-0 rounded-[2px] object-cover sm:!h-[25px] sm:!w-[36px]"
+                />
 
-                <span className="text-[12px] font-black text-[#102747] sm:text-[14px]">
+                <span className="text-center text-[10px] font-black leading-4 text-[#102747] sm:text-[14px]">
+
                   {country.name}
+
                 </span>
 
               </div>
 
-              <div className="grid grid-cols-2 gap-2 p-2.5 sm:p-3">
+              {/* Mobile Opening and Closing Labels */}
 
-                <div className="rounded-lg bg-[#f4f7fb] p-2 text-center">
+              <div className="mb-1 grid grid-cols-2 text-center text-[9px] font-bold leading-3 text-slate-500 sm:hidden">
 
-                  <div className="text-[10px] text-slate-500 sm:text-[11px]">
+                <span>فتح</span>
+
+                <span>إغلاق</span>
+
+              </div>
+
+              <div className="space-y-1 sm:space-y-2">
+
+                {/* Standard Time */}
+
+                <div className="rounded-md bg-[#edf5ff] px-0.5 py-1.5 text-[#176ac8] sm:px-3 sm:py-3">
+
+                  <div className="mb-2 hidden text-center text-[11px] font-bold sm:block">
+
                     التوقيت القياسي
+
                   </div>
 
-                  <div
-                    dir="ltr"
-                    className="mt-2 whitespace-nowrap text-[15px] font-black text-[#102747] lg:text-[18px]"
-                  >
-                    {formatSession(country.standardOffset)}
+                  <div className="sm:hidden">
+
+                    <ArabicSessionClock
+                      range={formatSession(country.standardOffset)}
+                      showLabels={false}
+                    />
+
+                  </div>
+
+                  <div className="hidden sm:block">
+
+                    <ArabicSessionClock
+                      range={formatSession(country.standardOffset)}
+                    />
+
                   </div>
 
                 </div>
 
-                <div className="rounded-lg bg-[#eaf7f2] p-2 text-center">
+                {/* Summer Time */}
 
-                  <div className="text-[10px] text-emerald-700 sm:text-[11px]">
+                <div className="rounded-md bg-[#eaf7f2] px-0.5 py-1.5 text-[#09836f] sm:px-3 sm:py-3">
+
+                  <div className="mb-2 hidden text-center text-[11px] font-bold sm:block">
+
                     التوقيت الصيفي
+
                   </div>
 
-                  <div
-                    dir="ltr"
-                    className="mt-2 whitespace-nowrap text-[15px] font-black text-[#09836f] lg:text-[18px]"
-                  >
-                    {formatSession(country.summerOffset)}
+                  <div className="sm:hidden">
+
+                    <ArabicSessionClock
+                      range={formatSession(country.summerOffset)}
+                      showLabels={false}
+                    />
+
+                  </div>
+
+                  <div className="hidden sm:block">
+
+                    <ArabicSessionClock
+                      range={formatSession(country.summerOffset)}
+                    />
+
                   </div>
 
                 </div>
@@ -827,7 +1062,6 @@ function CountrySessionHours() {
               </div>
 
             </div>
-
           ))}
 
         </div>
@@ -896,7 +1130,7 @@ function SessionOverlaps() {
     {
       name: "طوكيو ولندن",
       flags: ["jp", "gb"],
-      duration: "1–2 ساعة",
+      duration: "ساعة إلى ساعتين",
       color: "#176ac8",
       rows: [
         {
@@ -922,34 +1156,43 @@ function SessionOverlaps() {
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
 
         {overlaps.map((overlap) => (
-
           <div
             key={overlap.name}
             className="overflow-hidden rounded-xl border border-[#dce6ef] bg-white"
           >
 
-            <div className="flex items-center justify-between gap-2 border-b border-[#dce6ef] bg-[#edf3fa] p-3 sm:p-4">
+            <div className="flex items-center justify-between gap-2 border-b border-[#dce6ef] bg-[#edf3fa] p-2.5 sm:p-4">
 
-              <div className="flex items-center gap-1.5 sm:gap-2">
+              <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
 
                 {overlap.flags.map((flag) => (
-                  <Flag key={flag} code={flag} country={flag} />
+                  <img
+                    key={flag}
+                    src={`https://flagcdn.com/${flag}.svg`}
+                    alt={`علم ${flag}`}
+                    loading="lazy"
+                    className="!m-0 !h-[17px] !w-[25px] shrink-0 rounded-[3px] object-cover sm:!h-[27px] sm:!w-[40px]"
+                  />
                 ))}
 
-                <span className="text-[12px] font-black text-[#102747] sm:text-[15px]">
+                <span className="text-[11px] font-black text-[#102747] sm:text-[15px]">
+
                   {overlap.name}
+
                 </span>
 
               </div>
 
               <span
-                className="shrink-0 rounded-lg px-2 py-1.5 text-[11px] font-black sm:text-[13px]"
+                className="shrink-0 rounded-lg px-2 py-1.5 text-[10px] font-black sm:text-[13px]"
                 style={{
                   color: overlap.color,
                   backgroundColor: `${overlap.color}12`,
                 }}
               >
+
                 {overlap.duration}
+
               </span>
 
             </div>
@@ -957,41 +1200,51 @@ function SessionOverlaps() {
             <div className="space-y-2 p-2.5 sm:p-3">
 
               {overlap.rows.map((row) => (
-
-                <div key={row.label} className="rounded-lg bg-[#f8fafc] p-2.5 sm:p-3">
+                <div
+                  key={row.label}
+                  className="rounded-lg bg-[#f8fafc] p-2.5 sm:p-3"
+                >
 
                   <div className="mb-2 text-[11px] font-bold text-slate-600 sm:text-[12px]">
+
                     {row.label}
+
                   </div>
 
                   <div className="grid grid-cols-2 gap-2 text-center">
 
-                    <div className="border-l border-slate-200">
+                    <div className="min-w-0 border-l border-slate-200">
 
                       <div className="text-[10px] text-slate-500">
+
                         UTC
+
                       </div>
 
-                      <div
-                        dir="ltr"
-                        className="mt-1.5 whitespace-nowrap text-[15px] font-black text-[#102747] sm:text-[18px]"
-                      >
-                        {row.utc}
+                      <div className="mt-1.5 text-[11px] font-black text-[#102747] sm:text-[16px]">
+
+                        <ArabicTimeRange
+                          range={row.utc}
+                        />
+
                       </div>
 
                     </div>
 
-                    <div>
+                    <div className="min-w-0">
 
                       <div className="text-[10px] text-slate-500">
+
                         توقيت السعودية
+
                       </div>
 
-                      <div
-                        dir="ltr"
-                        className="mt-1.5 whitespace-nowrap text-[15px] font-black text-[#176ac8] sm:text-[18px]"
-                      >
-                        {row.saudi}
+                      <div className="mt-1.5 text-[11px] font-black text-[#176ac8] sm:text-[16px]">
+
+                        <ArabicTimeRange
+                          range={row.saudi}
+                        />
+
                       </div>
 
                     </div>
@@ -999,13 +1252,11 @@ function SessionOverlaps() {
                   </div>
 
                 </div>
-
               ))}
 
             </div>
 
           </div>
-
         ))}
 
       </div>
@@ -1108,14 +1359,13 @@ function SessionActivity() {
       <div className="grid grid-cols-1 gap-2 md:grid-cols-3 sm:gap-3">
 
         {activityPhases.map((phase) => (
-
           <div
             key={phase.title}
             className="overflow-hidden rounded-xl border border-[#dce6ef] bg-white"
           >
 
             <div
-              className="flex items-center justify-between gap-2 p-3 md:block md:text-center sm:p-4"
+              className="flex items-center justify-between gap-2 p-2.5 md:block md:text-center sm:p-4"
               style={{
                 backgroundColor: phase.background,
               }}
@@ -1123,41 +1373,55 @@ function SessionActivity() {
 
               <span
                 className="text-[12px] font-black sm:text-[15px]"
-                style={{ color: phase.color }}
+                style={{
+                  color: phase.color,
+                }}
               >
+
                 {phase.title}
+
               </span>
 
               <div
-                dir="ltr"
-                style={{ color: phase.color }}
-                className="whitespace-nowrap text-[17px] font-black md:mt-2 sm:text-[22px]"
+                style={{
+                  color: phase.color,
+                }}
+                className="text-[13px] font-black md:mt-2 sm:text-[20px]"
               >
-                {phase.time}
+
+                <ArabicTimeRange
+                  range={phase.time}
+                />
+
               </div>
 
             </div>
 
-            <div className="p-3">
+            <div className="p-2.5 sm:p-3">
 
               <div className="flex items-center justify-between gap-2 text-[10px] text-slate-500 md:justify-center sm:text-[11px]">
 
                 <span>توقيت السعودية</span>
 
-                <span dir="ltr" className="font-black text-[#102747]">
-                  {phase.saudi}
+                <span className="font-black text-[#102747]">
+
+                  <ArabicTimeRange
+                    range={phase.saudi}
+                  />
+
                 </span>
 
               </div>
 
               <p className="!mb-0 !mt-2 text-[11px] leading-6 text-slate-600 sm:text-[12px]">
+
                 {phase.description}
+
               </p>
 
             </div>
 
           </div>
-
         ))}
 
       </div>
@@ -1540,73 +1804,118 @@ function StockExchangeComparison() {
 
       <div className="grid grid-cols-2 gap-2 sm:gap-3">
 
-        <div className="overflow-hidden rounded-xl border border-[#dce6ef] bg-white">
+        {/* Tokyo Forex Session */}
 
-          <div className="bg-[#edf4fc] p-3 text-center sm:p-4">
+        <div className="min-w-0 overflow-hidden rounded-xl border border-[#dce6ef] bg-white">
 
-            <div className="text-[12px] font-black text-[#102747] sm:text-[16px]">
+          <div className="flex min-h-[65px] flex-col justify-center bg-[#edf4fc] p-2.5 text-center sm:min-h-0 sm:p-4">
+
+            <div className="text-[11px] font-black leading-5 text-[#102747] sm:text-[16px]">
+
               جلسة طوكيو للفوركس
+
             </div>
 
             <div className="mt-1 text-[10px] text-slate-500 sm:text-[12px]">
+
               العملات الأجنبية
+
             </div>
 
           </div>
 
-          <div className="p-3 text-center sm:p-4">
+          <div className="p-2 text-center sm:p-4">
 
-            <div
-              dir="ltr"
-              className="whitespace-nowrap text-[19px] font-black text-[#176ac8] sm:text-[27px]"
-            >
-              09:00 – 18:00
+            <div className="rounded-lg bg-[#edf5ff] px-1 py-2.5 text-[#176ac8] sm:p-3">
+
+              <ArabicSessionClock
+                range="09:00 – 18:00"
+              />
+
             </div>
 
-            <div className="mt-2 text-[11px] text-slate-600 sm:text-[12px]">
+            <div className="mt-2 text-[10px] leading-5 text-slate-600 sm:text-[12px]">
+
               فترة نشاط مرجعية
+
             </div>
 
-            <div className="mt-3 rounded-lg bg-[#f1f5f9] p-2 text-[10px] font-bold leading-5 text-slate-600 sm:text-[12px]">
+            <div className="mt-2 rounded-lg bg-[#f1f5f9] p-2 text-[10px] font-bold leading-5 text-slate-600 sm:mt-3 sm:text-[12px]">
+
               سوق عالمي غير مركزي
+
             </div>
 
           </div>
 
         </div>
 
-        <div className="overflow-hidden rounded-xl border border-[#dce6ef] bg-white">
+        {/* Tokyo Stock Exchange */}
 
-          <div className="bg-[#eaf9f3] p-3 text-center sm:p-4">
+        <div className="min-w-0 overflow-hidden rounded-xl border border-[#dce6ef] bg-white">
 
-            <div className="text-[12px] font-black text-[#102747] sm:text-[16px]">
+          <div className="flex min-h-[65px] flex-col justify-center bg-[#eaf9f3] p-2.5 text-center sm:min-h-0 sm:p-4">
+
+            <div className="text-[11px] font-black leading-5 text-[#102747] sm:text-[16px]">
+
               بورصة طوكيو للأسهم
+
             </div>
 
             <div className="mt-1 text-[10px] text-slate-500 sm:text-[12px]">
+
               تداول الأسهم اليابانية
+
             </div>
 
           </div>
 
-          <div className="p-3 text-center sm:p-4">
+          <div className="p-2 text-center sm:p-4">
 
-            <div
-              dir="ltr"
-              className="whitespace-nowrap text-[18px] font-black text-[#09836f] sm:text-[23px]"
-            >
-              09:00 – 11:30
+            <div className="space-y-1.5">
+
+              <div className="rounded-lg bg-[#eaf9f3] px-1 py-2 text-[#09836f] sm:p-3">
+
+                <div className="mb-1 text-[9px] font-medium sm:text-[11px]">
+
+                  الفترة الصباحية
+
+                </div>
+
+                <div className="text-[11px] font-black sm:text-[18px]">
+
+                  <ArabicTimeRange
+                    range="09:00 – 11:30"
+                  />
+
+                </div>
+
+              </div>
+
+              <div className="rounded-lg bg-[#eaf9f3] px-1 py-2 text-[#09836f] sm:p-3">
+
+                <div className="mb-1 text-[9px] font-medium sm:text-[11px]">
+
+                  الفترة المسائية
+
+                </div>
+
+                <div className="text-[11px] font-black sm:text-[18px]">
+
+                  <ArabicTimeRange
+                    range="12:30 – 15:30"
+                  />
+
+                </div>
+
+              </div>
+
             </div>
 
-            <div
-              dir="ltr"
-              className="mt-2 whitespace-nowrap text-[18px] font-black text-[#09836f] sm:text-[23px]"
-            >
-              12:30 – 15:30
-            </div>
+            <div className="mt-2 rounded-lg bg-[#f1f5f9] p-2 text-[10px] font-bold leading-5 text-slate-600 sm:mt-3 sm:text-[12px]">
 
-            <div className="mt-3 rounded-lg bg-[#f1f5f9] p-2 text-[10px] font-bold leading-5 text-slate-600 sm:text-[12px]">
               استراحة ساعة بين الفترتين
+
             </div>
 
           </div>
@@ -1618,7 +1927,9 @@ function StockExchangeComparison() {
       <div className="mt-3 text-center text-[11px] sm:text-[12px]">
 
         <SourceLink href={sources[1].url}>
+
           مواعيد بورصة طوكيو الرسمية
+
         </SourceLink>
 
       </div>
