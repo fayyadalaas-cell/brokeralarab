@@ -585,7 +585,7 @@ const CURRENCIES = [
   {
     name: "اليورو",
     code: "EUR",
-    flag: "🇪🇺",
+    flag: "eu",
     weight: 57.6,
     color: "#176ac8",
     pair: "EUR/USD",
@@ -593,7 +593,7 @@ const CURRENCIES = [
   {
     name: "الين الياباني",
     code: "JPY",
-    flag: "🇯🇵",
+    flag: "jp",
     weight: 13.6,
     color: "#64748b",
     pair: "USD/JPY",
@@ -601,7 +601,7 @@ const CURRENCIES = [
   {
     name: "الجنيه الإسترليني",
     code: "GBP",
-    flag: "🇬🇧",
+    flag: "gb",
     weight: 11.9,
     color: "#0891b2",
     pair: "GBP/USD",
@@ -609,7 +609,7 @@ const CURRENCIES = [
   {
     name: "الدولار الكندي",
     code: "CAD",
-    flag: "🇨🇦",
+    flag: "ca",
     weight: 9.1,
     color: "#dc6470",
     pair: "USD/CAD",
@@ -617,7 +617,7 @@ const CURRENCIES = [
   {
     name: "الكرونة السويدية",
     code: "SEK",
-    flag: "🇸🇪",
+    flag: "se",
     weight: 4.2,
     color: "#d6a84e",
     pair: "USD/SEK",
@@ -625,7 +625,7 @@ const CURRENCIES = [
   {
     name: "الفرنك السويسري",
     code: "CHF",
-    flag: "🇨🇭",
+    flag: "ch",
     weight: 3.6,
     color: "#31947d",
     pair: "USD/CHF",
@@ -669,9 +669,14 @@ function CurrencyWeights() {
             <div key={currency.code}>
               <div className="mb-1.5 flex items-center justify-between gap-2">
                 <div className="flex min-w-0 items-center gap-2">
-                  <span className="text-xl">
-                    {currency.flag}
-                  </span>
+                  <img
+  src={`https://flagcdn.com/${currency.flag}.svg`}
+  alt={`علم ${currency.name}`}
+  width={30}
+  height={22}
+  loading="lazy"
+  className="!m-0 !h-[22px] !w-[30px] shrink-0 !rounded-[3px] border border-slate-200 object-cover"
+/>
 
                   <span className="text-[12px] font-bold text-[#102747] sm:text-sm">
                     {currency.name}
@@ -783,9 +788,14 @@ function SensitivityAnalysis() {
               }
             >
               <td className="border-b border-slate-100 p-2.5">
-                <span className="ml-1 text-lg">
-                  {item.flag}
-                </span>
+                <img
+  src={`https://flagcdn.com/${item.flag}.svg`}
+  alt={`علم ${item.name}`}
+  width={26}
+  height={19}
+  loading="lazy"
+  className="!my-0 !mr-0 !ml-2 !inline-block !h-[19px] !w-[26px] !rounded-[3px] border border-slate-200 object-cover align-middle"
+/>
 
                 <span
                   dir="ltr"
