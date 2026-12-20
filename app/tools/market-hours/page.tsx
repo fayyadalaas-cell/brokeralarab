@@ -225,75 +225,56 @@ const forexSessions = [
 const stockExchanges = [
   {
     flag: "🇺🇸",
-
     name: "السوق الأمريكي",
-
     english: "NYSE / Nasdaq",
-
     timezone: "نيويورك",
-
     open: "09:30",
-
     close: "16:00",
-
     note: "جلسة التداول العادية للأسهم",
-
     source: "https://www.nyse.com/markets/hours-calendars",
-  },
 
+    articleHref: "/articles/us-stock-market-hours",
+    articleLabel: "دليل البورصة الأمريكية",
+  },
   {
     flag: "🇬🇧",
-
     name: "بورصة لندن",
-
     english: "London Stock Exchange",
-
     timezone: "لندن",
-
     open: "08:00",
-
     close: "16:30",
-
     note: "ساعات التداول الاعتيادية",
-
     source: "https://www.londonstockexchange.com/",
-  },
 
+    articleHref: "/articles/london-stock-exchange-hours",
+    articleLabel: "دليل بورصة لندن",
+  },
   {
     flag: "🇯🇵",
-
     name: "بورصة طوكيو",
-
     english: "Tokyo Stock Exchange",
-
     timezone: "طوكيو",
-
     open: "09:00",
-
     close: "15:30",
-
     note: "استراحة من 11:30 إلى 12:30",
-
     source:
       "https://www.jpx.co.jp/english/equities/trading/domestic/01.html",
-  },
 
+    articleHref: null,
+    articleLabel: null,
+  },
   {
     flag: "🇦🇺",
-
     name: "بورصة سيدني",
-
     english: "Australian Securities Exchange",
-
     timezone: "سيدني",
-
     open: "10:00",
-
     close: "16:00",
-
     note: "ساعات التداول المستمر تقريباً",
-
     source: "https://www.asx.com.au/",
+
+    articleHref: null,
+    articleLabel: null,
   },
 ];
 
@@ -1479,151 +1460,225 @@ export default function MarketHoursPage() {
           04 — FOREX TRADING SESSIONS
       ====================================================== */}
 
-      <section
-        id="forex-sessions"
-        className={`${containerClass} scroll-mt-24 py-4 sm:py-6`}
-      >
+      {/* =====================================================
+    04 — FOREX TRADING SESSIONS
+====================================================== */}
 
-        <div className={panelClass}>
+<section
+  id="forex-sessions"
+  className={`${containerClass} scroll-mt-24 py-4 sm:py-6`}
+>
 
-          <SectionHeader
-            eyebrow="سوق العملات الأجنبية"
-            title="جلسات تداول الفوركس العالمية"
-            description="ينتقل النشاط في سوق العملات بين أربعة مراكز مالية رئيسية. تعرف على خصائص كل جلسة ومواعيدها المرجعية بالتوقيت المحلي للمدينة."
+  <div className={panelClass}>
+
+    <SectionHeader
+      eyebrow="سوق العملات الأجنبية"
+      title="جلسات تداول الفوركس العالمية"
+      description="ينتقل النشاط في سوق العملات بين أربعة مراكز مالية رئيسية. تعرف على مواعيد افتتاح وإغلاق كل جلسة، وأهم العملات وخصائص التداول."
+    />
+
+    <div className="grid grid-cols-1 gap-3 p-3 sm:grid-cols-2 sm:p-5 xl:grid-cols-4">
+
+      {forexSessions.map((session) => (
+
+        <Link
+          key={session.id}
+          href={`/articles/${session.id}-forex-session`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`اقرأ دليل ${session.name} للفوركس — يفتح في تبويب جديد`}
+          className="group relative flex min-w-0 flex-col overflow-hidden rounded-[18px] border border-slate-200 bg-[#fbfdff] p-3.5 !no-underline transition-all duration-300 hover:border-blue-300 hover:bg-white hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600 sm:p-5"
+        >
+
+          {/* Session Accent */}
+
+          <div
+            className="absolute inset-x-0 top-0 h-[4px]"
+            style={{
+              backgroundColor: session.color,
+            }}
           />
 
-          <div className="grid grid-cols-1 gap-3 p-3 sm:grid-cols-2 sm:p-5 xl:grid-cols-4">
+          {/* Session Header */}
 
-            {forexSessions.map((session, index) => (
+          <div className="flex min-w-0 items-center gap-3">
 
-              <article
-                key={session.id}
-                className="relative flex min-w-0 flex-col overflow-hidden rounded-[18px] border border-slate-200 bg-[#fbfdff] p-4 sm:p-5"
-              >
+            <div className="flex h-[43px] w-[58px] shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white shadow-sm sm:h-[54px] sm:w-[76px]">
 
-                <div
-                  className="absolute inset-x-0 top-0 h-[4px]"
-                  style={{
-                    backgroundColor: session.color,
-                  }}
-                />
+              <CountryFlag
+                flag={session.flag}
+                className="h-[27px] w-[41px] sm:h-[34px] sm:w-[51px]"
+              />
 
-                <div className="flex items-center justify-between gap-3">
+            </div>
 
-                  <div className="flex h-[54px] w-[76px] shrink-0 items-center justify-center rounded-[13px] border border-slate-200 bg-white shadow-sm">
+            <div className="min-w-0 flex-1">
 
-  <CountryFlag
-    flag={session.flag}
-    className="h-[34px] w-[51px]"
-  />
+              <h3 className="!m-0 text-[16px] font-black leading-6 text-[#102747] transition group-hover:text-brand-600 sm:text-[18px]">
 
-</div>
+                {session.name}
 
-                  <span
-                    dir="ltr"
-                    className="text-[24px] font-black leading-none text-slate-200"
-                  >
+              </h3>
 
-                    {String(index + 1).padStart(2, "0")}
+              <div className="mt-1 text-[10px] font-bold leading-4 text-slate-500">
 
-                  </span>
+                {session.english} · {session.region}
 
-                </div>
+              </div>
 
-                <h3 className="mt-4 text-[18px] font-black text-[#102747]">
-
-                  {session.name}
-
-                </h3>
-
-                <div className="mt-1 text-[10px] font-bold text-slate-500">
-
-                  {session.english} · {session.region}
-
-                </div>
-
-                <div className="mt-4 rounded-[13px] border border-slate-200 bg-white p-3 text-center">
-
-                  <div
-                    dir="ltr"
-                    className="text-[21px] font-black tabular-nums"
-                    style={{
-                      color: session.color,
-                    }}
-                  >
-
-                    {session.open} – {session.close}
-
-                  </div>
-
-                  <div className="mt-1 text-[10px] font-bold text-slate-500">
-
-                    {session.timezone}
-
-                  </div>
-
-                </div>
-
-                <p className="mt-4 text-[12px] font-medium leading-7 text-slate-600">
-
-                  {session.description}
-
-                </p>
-
-                <p className="mb-4 mt-3 flex-1 text-[11px] leading-7 text-slate-500">
-
-                  {session.characteristics}
-
-                </p>
-
-                <div className="border-t border-slate-200 pt-3">
-
-                  <div className="mb-2 text-[10px] font-bold text-slate-500">
-
-                    أمثلة لأزواج عملات مرتبطة بالجلسة
-
-                  </div>
-
-                  <div
-                    dir="ltr"
-                    className="flex flex-wrap gap-1.5"
-                  >
-
-                    {session.pairs.map((pair) => (
-
-                      <span
-                        key={pair}
-                        className="rounded-md border border-blue-100 bg-[#edf4fc] px-2 py-1 text-[10px] font-black text-brand-600"
-                      >
-
-                        {pair}
-
-                      </span>
-
-                    ))}
-
-                  </div>
-
-                </div>
-
-              </article>
-
-            ))}
+            </div>
 
           </div>
 
-          <div className="border-t border-slate-100 bg-[#f8fafc] px-4 py-3 text-[11px] font-medium leading-6 text-slate-500 sm:px-6">
+          {/* Opening & Closing Hours */}
 
-            ساعات الجلسات تمثل فترات نشاط مرجعية
-            متعارفاً عليها، وليست ساعات تداول رسمية
-            لبورصات مستقلة. لا تعني أزواج العملات
-            المذكورة أنها الأكثر ربحية خلال الجلسة.
+          <div className="mt-3 rounded-[13px] border border-slate-200 bg-white p-3 text-center sm:mt-4">
+
+            <div
+              dir="rtl"
+              className="grid grid-cols-2 items-center"
+              style={{
+                color: session.color,
+              }}
+            >
+
+              <div className="min-w-0">
+
+                <div className="text-[10px] font-medium opacity-80 sm:text-[11px]">
+
+                  الافتتاح
+
+                </div>
+
+                <bdi
+                  dir="ltr"
+                  className="mt-1 block text-[21px] font-black leading-tight tabular-nums sm:text-[24px]"
+                >
+
+                  {session.open}
+
+                </bdi>
+
+              </div>
+
+              <div className="min-w-0 border-r border-slate-200">
+
+                <div className="text-[10px] font-medium opacity-80 sm:text-[11px]">
+
+                  الإغلاق
+
+                </div>
+
+                <bdi
+                  dir="ltr"
+                  className="mt-1 block text-[21px] font-black leading-tight tabular-nums sm:text-[24px]"
+                >
+
+                  {session.close}
+
+                </bdi>
+
+              </div>
+
+            </div>
+
+            <div className="mt-2 text-[10px] font-bold text-slate-500">
+
+              {session.timezone}
+
+            </div>
 
           </div>
 
-        </div>
+          {/* Session Description */}
 
-      </section>
+          <p className="mb-0 mt-3 text-[11px] font-medium leading-6 text-slate-600 sm:mt-4 sm:text-[12px] sm:leading-7">
+
+            {session.description}
+
+          </p>
+
+          <p className="mb-3 mt-2 hidden flex-1 text-[11px] leading-7 text-slate-500 sm:block">
+
+            {session.characteristics}
+
+          </p>
+
+          {/* Currency Pairs */}
+
+          <div className="mt-3 border-t border-slate-200 pt-3 sm:mt-auto">
+
+            <div className="mb-2 text-[10px] font-bold text-slate-500">
+
+              أزواج عملات مرتبطة بالجلسة
+
+            </div>
+
+            <div
+              dir="ltr"
+              className="flex flex-wrap gap-1.5"
+            >
+
+              {session.pairs.map((pair) => (
+                <span
+                  key={pair}
+                  className="rounded-md border border-blue-100 bg-[#edf4fc] px-2 py-1 text-[10px] font-black text-brand-600"
+                >
+
+                  {pair}
+
+                </span>
+              ))}
+
+            </div>
+
+          </div>
+
+          {/* Article Link */}
+
+          <div
+            className="mt-3 flex min-h-[40px] items-center justify-between gap-2 rounded-lg border bg-white px-3 py-2 text-[11px] font-black transition group-hover:bg-slate-50 sm:text-[12px]"
+            style={{
+              color: session.color,
+              borderColor: `${session.color}35`,
+            }}
+          >
+
+            <span>
+
+              اقرأ دليل {session.name}
+
+            </span>
+
+            <span
+              aria-hidden="true"
+              className="shrink-0 text-[17px] leading-none"
+            >
+
+              ↗
+
+            </span>
+
+          </div>
+
+        </Link>
+
+      ))}
+
+    </div>
+
+    <div className="border-t border-slate-100 bg-[#f8fafc] px-4 py-3 text-[11px] font-medium leading-6 text-slate-500 sm:px-6">
+
+      ساعات الجلسات تمثل فترات نشاط مرجعية
+      متعارفاً عليها، وليست ساعات تداول رسمية
+      لبورصات مستقلة. لا تعني أزواج العملات
+      المذكورة أنها الأكثر ربحية خلال الجلسة.
+
+    </div>
+
+  </div>
+
+</section>
 
       {/* =====================================================
           05 — SESSION OVERLAPS & MARKET LIQUIDITY
@@ -1835,128 +1890,190 @@ export default function MarketHoursPage() {
           06 — STOCK EXCHANGE HOURS
       ====================================================== */}
 
-      <section
-        id="stock-exchanges"
-        className={`${containerClass} scroll-mt-24 py-4 sm:py-6`}
-      >
+      {/* =====================================================
+    06 — STOCK EXCHANGE HOURS
+====================================================== */}
 
-        <div className={panelClass}>
+<section
+  id="stock-exchanges"
+  className={`${containerClass} scroll-mt-24 py-4 sm:py-6`}
+>
 
-          <SectionHeader
-            eyebrow="أسواق الأسهم العالمية"
-            title="ساعات تداول البورصات العالمية"
-            description="تختلف ساعات البورصات الرسمية عن جلسات الفوركس. فيما يلي مواعيد التداول المعتادة بالتوقيت المحلي لكل سوق."
-          />
+  <div className={panelClass}>
 
-          <div className="grid grid-cols-2 gap-3 p-3 sm:p-5 xl:grid-cols-4">
+    <SectionHeader
+      eyebrow="أسواق الأسهم العالمية"
+      title="ساعات تداول البورصات العالمية"
+      description="تختلف ساعات البورصات الرسمية عن جلسات الفوركس. فيما يلي مواعيد التداول المعتادة بالتوقيت المحلي لكل سوق."
+    />
 
-            {stockExchanges.map((market) => (
+    <div className="grid grid-cols-2 gap-2 p-3 sm:gap-3 sm:p-5 xl:grid-cols-4">
 
-              <article
-                key={market.name}
-                className="flex min-w-0 flex-col rounded-[16px] border border-slate-200 bg-[#fbfdff] p-3 sm:p-5"
+      {stockExchanges.map((market) => (
+
+        <article
+          key={market.name}
+          className="flex min-w-0 flex-col rounded-[16px] border border-slate-200 bg-[#fbfdff] p-2.5 sm:p-5"
+        >
+
+          {/* Exchange Header */}
+
+          <div className="flex min-h-[50px] min-w-0 items-center gap-2 sm:min-h-[60px] sm:gap-3">
+
+            <div className="flex h-[32px] w-[43px] shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white shadow-sm sm:h-[48px] sm:w-[65px]">
+
+              <CountryFlag
+                flag={market.flag}
+                className="h-[20px] w-[30px] sm:h-[29px] sm:w-[44px]"
+              />
+
+            </div>
+
+            <div className="min-w-0 flex-1">
+
+              <h3 className="!m-0 text-[11px] font-black leading-5 text-[#102747] sm:text-[17px] sm:leading-6">
+
+                {market.name}
+
+              </h3>
+
+              <p className="!mb-0 !mt-1 text-[9px] font-semibold leading-[1.5] text-slate-500 sm:text-[11px] sm:leading-5">
+
+                {market.english}
+
+              </p>
+
+            </div>
+
+          </div>
+
+          {/* Opening & Closing Hours */}
+
+          <div
+            dir="rtl"
+            className="mt-3 grid grid-cols-2 gap-1.5 sm:mt-4 sm:gap-2"
+          >
+
+            {/* Opening */}
+
+            <div className="rounded-lg border border-emerald-100 bg-emerald-50/70 px-1 py-2 text-center sm:p-3">
+
+              <div className="text-[9px] font-bold text-emerald-700 sm:text-[11px]">
+
+                الافتتاح
+
+              </div>
+
+              <div
+                dir="ltr"
+                className="mt-1 whitespace-nowrap text-[15px] font-black tabular-nums text-emerald-700 sm:text-[22px]"
               >
 
-                <span className="text-[25px] sm:text-[30px]">
+                {market.open}
 
-                  {market.flag}
+              </div>
+
+            </div>
+
+            {/* Closing */}
+
+            <div className="rounded-lg border border-slate-200 bg-slate-50 px-1 py-2 text-center sm:p-3">
+
+              <div className="text-[9px] font-bold text-slate-600 sm:text-[11px]">
+
+                الإغلاق
+
+              </div>
+
+              <div
+                dir="ltr"
+                className="mt-1 whitespace-nowrap text-[15px] font-black tabular-nums text-brand-600 sm:text-[22px]"
+              >
+
+                {market.close}
+
+              </div>
+
+            </div>
+
+          </div>
+
+          {/* Market Time Zone */}
+
+          <div className="mt-2.5 text-center text-[10px] font-bold text-slate-500 sm:mt-3">
+
+            بتوقيت {market.timezone}
+
+          </div>
+
+          {/* Market Note */}
+
+          <p className="mb-3 mt-1.5 flex-1 text-center text-[10px] leading-5 text-slate-500 sm:mt-2 sm:text-[11px]">
+
+            {market.note}
+
+          </p>
+
+          {/* Exchange Article & Official Source */}
+
+          <div className="mt-auto flex flex-col gap-2 border-t border-slate-200 pt-2.5 sm:pt-3">
+
+            {market.articleHref && market.articleLabel && (
+
+              <Link
+                href={market.articleHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-[36px] items-center justify-center gap-1.5 rounded-lg border border-blue-100 bg-[#edf5ff] px-1.5 py-2 text-center text-[10px] font-black text-brand-600 !no-underline transition hover:border-blue-300 hover:bg-blue-100 sm:min-h-[40px] sm:px-3 sm:text-[12px]"
+              >
+
+                {market.articleLabel}
+
+                <span
+                  aria-hidden="true"
+                  className="shrink-0 text-[13px]"
+                >
+
+                  ↗
 
                 </span>
 
-                <h3 className="mt-2 text-[13px] font-black leading-6 text-[#102747] sm:text-[17px]">
+              </Link>
 
-                  {market.name}
+            )}
 
-                </h3>
+            <a
+              href={market.source}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-center text-[10px] font-bold text-slate-500 transition hover:text-brand-600 hover:underline sm:text-[11px]"
+            >
 
-                <p className="mt-1 min-h-[32px] text-[9px] font-semibold leading-4 text-slate-500 sm:text-[11px] sm:leading-5">
+              المصدر الرسمي ↗
 
-                  {market.english}
-
-                </p>
-
-                <div className="mt-3 grid grid-cols-2 gap-1.5 sm:gap-2">
-
-                  <div className="rounded-lg border border-emerald-100 bg-emerald-50/70 p-2 text-center sm:p-3">
-
-                    <div className="text-[9px] font-bold text-emerald-700 sm:text-[10px]">
-
-                      الافتتاح
-
-                    </div>
-
-                    <div
-                      dir="ltr"
-                      className="mt-1 text-[15px] font-black tabular-nums text-emerald-700 sm:text-[22px]"
-                    >
-
-                      {market.open}
-
-                    </div>
-
-                  </div>
-
-                  <div className="rounded-lg border border-slate-200 bg-slate-50 p-2 text-center sm:p-3">
-
-                    <div className="text-[9px] font-bold text-slate-600 sm:text-[10px]">
-
-                      الإغلاق
-
-                    </div>
-
-                    <div
-                      dir="ltr"
-                      className="mt-1 text-[15px] font-black tabular-nums text-brand-600 sm:text-[22px]"
-                    >
-
-                      {market.close}
-
-                    </div>
-
-                  </div>
-
-                </div>
-
-                <div className="mt-3 text-center text-[10px] font-bold text-slate-500">
-
-                  بتوقيت {market.timezone}
-
-                </div>
-
-                <p className="mb-3 mt-2 flex-1 text-center text-[10px] leading-5 text-slate-500 sm:text-[11px]">
-
-                  {market.note}
-
-                </p>
-
-                <a
-                  href={market.source}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="border-t border-slate-100 pt-3 text-center text-[10px] font-black text-brand-600 hover:underline"
-                >
-
-                  المصدر الرسمي ↗
-
-                </a>
-
-              </article>
-
-            ))}
+            </a>
 
           </div>
 
-          <div className="border-t border-amber-100 bg-amber-50/70 px-4 py-3 text-[11px] font-medium leading-6 text-amber-900 sm:px-6">
+        </article>
 
-            لا تشمل هذه المواعيد جلسات ما قبل
-            الافتتاح وما بعد الإغلاق والمزادات
-            والعطلات الرسمية والإغلاقات المبكرة.
+      ))}
 
-          </div>
+    </div>
 
-        </div>
+    {/* Exchange Hours Notice */}
 
-      </section>
+    <div className="border-t border-amber-100 bg-amber-50/70 px-4 py-3 text-[11px] font-medium leading-6 text-amber-900 sm:px-6">
+
+      لا تشمل هذه المواعيد جلسات ما قبل
+      الافتتاح وما بعد الإغلاق والمزادات
+      والعطلات الرسمية والإغلاقات المبكرة.
+
+    </div>
+
+  </div>
+
+</section>
 
       {/* =====================================================
           07 — FOREX VS STOCKS VS GOLD

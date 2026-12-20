@@ -197,19 +197,23 @@ const stockExchanges = [
     close: "16:00",
     note: "Regular equity trading session",
     source: "https://www.nyse.com/markets/hours-calendars",
-  },
 
+    articleHref: "/en/articles/us-stock-market-hours",
+    articleLabel: "US Stock Market Guide",
+  },
   {
     flag: "gb",
     name: "London Stock Exchange",
-    english: "London Stock Exchange — LSE",
+    english: "LSE",
     timezone: "London",
     open: "08:00",
     close: "16:30",
     note: "Regular trading hours",
     source: "https://www.londonstockexchange.com/",
-  },
 
+    articleHref: "/en/articles/london-stock-exchange-hours",
+    articleLabel: "London Stock Exchange Guide",
+  },
   {
     flag: "jp",
     name: "Tokyo Stock Exchange",
@@ -220,8 +224,10 @@ const stockExchanges = [
     note: "Lunch break: 11:30–12:30",
     source:
       "https://www.jpx.co.jp/english/equities/trading/domestic/01.html",
-  },
 
+    articleHref: null,
+    articleLabel: null,
+  },
   {
     flag: "au",
     name: "Australian Stock Market",
@@ -231,6 +237,9 @@ const stockExchanges = [
     close: "16:00",
     note: "Approximate continuous trading hours",
     source: "https://www.asx.com.au/",
+
+    articleHref: null,
+    articleLabel: null,
   },
 ];
 
@@ -240,55 +249,52 @@ const stockExchanges = [
 
 const relatedArticles = [
   {
+    title: "Forex Market Opening and Closing Times",
+
+    description:
+      "Discover global forex trading hours, weekly market openings, closures and the major trading session overlaps.",
+
+    href: "/en/articles/forex-market-hours",
+
+    label: "Markets & Economy",
+
+    icon: "clock",
+  },
+  {
+    title: "Gold and Forex Holiday Trading Hours 2026",
+
+    description:
+      "Explore Christmas and New Year trading schedules, market closures and exceptional changes to forex and gold trading hours.",
+
+    href: "/en/articles/gold-forex-holiday-trading-hours-2026",
+
+    label: "Markets & Economy",
+
+    icon: "clock",
+  },
+  {
     title: "Best Time to Trade Gold",
 
     description:
-      "Explore gold market activity during major global trading sessions and periods of increased liquidity and volatility.",
+      "Explore gold market activity across major global trading sessions and periods of increased liquidity and volatility.",
 
     href: "/en/articles/best-time-to-trade-gold",
 
-    label: "Markets & Economics",
+    label: "Markets & Economy",
 
     icon: "chart",
   },
-
   {
-    title: "How to Trade Gold for Beginners",
+    title: "Fixed vs Variable Spreads",
 
     description:
-      "A comprehensive guide to XAUUSD, position sizing, leverage, trading costs and risk management.",
+      "Understand how market liquidity, trading sessions and different spread structures affect forex trading costs.",
 
-    href: "/en/articles/gold-trading-for-beginners",
+    href: "/en/articles/fixed-vs-variable-spread",
 
     label: "Trading Guides",
 
     icon: "book",
-  },
-
-  {
-    title: "How Gold Reacts to Federal Reserve Decisions",
-
-    description:
-      "Explore the relationship between gold prices, US interest rate decisions and monetary policy.",
-
-    href: "/en/articles/gold-reaction-fed-decisions",
-
-    label: "Markets & Economics",
-
-    icon: "chart",
-  },
-
-  {
-    title: "How US Inflation Affects Gold Prices",
-
-    description:
-      "Understand how inflation data, the US dollar and real yields can influence movements in gold prices.",
-
-    href: "/en/articles/us-inflation-impact-on-gold",
-
-    label: "Markets & Economics",
-
-    icon: "chart",
   },
 ];
 
@@ -1358,146 +1364,230 @@ export default function MarketHoursPage() {
           04 — FOREX TRADING SESSIONS
       ====================================================== */}
 
-      <section
-        id="forex-sessions"
-        className={`${containerClass} scroll-mt-24 py-4 sm:py-6`}
-      >
+      {/* =====================================================
+    04 — FOREX TRADING SESSIONS
+====================================================== */}
 
-        <div className={panelClass}>
+<section
+  id="forex-sessions"
+  className={`${containerClass} scroll-mt-24 py-4 sm:py-6`}
+>
 
-          <SectionHeader
-            eyebrow="Foreign Exchange Market"
-            title="The Four Major Forex Trading Sessions"
-            description="Forex activity moves between four major international financial centres. Explore the characteristics and conventional local trading hours of each session."
+  <div className={panelClass}>
+
+    <SectionHeader
+      eyebrow="Foreign Exchange Market"
+      title="The Four Major Forex Trading Sessions"
+      description="Explore the opening and closing times, major currency pairs and market characteristics of the four global forex trading sessions."
+    />
+
+    <div className="grid grid-cols-1 gap-3 p-3 sm:grid-cols-2 sm:p-5 xl:grid-cols-4">
+
+      {forexSessions.map((session) => (
+
+        <Link
+          key={session.id}
+          href={`/en/articles/${session.id}-forex-session`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Read the ${session.name} forex guide — opens in a new tab`}
+          className="group relative flex min-w-0 flex-col overflow-hidden rounded-[18px] border border-slate-200 bg-[#fbfdff] p-3.5 !no-underline transition-all duration-300 hover:border-blue-300 hover:bg-white hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600 sm:p-5"
+        >
+
+          {/* Session Accent */}
+
+          <div
+            className="absolute inset-x-0 top-0 h-[4px]"
+            style={{
+              backgroundColor: session.color,
+            }}
           />
 
-          <div className="grid grid-cols-1 gap-3 p-3 sm:grid-cols-2 sm:p-5 xl:grid-cols-4">
+          {/* Session Header */}
 
-            {forexSessions.map((session, index) => (
+          <div className="flex min-h-[54px] min-w-0 items-center gap-3 sm:min-h-[64px]">
 
-              <article
-                key={session.id}
-                className="relative flex min-w-0 flex-col overflow-hidden rounded-[18px] border border-slate-200 bg-[#fbfdff] p-4 sm:p-5"
-              >
+            <div className="flex h-[43px] w-[58px] shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white shadow-sm sm:h-[54px] sm:w-[76px]">
 
-                <div
-                  className="absolute inset-x-0 top-0 h-[4px]"
-                  style={{
-                    backgroundColor: session.color,
-                  }}
-                />
+              <CountryFlag
+                flag={session.flag}
+                className="h-[27px] w-[41px] sm:h-[34px] sm:w-[51px]"
+              />
 
-                <div className="flex items-center justify-between gap-3">
+            </div>
 
-                  <div className="flex h-[54px] w-[76px] shrink-0 items-center justify-center rounded-[13px] border border-slate-200 bg-white shadow-sm">
+            <div className="min-w-0 flex-1">
 
-                    <CountryFlag
-                      flag={session.flag}
-                      className="h-[34px] w-[51px]"
-                    />
+              <h3 className="!m-0 text-[16px] font-black leading-6 text-[#102747] transition group-hover:text-brand-600 sm:text-[18px]">
 
-                  </div>
+                {session.name}
 
-                  <span className="text-[24px] font-black leading-none text-slate-200">
+              </h3>
 
-                    {String(index + 1).padStart(2, "0")}
+              <div className="mt-1 text-[10px] font-bold leading-4 text-slate-500">
 
-                  </span>
+                {session.english} · {session.region}
 
-                </div>
+              </div>
 
-                <h3 className="mt-4 text-[18px] font-black text-[#102747]">
-
-                  {session.name}
-
-                </h3>
-
-                <div className="mt-1 text-[10px] font-bold text-slate-500">
-
-                  {session.english} · {session.region}
-
-                </div>
-
-                <div className="mt-4 rounded-[13px] border border-slate-200 bg-white p-3 text-center">
-
-                  <div
-                    className="text-[21px] font-black tabular-nums"
-                    style={{
-                      color: session.color,
-                    }}
-                  >
-
-                    {session.open} – {session.close}
-
-                  </div>
-
-                  <div className="mt-1 text-[10px] font-bold text-slate-500">
-
-                    {session.timezone}
-
-                  </div>
-
-                </div>
-
-                <p className="mt-4 text-[12px] font-medium leading-7 text-slate-600">
-
-                  {session.description}
-
-                </p>
-
-                <p className="mb-4 mt-3 flex-1 text-[11px] leading-7 text-slate-500">
-
-                  {session.characteristics}
-
-                </p>
-
-                <div className="border-t border-slate-200 pt-3">
-
-                  <div className="mb-2 text-[10px] font-bold text-slate-500">
-
-                    Associated Currency Pairs
-
-                  </div>
-
-                  <div className="flex flex-wrap gap-1.5">
-
-                    {session.pairs.map((pair) => (
-
-                      <span
-                        key={pair}
-                        className="rounded-md border border-blue-100 bg-[#edf4fc] px-2 py-1 text-[10px] font-black text-brand-600"
-                      >
-
-                        {pair}
-
-                      </span>
-
-                    ))}
-
-                  </div>
-
-                </div>
-
-              </article>
-
-            ))}
+            </div>
 
           </div>
 
-          <div className="border-t border-slate-100 bg-[#f8fafc] px-4 py-3 text-[11px] font-medium leading-6 text-slate-500 sm:px-6">
+          {/* Opening & Closing Hours */}
 
-            Forex sessions represent conventional
-            periods of market activity, not formal
-            exchange opening and closing hours.
-            Associated currency pairs are examples,
-            not recommendations or indications of
-            potential profitability.
+          <div className="mt-3 rounded-[13px] border border-slate-200 bg-white p-3 text-center sm:mt-4">
+
+            <div
+              dir="ltr"
+              className="grid grid-cols-2 items-center"
+              style={{
+                color: session.color,
+              }}
+            >
+
+              {/* Opening */}
+
+              <div className="min-w-0">
+
+                <div className="text-[10px] font-medium opacity-80 sm:text-[11px]">
+
+                  Opens
+
+                </div>
+
+                <bdi
+                  dir="ltr"
+                  className="mt-1 block text-[21px] font-black leading-tight tabular-nums sm:text-[24px]"
+                >
+
+                  {session.open}
+
+                </bdi>
+
+              </div>
+
+              {/* Closing */}
+
+              <div className="min-w-0 border-l border-slate-200">
+
+                <div className="text-[10px] font-medium opacity-80 sm:text-[11px]">
+
+                  Closes
+
+                </div>
+
+                <bdi
+                  dir="ltr"
+                  className="mt-1 block text-[21px] font-black leading-tight tabular-nums sm:text-[24px]"
+                >
+
+                  {session.close}
+
+                </bdi>
+
+              </div>
+
+            </div>
+
+            <div className="mt-2 text-[10px] font-bold text-slate-500">
+
+              {session.timezone}
+
+            </div>
 
           </div>
 
-        </div>
+          {/* Session Description */}
 
-      </section>
+          <p className="mb-0 mt-3 text-[11px] font-medium leading-6 text-slate-600 sm:mt-4 sm:text-[12px] sm:leading-7">
+
+            {session.description}
+
+          </p>
+
+          <p className="mb-3 mt-2 hidden flex-1 text-[11px] leading-7 text-slate-500 sm:block">
+
+            {session.characteristics}
+
+          </p>
+
+          {/* Currency Pairs */}
+
+          <div className="mt-3 border-t border-slate-200 pt-3 sm:mt-auto">
+
+            <div className="mb-2 text-[10px] font-bold text-slate-500">
+
+              Associated Currency Pairs
+
+            </div>
+
+            <div
+              dir="ltr"
+              className="flex flex-wrap gap-1.5"
+            >
+
+              {session.pairs.map((pair) => (
+                <span
+                  key={pair}
+                  className="rounded-md border border-blue-100 bg-[#edf4fc] px-2 py-1 text-[10px] font-black text-brand-600"
+                >
+
+                  {pair}
+
+                </span>
+              ))}
+
+            </div>
+
+          </div>
+
+          {/* Article Link */}
+
+          <div
+            className="mt-3 flex min-h-[40px] items-center justify-between gap-2 rounded-lg border bg-white px-3 py-2 text-[11px] font-black transition group-hover:bg-slate-50 sm:text-[12px]"
+            style={{
+              color: session.color,
+              borderColor: `${session.color}35`,
+            }}
+          >
+
+            <span>
+
+              Read {session.name} Guide
+
+            </span>
+
+            <span
+              aria-hidden="true"
+              className="shrink-0 text-[17px] leading-none"
+            >
+
+              ↗
+
+            </span>
+
+          </div>
+
+        </Link>
+
+      ))}
+
+    </div>
+
+    <div className="border-t border-slate-100 bg-[#f8fafc] px-4 py-3 text-[11px] font-medium leading-6 text-slate-500 sm:px-6">
+
+      Forex sessions represent conventional periods
+      of market activity, not formal exchange opening
+      and closing hours. Associated currency pairs
+      are examples, not recommendations or indications
+      of potential profitability.
+
+    </div>
+
+  </div>
+
+</section>
 
       {/* =====================================================
           05 — SESSION OVERLAPS & MARKET LIQUIDITY
@@ -1720,125 +1810,190 @@ export default function MarketHoursPage() {
           06 — GLOBAL STOCK EXCHANGE HOURS
       ====================================================== */}
 
-      <section
-        id="stock-exchanges"
-        className={`${containerClass} scroll-mt-24 py-4 sm:py-6`}
-      >
+      {/* =====================================================
+    06 — GLOBAL STOCK EXCHANGE HOURS
+====================================================== */}
 
-        <div className={panelClass}>
+<section
+  id="stock-exchanges"
+  className={`${containerClass} scroll-mt-24 py-4 sm:py-6`}
+>
 
-          <SectionHeader
-            eyebrow="Global Equity Markets"
-            title="Global Stock Exchange Trading Hours"
-            description="Official stock exchange trading hours differ from conventional forex sessions. The following schedules show regular trading hours in each exchange's local time zone."
-          />
+  <div className={panelClass}>
 
-          <div className="grid grid-cols-1 gap-3 p-3 sm:grid-cols-2 sm:p-5 xl:grid-cols-4">
+    <SectionHeader
+      eyebrow="Global Equity Markets"
+      title="Global Stock Exchange Trading Hours"
+      description="Official stock exchange trading hours differ from conventional forex sessions. The following schedules show regular trading hours in each exchange's local time zone."
+    />
 
-            {stockExchanges.map((market) => (
+    <div className="grid grid-cols-2 gap-2 p-3 sm:gap-3 sm:p-5 xl:grid-cols-4">
 
-              <article
-                key={market.name}
-                className="flex min-w-0 flex-col rounded-[16px] border border-slate-200 bg-[#fbfdff] p-3 sm:p-5"
+      {stockExchanges.map((market) => (
+
+        <article
+          key={market.name}
+          className="flex min-w-0 flex-col rounded-[16px] border border-slate-200 bg-[#fbfdff] p-2.5 sm:p-5"
+        >
+
+          {/* Exchange Header */}
+
+          <div className="flex min-h-[70px] min-w-0 items-center gap-1.5 sm:min-h-[76px] sm:gap-3">
+
+            <div className="flex h-[32px] w-[43px] shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white shadow-sm sm:h-[48px] sm:w-[65px]">
+
+              <CountryFlag
+                flag={market.flag}
+                className="h-[20px] w-[30px] sm:h-[29px] sm:w-[44px]"
+              />
+
+            </div>
+
+            <div className="min-w-0 flex-1">
+
+              <h3 className="!m-0 text-[11px] font-black leading-4 text-[#102747] sm:text-[17px] sm:leading-6">
+
+                {market.name}
+
+              </h3>
+
+              <p className="!mb-0 !mt-1 text-[9px] font-semibold leading-[1.5] text-slate-500 sm:text-[11px] sm:leading-5">
+
+                {market.english}
+
+              </p>
+
+            </div>
+
+          </div>
+
+          {/* Opening & Closing Hours */}
+
+          <div
+            dir="ltr"
+            className="mt-3 grid grid-cols-2 gap-1.5 sm:mt-4 sm:gap-2"
+          >
+
+            {/* Opening */}
+
+            <div className="rounded-lg border border-emerald-100 bg-emerald-50/70 px-1 py-2 text-center sm:p-3">
+
+              <div className="text-[9px] font-bold text-emerald-700 sm:text-[11px]">
+
+                Opens
+
+              </div>
+
+              <div
+                dir="ltr"
+                className="mt-1 whitespace-nowrap text-[15px] font-black tabular-nums text-emerald-700 sm:text-[22px]"
               >
 
-                <div className="flex h-[44px] w-[62px] items-center justify-center rounded-xl border border-slate-200 bg-white shadow-sm sm:h-[52px] sm:w-[74px]">
+                {market.open}
 
-                  <CountryFlag
-                    flag={market.flag}
-                    className="h-[25px] w-[38px] sm:h-[32px] sm:w-[48px]"
-                  />
+              </div>
 
-                </div>
+            </div>
 
-                <h3 className="mt-2 text-[14px] font-black leading-6 text-[#102747] sm:text-[17px]">
+            {/* Closing */}
 
-                  {market.name}
+            <div className="rounded-lg border border-slate-200 bg-slate-50 px-1 py-2 text-center sm:p-3">
 
-                </h3>
+              <div className="text-[9px] font-bold text-slate-600 sm:text-[11px]">
 
-                <p className="mt-1 min-h-[32px] text-[10px] font-semibold leading-5 text-slate-500 sm:text-[11px]">
+                Closes
 
-                  {market.english}
+              </div>
 
-                </p>
+              <div
+                dir="ltr"
+                className="mt-1 whitespace-nowrap text-[15px] font-black tabular-nums text-brand-600 sm:text-[22px]"
+              >
 
-                <div className="mt-3 grid grid-cols-2 gap-2">
+                {market.close}
 
-                  <div className="rounded-lg border border-emerald-100 bg-emerald-50/70 p-2 text-center sm:p-3">
+              </div>
 
-                    <div className="text-[10px] font-bold text-emerald-700">
+            </div>
 
-                      Opens
+          </div>
 
-                    </div>
+          {/* Market Time Zone */}
 
-                    <div className="mt-1 text-[18px] font-black tabular-nums text-emerald-700 sm:text-[22px]">
+          <div className="mt-2.5 text-center text-[10px] font-bold text-slate-500 sm:mt-3">
 
-                      {market.open}
+            {market.timezone} Local Time
 
-                    </div>
+          </div>
 
-                  </div>
+          {/* Market Note */}
 
-                  <div className="rounded-lg border border-slate-200 bg-slate-50 p-2 text-center sm:p-3">
+          <p className="mb-3 mt-1.5 flex-1 text-center text-[10px] leading-5 text-slate-500 sm:mt-2 sm:text-[11px]">
 
-                    <div className="text-[10px] font-bold text-slate-600">
+            {market.note}
 
-                      Closes
+          </p>
 
-                    </div>
+          {/* Exchange Article & Official Source */}
 
-                    <div className="mt-1 text-[18px] font-black tabular-nums text-brand-600 sm:text-[22px]">
+          <div className="mt-auto flex flex-col gap-2 border-t border-slate-200 pt-2.5 sm:pt-3">
 
-                      {market.close}
+            {market.articleHref && market.articleLabel && (
 
-                    </div>
+              <Link
+                href={market.articleHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-[36px] items-center justify-center gap-1.5 rounded-lg border border-blue-100 bg-[#edf5ff] px-1.5 py-2 text-center text-[10px] font-black text-brand-600 !no-underline transition hover:border-blue-300 hover:bg-blue-100 sm:min-h-[40px] sm:px-3 sm:text-[12px]"
+              >
 
-                  </div>
+                {market.articleLabel}
 
-                </div>
-
-                <div className="mt-3 text-center text-[10px] font-bold text-slate-500">
-
-                  {market.timezone} Local Time
-
-                </div>
-
-                <p className="mb-3 mt-2 flex-1 text-center text-[10px] leading-5 text-slate-500 sm:text-[11px]">
-
-                  {market.note}
-
-                </p>
-
-                <a
-                  href={market.source}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="border-t border-slate-100 pt-3 text-center text-[10px] font-black text-brand-600 hover:underline"
+                <span
+                  aria-hidden="true"
+                  className="shrink-0 text-[13px]"
                 >
 
-                  Official Source ↗
+                  ↗
 
-                </a>
+                </span>
 
-              </article>
+              </Link>
 
-            ))}
+            )}
+
+            <a
+              href={market.source}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-center text-[10px] font-bold text-slate-500 transition hover:text-brand-600 hover:underline sm:text-[11px]"
+            >
+
+              Official Source ↗
+
+            </a>
 
           </div>
 
-          <div className="border-t border-amber-100 bg-amber-50/70 px-4 py-3 text-[11px] font-medium leading-6 text-amber-900 sm:px-6">
+        </article>
 
-            These schedules exclude pre-market and
-            after-hours trading, auctions, public
-            holidays and exceptional early closures.
+      ))}
 
-          </div>
+    </div>
 
-        </div>
+    {/* Exchange Hours Notice */}
 
-      </section>
+    <div className="border-t border-amber-100 bg-amber-50/70 px-4 py-3 text-[11px] font-medium leading-6 text-amber-900 sm:px-6">
+
+      These schedules exclude pre-market and
+      after-hours trading, auctions, public
+      holidays and exceptional early closures.
+
+    </div>
+
+  </div>
+
+</section>
 
       {/* =====================================================
           07 — FOREX VS STOCKS VS GOLD
