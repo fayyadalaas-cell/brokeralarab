@@ -6,7 +6,6 @@ import {
   TOOL_SLUGS,
   STATIC_PAGES,
   STATIC_PAGES_EN,
-  EVENT_SLUGS,
 } from "@/lib/site-map-data";
 
 import {
@@ -1302,17 +1301,110 @@ const countryPagesEN: MetadataRoute.Sitemap =
   /* ================= END EDITORIAL SITEMAP ================= */
 
 
-  const eventPages = EVENT_SLUGS.map((slug) => ({
-    url: `${BASE_URL}/events/${slug}`,
-    lastModified: LAST_SIGNIFICANT_UPDATE,
-  }));
+  /* =====================================================
+   FINANCIAL EVENTS — AUTOMATIC SITEMAP
 
-  const eventPagesEN = ENABLE_EN_EVENT_PAGES
-    ? EVENT_SLUGS.map((slug) => ({
-        url: `${BASE_URL}/en/events/${slug}`,
-        lastModified: LAST_SIGNIFICANT_UPDATE,
-      }))
-    : [];
+   Source: Supabase events table
+
+   - Arabic and English event pages
+   - Automatic discovery of new events
+   - Actual database lastModified
+   - Reciprocal hreflang
+   - Preserve historical events
+===================================================== */
+
+const { data: eventsData, error: eventsError } =
+  await supabase
+    .from("events")
+    .select(`
+      slug,
+      title_ar,
+      title_en,
+      content_ar,
+      content_en,
+      created_at,
+      updated_at
+    `)
+    .order("start_date", {
+      ascending: true,
+    });
+
+if (eventsError) {
+  console.error(
+    "[Sitemap] Financial events:",
+    eventsError.message
+  );
+
+  throw new Error(
+    "Failed to load financial events for sitemap"
+  );
+}
+
+const eventPages: MetadataRoute.Sitemap = [];
+const eventPagesEN: MetadataRoute.Sitemap = [];
+
+for (const event of eventsData ?? []) {
+  if (!event.slug?.trim()) continue;
+
+  const hasArabic =
+    Boolean(event.title_ar?.trim()) &&
+    Boolean(event.content_ar?.trim());
+
+  const hasEnglish =
+    ENABLE_EN_EVENT_PAGES &&
+    Boolean(event.title_en?.trim()) &&
+    Boolean(event.content_en?.trim());
+
+  const arabicUrl =
+    `${BASE_URL}/events/${event.slug}`;
+
+  const englishUrl =
+    `${BASE_URL}/en/events/${event.slug}`;
+
+  const createdDate = validModifiedDate(
+    event.created_at,
+    LAST_SIGNIFICANT_UPDATE
+  );
+
+  const lastModified = validModifiedDate(
+    event.updated_at,
+    createdDate
+  );
+
+  const alternates =
+    hasArabic && hasEnglish
+      ? {
+          languages: {
+            ar: arabicUrl,
+            en: englishUrl,
+          },
+        }
+      : undefined;
+
+  if (hasArabic) {
+    eventPages.push({
+      url: arabicUrl,
+      lastModified,
+      ...(alternates ? { alternates } : {}),
+    });
+  }
+
+  if (hasEnglish) {
+    eventPagesEN.push({
+      url: englishUrl,
+      lastModified,
+      ...(alternates ? { alternates } : {}),
+    });
+  }
+}
+
+console.log(
+  `[Sitemap] Financial events: ` +
+  `${eventPages.length} AR, ` +
+  `${eventPagesEN.length} EN`
+);
+
+/* ================= END EVENTS SITEMAP ================= */
 
  const regulatorSlugs = [
   "fca",
