@@ -180,19 +180,20 @@ export const STATIC_PAGES_EN = [
 
 /* =========================================================
    FINANCIAL EVENTS
-
-   Managed automatically through Supabase:
-
-   - events
-
-   Arabic and English event URLs are generated
-   automatically in app/sitemap.ts.
-
-   Event translations are linked using hreflang.
-   Historical events remain in the sitemap.
-
-   Do not register new events manually in this file.
 ========================================================= */
+
+export const EVENT_SLUGS = [
+  "forex-expo-dubai-2026",
+  "forex-traders-expo-summit-dubai-2026",
+  "money-expo-abu-dhabi-2026",
+  "jeddah-fintech-week-2026",
+  "profx-expo-africa-2026",
+  "profin-expo-bangkok-2026",
+  "ifx-expo-asia-2026",
+  "blockchain-life-ai-future-week-dubai-2026",
+  "blockchain-360-dubai-2027",
+  "forex-expo-dubai-2027",
+];
 
 /* =========================================================
    URL HELPER
