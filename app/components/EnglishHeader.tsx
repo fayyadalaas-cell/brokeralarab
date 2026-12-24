@@ -178,7 +178,7 @@ const MAIN_NAVIGATION: {
     icon: Newspaper,
     panelTitle: "Articles & News",
     description:
-      "Market research, trading guides and forex industry news",
+  "Market research, trading education, guides and forex industry news",
   },
   {
     id: "markets",
@@ -1868,107 +1868,106 @@ export default function EnglishHeader({
 
     <div className="space-y-4">
 
-      <div className="grid min-w-0 gap-5 sm:grid-cols-2 sm:max-2xl:[&>div>div:last-child]:grid sm:max-2xl:[&>div>div:last-child]:grid-rows-2 sm:max-2xl:[&>div>div:last-child>*]:min-h-[72px]">
+      {/* =============================================
+          EDITORIAL CATEGORIES
+      ============================================== */}
 
-        {/* =======================================
-            ARTICLES & GUIDES
-        ======================================== */}
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
 
-        <div className="min-w-0">
+        {/* MARKETS & ECONOMY */}
 
-          <SectionHeading
-            title="Articles & Guides"
-            icon={BookOpen}
+        <MenuLink
+          item={{
+            label: "Markets & Economy Articles",
+            description: "Financial research and reports",
+            href:
+              NAVIGATION_FEATURES.articleCategories
+                ? "/en/articles/category/financial-markets-economy"
+                : "/en/articles",
+            icon: TrendingUp,
+          }}
+          onClose={closeMenus}
+        />
+
+        {/* TRADING GUIDES */}
+
+        <MenuLink
+          item={{
+            label: "Forex Trading Guides",
+            description: "Accounts, platforms and trading conditions",
+            href:
+              NAVIGATION_FEATURES.articleCategories
+                ? "/en/articles/category/forex-trading-guides-by-country"
+                : "/en/articles",
+            icon: Globe2,
+          }}
+          onClose={closeMenus}
+        />
+
+        {/* TRADING EDUCATION */}
+
+        <MenuLink
+          item={{
+            label: "Trading Education Articles",
+            description: "Trading concepts, skills and techniques",
+            href:
+              NAVIGATION_FEATURES.articleCategories
+                ? "/en/articles/category/trading-education"
+                : "/en/articles",
+            icon: GraduationCap,
+          }}
+          onClose={closeMenus}
+        />
+
+        {/* FOREX BROKER NEWS */}
+
+        {NAVIGATION_FEATURES.brokerNews ? (
+
+          <MenuLink
+            item={{
+              label: "Forex Broker News",
+              description: "Latest broker news and updates",
+              href: "/en/forex-broker-news",
+              icon: Newspaper,
+            }}
+            onClose={closeMenus}
           />
 
-          <div className="space-y-2 sm:max-2xl:space-y-0 sm:max-2xl:gap-2 [&_span.text-slate-500]:truncate">
+        ) : (
 
-            <MenuLink
-  item={{
-    label: "Markets & Economy Articles",
-    description: "Financial research and reports",
-    href:
-      NAVIGATION_FEATURES.articleCategories
-        ? "/en/articles/category/financial-markets-economy"
-        : "/en/articles",
-    icon: TrendingUp,
-  }}
-  onClose={closeMenus}
-/>
-
-<MenuLink
-  item={{
-    label: "Trading Guides by Country",
-    description: "Accounts, payments and regulation",
-    href:
-      NAVIGATION_FEATURES.articleCategories
-        ? "/en/articles/category/forex-trading-guides-by-country"
-        : "/en/articles",
-    icon: Globe2,
-  }}
-  onClose={closeMenus}
-/>
-
-          </div>
-
-        </div>
-
-        {/* =======================================
-            TRADING INDUSTRY NEWS
-        ======================================== */}
-
-        <div className="min-w-0 border-slate-200 sm:border-l sm:pl-5">
-
-          <SectionHeading
-            title="Trading Industry News"
+          <UpcomingLink
+            label="Forex Broker News"
+            description="Latest broker news and updates"
             icon={Newspaper}
           />
 
-          <div className="space-y-2 sm:max-2xl:space-y-0 sm:max-2xl:gap-2 [&_span.text-slate-500]:truncate">
-
-            {NAVIGATION_FEATURES.brokerNews ? (
-
-              <MenuLink
-                item={{
-                  label: "Forex Broker News",
-                  description: "Latest broker news and updates",
-                  href: "/en/forex-broker-news",
-                  icon: Newspaper,
-                }}
-                onClose={closeMenus}
-              />
-
-            ) : (
-
-              <UpcomingLink
-                label="Forex Broker News"
-                description="Latest broker news and updates"
-                icon={Newspaper}
-              />
-
-            )}
-
-            <MenuLink
-              item={{
-                label: "Financial Expos & Conferences",
-                description: "Global financial events",
-                href: "/en/events",
-                icon: CalendarDays,
-              }}
-              onClose={closeMenus}
-            />
-
-          </div>
-
-        </div>
+        )}
 
       </div>
 
-      {/* =======================================
-          ALL ARTICLES & REPORTS
-      ======================================== */}
+      {/* =============================================
+          FOREX EXPOS & FINANCIAL CONFERENCES
+      ============================================== */}
 
-      <div className="border-t border-slate-200 pt-4">
+      <div className="border-t border-slate-200 pt-3">
+
+        <MenuLink
+          item={{
+            label: "Financial Expos & Conferences",
+            description: "Leading forex expos and global financial events",
+            href: "/en/events",
+            icon: CalendarDays,
+          }}
+          onClose={closeMenus}
+        />
+
+      </div>
+
+      {/* =============================================
+          ALL ARTICLES & REPORTS
+      ============================================== */}
+
+      <div className="border-t border-slate-200 pt-3">
 
         <FooterLink
           href="/en/articles"
@@ -1983,9 +1982,9 @@ export default function EnglishHeader({
 
   );
 
-      /* =================================================
-         06 — MARKETS & ANALYSIS
-      ================================================== */
+/* =================================================
+   06 — MARKETS & ANALYSIS
+================================================== */
 
       case "markets":
 

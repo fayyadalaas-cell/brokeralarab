@@ -155,7 +155,7 @@ const MAIN_NAVIGATION: {
     icon: Newspaper,
     panelTitle: "المقالات والأخبار",
     description:
-      "مقالات اقتصادية وأدلة تداول وأخبار صناعة الفوركس",
+  "مقالات اقتصادية وتعليمية وأدلة تداول وأخبار صناعة الفوركس",
   },
   {
     id: "markets",
@@ -1663,99 +1663,106 @@ useEffect(() => {
 
     <div className="space-y-4">
 
-      <div className="grid gap-5 sm:grid-cols-2 sm:max-2xl:[&>div>div:last-child]:grid sm:max-2xl:[&>div>div:last-child]:grid-rows-2 sm:max-2xl:[&>div>div:last-child>*]:min-h-[72px]">
+      {/* =============================================
+          EDITORIAL CATEGORIES
+      ============================================== */}
 
-        {/* ARTICLES & GUIDES */}
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
 
-        <div className="min-w-0">
+        {/* MARKETS & ECONOMY */}
 
-          <SectionHeading
-            title="المقالات والأدلة"
-            icon={BookOpen}
+        <MenuLink
+          item={{
+            label: "مقالات الأسواق والاقتصاد",
+            description: "تقارير ودراسات مالية",
+            href:
+              NAVIGATION_FEATURES.articleCategories
+                ? "/articles/category/financial-markets-economy"
+                : "/articles",
+            icon: TrendingUp,
+          }}
+          onClose={closeMenus}
+        />
+
+        {/* TRADING GUIDES */}
+
+        <MenuLink
+          item={{
+            label: "أدلة تداول الفوركس",
+            description: "الحسابات والمنصات وشروط التداول",
+            href:
+              NAVIGATION_FEATURES.articleCategories
+                ? "/articles/category/forex-trading-guides-by-country"
+                : "/articles",
+            icon: Globe2,
+          }}
+          onClose={closeMenus}
+        />
+
+        {/* TRADING EDUCATION */}
+
+        <MenuLink
+          item={{
+            label: "مقالات تعلم التداول",
+            description: "مفاهيم ومهارات وأساليب التداول",
+            href:
+              NAVIGATION_FEATURES.articleCategories
+                ? "/articles/category/trading-education"
+                : "/articles",
+            icon: GraduationCap,
+          }}
+          onClose={closeMenus}
+        />
+
+        {/* FOREX BROKER NEWS */}
+
+        {NAVIGATION_FEATURES.brokerNews ? (
+
+          <MenuLink
+            item={{
+              label: "أخبار شركات الفوركس",
+              description: "أحدث أخبار وتحديثات الوسطاء",
+              href: "/forex-broker-news",
+              icon: Newspaper,
+            }}
+            onClose={closeMenus}
           />
 
-          <div className="space-y-2 sm:max-2xl:space-y-0 sm:max-2xl:gap-2 [&_span.text-slate-500]:truncate">
+        ) : (
 
-            <MenuLink
-  item={{
-    label: "مقالات الأسواق والاقتصاد",
-    description: "تقارير ودراسات مالية",
-    href:
-      NAVIGATION_FEATURES.articleCategories
-        ? "/articles/category/financial-markets-economy"
-        : "/articles",
-    icon: TrendingUp,
-  }}
-  onClose={closeMenus}
-/>
-
-<MenuLink
-  item={{
-    label: "أدلة التداول حسب الدولة",
-    description: "الحسابات والإيداع والتراخيص",
-    href:
-      NAVIGATION_FEATURES.articleCategories
-        ? "/articles/category/forex-trading-guides-by-country"
-        : "/articles",
-    icon: Globe2,
-  }}
-  onClose={closeMenus}
-/>
-
-          </div>
-
-        </div>
-
-        {/* INDUSTRY NEWS & EVENTS */}
-
-        <div className="min-w-0 border-slate-200 sm:border-r sm:pr-5">
-
-          <SectionHeading
-            title="أخبار صناعة التداول"
+          <UpcomingLink
+            label="أخبار شركات الفوركس"
+            description="أحدث أخبار وتحديثات الوسطاء"
             icon={Newspaper}
           />
 
-          <div className="space-y-2 sm:max-2xl:space-y-0 sm:max-2xl:gap-2 [&_span.text-slate-500]:truncate">
-
-            {NAVIGATION_FEATURES.brokerNews ? (
-
-              <MenuLink
-                item={{
-                  label: "أخبار شركات الفوركس",
-                  description: "أحدث أخبار وتحديثات الوسطاء",
-                  href: "/forex-broker-news",
-                  icon: Newspaper,
-                }}
-                onClose={closeMenus}
-              />
-
-            ) : (
-
-              <UpcomingLink
-                label="أخبار شركات الفوركس"
-                description="أحدث أخبار وتحديثات الوسطاء"
-                icon={Newspaper}
-              />
-
-            )}
-
-            <MenuLink
-              item={{
-                label: "المعارض والمؤتمرات المالية",
-                description: "أبرز الفعاليات المالية العالمية",
-                href: "/events",
-                icon: CalendarDays,
-              }}
-              onClose={closeMenus}
-            />
-
-          </div>
-
-        </div>
+        )}
 
       </div>
 
-      <div className="border-t border-slate-200 pt-4">
+      {/* =============================================
+          FOREX EXPOS & FINANCIAL CONFERENCES
+      ============================================== */}
+
+      <div className="border-t border-slate-200 pt-3">
+
+        <MenuLink
+          item={{
+            label: "المعارض والمؤتمرات المالية",
+            description: "أبرز معارض الفوركس والفعاليات المالية العالمية",
+            href: "/events",
+            icon: CalendarDays,
+          }}
+          onClose={closeMenus}
+        />
+
+      </div>
+
+      {/* =============================================
+          ALL ARTICLES
+      ============================================== */}
+
+      <div className="border-t border-slate-200 pt-3">
 
         <FooterLink
           href="/articles"
@@ -1769,6 +1776,8 @@ useEffect(() => {
     </div>
 
   );
+
+
 
             /* =================================================
          06 — MARKETS & ANALYSIS

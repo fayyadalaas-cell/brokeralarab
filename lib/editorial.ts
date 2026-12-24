@@ -100,6 +100,7 @@ export type EditorialArticleResult = {
 export const EDITORIAL_CATEGORIES = {
   MARKETS: "financial-markets-economy",
   COUNTRY_GUIDES: "forex-trading-guides-by-country",
+  TRADING_EDUCATION: "trading-education",
   BROKER_NEWS: "forex-broker-news",
   EVENTS: "events",
 } as const;

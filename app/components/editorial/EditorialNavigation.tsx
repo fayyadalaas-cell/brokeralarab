@@ -7,6 +7,7 @@ import {
   Newspaper,
   CalendarDays,
   BookOpen,
+  GraduationCap,
 } from "lucide-react";
 
 import {
@@ -42,6 +43,9 @@ function getCategoryIcon(slug: string) {
 
     case EDITORIAL_CATEGORIES.COUNTRY_GUIDES:
       return Globe2;
+
+    case EDITORIAL_CATEGORIES.TRADING_EDUCATION:
+      return GraduationCap;
 
     case EDITORIAL_CATEGORIES.BROKER_NEWS:
       return Newspaper;
@@ -113,7 +117,7 @@ export default async function EditorialNavigation({
           ? "أقسام المقالات والأخبار"
           : "Editorial Categories"
       }
-      className="grid grid-cols-2 gap-2 md:flex md:gap-3 md:[&>a]:flex-1"
+      className="grid w-full grid-cols-2 gap-2 lg:grid-cols-5 lg:gap-3"
     >
 
       {items.map((item) => {
@@ -131,7 +135,11 @@ export default async function EditorialNavigation({
             aria-current={
               isActive ? "page" : undefined
             }
-            className={`flex min-h-[46px] min-w-0 items-center justify-center gap-2 rounded-[11px] border px-3 py-3 text-center text-[11px] font-black leading-5 transition-colors sm:text-[13px] md:px-4 ${
+            className={`flex min-h-[46px] min-w-0 items-center justify-center gap-2 rounded-[11px] border px-3 py-3 text-center text-[11px] font-black leading-5 transition-colors sm:text-[13px] lg:px-3 ${
+              item.slug === "all"
+                ? "col-span-2 lg:col-span-1"
+                : ""
+            } ${
               isActive
                 ? "border-[#194b92] bg-[#194b92] text-white"
                 : "border-slate-200 bg-[#f8fafc] text-[#243b57] hover:border-blue-200 hover:bg-blue-50"

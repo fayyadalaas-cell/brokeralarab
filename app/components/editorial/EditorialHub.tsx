@@ -5,6 +5,7 @@ import {
   ArrowRight,
   BookOpen,
   Newspaper,
+  GraduationCap,
   Globe2,
   ChartCandlestick,
   CalendarDays,
@@ -63,6 +64,9 @@ function getCategoryIcon(slug: string) {
 
     case EDITORIAL_CATEGORIES.COUNTRY_GUIDES:
       return Globe2;
+
+    case EDITORIAL_CATEGORIES.TRADING_EDUCATION:
+      return GraduationCap;
 
     case EDITORIAL_CATEGORIES.BROKER_NEWS:
       return Newspaper;
