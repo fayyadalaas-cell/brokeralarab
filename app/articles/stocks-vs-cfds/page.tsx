@@ -55,9 +55,9 @@ const SLUG = "stocks-vs-cfds";
 
 const HERO_IMAGE = "/articles/stocks-vs-cfds.webp";
 
-const CATEGORY = "أدلة التداول";
+const CATEGORY = "تعلم التداول";
 
-const CATEGORY_HREF = "/articles";
+const CATEGORY_HREF = "/learn-trading";
 
 /* =========================================================
    ARTICLE INFORMATION
@@ -79,8 +79,7 @@ const ARTICLE = {
   description:
     "تعرف على الفرق بين شراء الأسهم الحقيقية وتداول عقود الفروقات CFD من حيث الملكية وتوزيعات الأرباح والرافعة المالية والرسوم والمخاطر، مع مثال حسابي عملي.",
 
-  subcategory:
-    "تداول الأسهم وعقود الفروقات",
+  subcategory: CATEGORY,
 
   articleType:
     "دليل تداول الأسهم",

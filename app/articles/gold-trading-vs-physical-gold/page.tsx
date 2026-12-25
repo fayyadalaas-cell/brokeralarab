@@ -57,7 +57,7 @@ const SLUG = "gold-trading-vs-physical-gold";
 const HERO_IMAGE =
   "/articles/gold-trading-vs-physical-gold.webp";
 
-const CATEGORY = "أدلة التداول";
+const CATEGORY = "تعلم التداول";
 
 const CATEGORY_HREF = "/learn-trading";
 

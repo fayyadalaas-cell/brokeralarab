@@ -45,10 +45,9 @@ import {
 
 const SLUG = "fixed-vs-variable-spread";
 
-const CATEGORY = "Trading Guides";
+const CATEGORY = "Trading Education";
 
-const CATEGORY_HREF =
-  "/en/articles/category/trading-guides";
+const CATEGORY_HREF = "/en/learn-trading";
 
 const HERO_IMAGE =
   "/articles/fixed-vs-variable-spread.webp";

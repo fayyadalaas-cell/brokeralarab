@@ -55,9 +55,9 @@ const SLUG = "stocks-vs-cfds";
 
 const HERO_IMAGE = "/articles/stocks-vs-cfds.webp";
 
-const CATEGORY = "Trading Guides";
+const CATEGORY = "Trading Education";
 
-const CATEGORY_HREF = "/en/articles";
+const CATEGORY_HREF = "/en/learn-trading";
 
 /* =========================================================
    ARTICLE INFORMATION
@@ -79,8 +79,7 @@ const ARTICLE = {
   description:
     "Learn the differences between buying real stocks and trading stock CFDs, including share ownership, dividends, leverage, trading fees and risks, with a practical example.",
 
-  subcategory:
-    "Stock and CFD Trading",
+  subcategory: CATEGORY,
 
   articleType:
     "Stock Trading Guide",

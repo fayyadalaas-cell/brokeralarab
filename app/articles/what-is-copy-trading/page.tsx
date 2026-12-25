@@ -54,10 +54,9 @@ import {
 
 const SLUG = "what-is-copy-trading";
 
-const CATEGORY = "أدلة التداول";
+const CATEGORY = "تعلم التداول";
 
-const CATEGORY_HREF =
-  "/articles/category/trading-guides";
+const CATEGORY_HREF = "/learn-trading";
 
 const HERO_IMAGE =
   "/articles/what-is-copy-trading.webp";
