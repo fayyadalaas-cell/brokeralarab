@@ -1781,32 +1781,96 @@ function ExposureExample() {
 
 function MarketHoursTable() {
   const rows = [
-    ["نيويورك", "09:30 – 16:00", "09:30 – 16:00"],
-    ["السعودية", "16:30 – 23:00", "17:30 – 00:00"],
-    ["الإمارات", "17:30 – 00:00", "18:30 – 01:00"],
-    ["الكويت", "16:30 – 23:00", "17:30 – 00:00"],
-    ["قطر", "16:30 – 23:00", "17:30 – 00:00"],
-    ["البحرين", "16:30 – 23:00", "17:30 – 00:00"],
-    ["عُمان", "17:30 – 00:00", "18:30 – 01:00"],
-    ["الأردن", "16:30 – 23:00", "17:30 – 00:00"],
+    ["نيويورك", "09:30", "16:00", "09:30", "16:00"],
+    ["السعودية", "16:30", "23:00", "17:30", "00:00"],
+    ["الإمارات", "17:30", "00:00", "18:30", "01:00"],
+    ["الكويت", "16:30", "23:00", "17:30", "00:00"],
+    ["قطر", "16:30", "23:00", "17:30", "00:00"],
+    ["البحرين", "16:30", "23:00", "17:30", "00:00"],
+    ["عُمان", "17:30", "00:00", "18:30", "01:00"],
+    ["الأردن", "16:30", "23:00", "17:30", "00:00"],
   ];
+
+  function TradingHours({
+    open,
+    close,
+  }: {
+    open: string;
+    close: string;
+  }) {
+    const nextDay = close < open;
+
+    return (
+      <div
+        dir="rtl"
+        className="inline-flex flex-col gap-1.5"
+      >
+        <div className="flex items-center gap-2">
+          <span className="font-bold text-emerald-700">
+            الافتتاح:
+          </span>
+
+          <span
+            dir="ltr"
+            className="font-black tabular-nums text-[#102747]"
+          >
+            {open}
+          </span>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="font-bold text-red-600">
+            الإغلاق:
+          </span>
+
+          <span
+            dir="ltr"
+            className="font-black tabular-nums text-[#102747]"
+          >
+            {close}
+          </span>
+
+          {nextDay && (
+            <span className="text-[9px] font-medium text-slate-500 sm:text-[11px]">
+              اليوم التالي
+            </span>
+          )}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <Panel
       title="ساعات الجلسة الرئيسية الأمريكية بتوقيت الدول العربية"
       icon={<Clock3 size={22} />}
-      footnote="الجدول يوضح الجلسة الرئيسية في الأيام الاعتيادية، وليس كامل ساعات تداول عقود US30 لدى شركات التداول. يشير الصيف والشتاء إلى التوقيت الصيفي والشتوي الأمريكي."
+      footnote="جميع الأوقات بنظام 24 ساعة. يشير الصيف والشتاء إلى التوقيت الصيفي والشتوي الأمريكي. يوضح الجدول ساعات الجلسة الرئيسية للبورصة الأمريكية، وليس كامل ساعات تداول عقود US30 لدى الوسطاء."
     >
       <DataTable
-        headers={["الدولة", "التوقيت الصيفي", "التوقيت الشتوي"]}
+        headers={[
+          "الدولة / المدينة",
+          "التوقيت الصيفي",
+          "التوقيت الشتوي",
+        ]}
         rows={rows.map((row, index) => [
-          row[0],
-          <bdi key={`${index}-summer`} className="whitespace-nowrap font-bold">
-            {row[1]}
-          </bdi>,
-          <bdi key={`${index}-winter`} className="whitespace-nowrap font-bold">
-            {row[2]}
-          </bdi>,
+          <strong
+            key={`${index}-country`}
+            className="text-[#102747]"
+          >
+            {row[0]}
+          </strong>,
+
+          <TradingHours
+            key={`${index}-summer`}
+            open={row[1]}
+            close={row[2]}
+          />,
+
+          <TradingHours
+            key={`${index}-winter`}
+            open={row[3]}
+            close={row[4]}
+          />,
         ])}
       />
     </Panel>
