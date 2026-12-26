@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import type { MetadataRoute } from "next";
+import { hasEnglishCountryCompanion } from "@/app/best-brokers/[country]/_v2/countryRegistry";
 
 import {
   BASE_URL,
@@ -649,7 +650,8 @@ const countryPagesEN: MetadataRoute.Sitemap =
     ?.filter(
       (country) =>
         Boolean(country.slug) &&
-        country.en_enabled === true
+        (country.en_enabled === true ||
+          (country.ar_enabled === true && hasEnglishCountryCompanion(country.slug)))
     )
     .map((country) => ({
       url: `${BASE_URL}/en/best-brokers/${country.slug}`,
