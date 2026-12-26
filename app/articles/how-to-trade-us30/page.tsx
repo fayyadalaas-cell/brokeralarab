@@ -1781,14 +1781,54 @@ function ExposureExample() {
 
 function MarketHoursTable() {
   const rows = [
-    ["نيويورك", "09:30", "16:00", "09:30", "16:00"],
-    ["السعودية", "16:30", "23:00", "17:30", "00:00"],
-    ["الإمارات", "17:30", "00:00", "18:30", "01:00"],
-    ["الكويت", "16:30", "23:00", "17:30", "00:00"],
-    ["قطر", "16:30", "23:00", "17:30", "00:00"],
-    ["البحرين", "16:30", "23:00", "17:30", "00:00"],
-    ["عُمان", "17:30", "00:00", "18:30", "01:00"],
-    ["الأردن", "16:30", "23:00", "17:30", "00:00"],
+    {
+      country: "نيويورك",
+      flag: "us",
+      summer: ["09:30", "16:00"],
+      winter: ["09:30", "16:00"],
+    },
+    {
+      country: "السعودية",
+      flag: "sa",
+      summer: ["16:30", "23:00"],
+      winter: ["17:30", "00:00"],
+    },
+    {
+      country: "الإمارات",
+      flag: "ae",
+      summer: ["17:30", "00:00"],
+      winter: ["18:30", "01:00"],
+    },
+    {
+      country: "الكويت",
+      flag: "kw",
+      summer: ["16:30", "23:00"],
+      winter: ["17:30", "00:00"],
+    },
+    {
+      country: "قطر",
+      flag: "qa",
+      summer: ["16:30", "23:00"],
+      winter: ["17:30", "00:00"],
+    },
+    {
+      country: "البحرين",
+      flag: "bh",
+      summer: ["16:30", "23:00"],
+      winter: ["17:30", "00:00"],
+    },
+    {
+      country: "عُمان",
+      flag: "om",
+      summer: ["17:30", "00:00"],
+      winter: ["18:30", "01:00"],
+    },
+    {
+      country: "الأردن",
+      flag: "jo",
+      summer: ["16:30", "23:00"],
+      winter: ["17:30", "00:00"],
+    },
   ];
 
   function TradingHours({
@@ -1801,41 +1841,42 @@ function MarketHoursTable() {
     const nextDay = close < open;
 
     return (
-      <div
-        dir="rtl"
-        className="inline-flex flex-col gap-1.5"
-      >
-        <div className="flex items-center gap-2">
-          <span className="font-bold text-emerald-700">
-            الافتتاح:
-          </span>
+      <div className="mx-auto grid w-fit grid-cols-[auto_auto] items-center gap-x-1.5 gap-y-1.5 sm:gap-x-3 sm:gap-y-2">
 
-          <span
-            dir="ltr"
-            className="font-black tabular-nums text-[#102747]"
-          >
-            {open}
-          </span>
-        </div>
+        {/* OPENING TIME */}
 
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="font-bold text-red-600">
-            الإغلاق:
-          </span>
+        <span className="text-[10px] font-bold text-emerald-700 sm:text-[13px] lg:text-[14px]">
+          افتتاح
+        </span>
 
-          <span
-            dir="ltr"
-            className="font-black tabular-nums text-[#102747]"
-          >
-            {close}
-          </span>
+        <span
+          dir="ltr"
+          className="whitespace-nowrap text-[12px] font-black tabular-nums text-[#102747] sm:text-[15px] lg:text-[16px]"
+        >
+          {open}
+        </span>
+
+        {/* CLOSING TIME */}
+
+        <span className="text-[10px] font-bold text-red-600 sm:text-[13px] lg:text-[14px]">
+          إغلاق
+        </span>
+
+        <span
+          dir="ltr"
+          className="whitespace-nowrap text-[12px] font-black tabular-nums text-[#102747] sm:text-[15px] lg:text-[16px]"
+        >
+          {close}
 
           {nextDay && (
-            <span className="text-[9px] font-medium text-slate-500 sm:text-[11px]">
-              اليوم التالي
-            </span>
+            <sup
+              title="الإغلاق في اليوم التالي"
+              className="ml-0.5 text-[8px] font-bold text-slate-500 sm:text-[10px]"
+            >
+              +1
+            </sup>
           )}
-        </div>
+        </span>
       </div>
     );
   }
@@ -1844,35 +1885,111 @@ function MarketHoursTable() {
     <Panel
       title="ساعات الجلسة الرئيسية الأمريكية بتوقيت الدول العربية"
       icon={<Clock3 size={22} />}
-      footnote="جميع الأوقات بنظام 24 ساعة. يشير الصيف والشتاء إلى التوقيت الصيفي والشتوي الأمريكي. يوضح الجدول ساعات الجلسة الرئيسية للبورصة الأمريكية، وليس كامل ساعات تداول عقود US30 لدى الوسطاء."
     >
-      <DataTable
-        headers={[
-          "الدولة / المدينة",
-          "التوقيت الصيفي",
-          "التوقيت الشتوي",
-        ]}
-        rows={rows.map((row, index) => [
-          <strong
-            key={`${index}-country`}
-            className="text-[#102747]"
-          >
-            {row[0]}
-          </strong>,
+      <div
+        dir="rtl"
+        className="overflow-hidden rounded-xl border border-slate-200 bg-white"
+      >
+        <table className="!m-0 w-full table-fixed border-collapse text-center">
 
-          <TradingHours
-            key={`${index}-summer`}
-            open={row[1]}
-            close={row[2]}
-          />,
+          <colgroup>
+            <col className="w-[26%] sm:w-[28%]" />
+            <col className="w-[37%] sm:w-[36%]" />
+            <col className="w-[37%] sm:w-[36%]" />
+          </colgroup>
 
-          <TradingHours
-            key={`${index}-winter`}
-            open={row[3]}
-            close={row[4]}
-          />,
-        ])}
-      />
+          <thead>
+            <tr className="bg-[#eaf0f7]">
+              <th
+                scope="col"
+                className="px-1 py-3 !text-[11px] font-black leading-5 !text-[#102747] sm:px-4 sm:py-4 sm:!text-[15px]"
+              >
+                الدولة
+              </th>
+
+              <th
+                scope="col"
+                className="px-1 py-3 !text-[11px] font-black leading-5 !text-[#102747] sm:px-4 sm:py-4 sm:!text-[15px]"
+              >
+                التوقيت الصيفي
+              </th>
+
+              <th
+                scope="col"
+                className="px-1 py-3 !text-[11px] font-black leading-5 !text-[#102747] sm:px-4 sm:py-4 sm:!text-[15px]"
+              >
+                التوقيت الشتوي
+              </th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {rows.map((row) => (
+              <tr
+                key={row.flag}
+                className="border-t border-slate-200 even:bg-[#f8fafc]"
+              >
+                {/* COUNTRY AND FLAG */}
+
+                <td className="px-1 py-2.5 align-middle sm:px-4 sm:py-4">
+                  <div className="flex flex-col items-center justify-center gap-1.5 sm:gap-2">
+
+                    <span className="text-[11px] font-black leading-5 text-[#102747] sm:text-[14px] lg:text-[15px]">
+                      {row.country}
+                    </span>
+
+                    <img
+                      src={`https://flagcdn.com/w80/${row.flag}.png`}
+                      alt={`علم ${row.country}`}
+                      loading="lazy"
+                      className="!m-0 !block !h-[17px] !w-[26px] !rounded-[2px] border border-slate-200 object-contain sm:!h-[23px] sm:!w-[35px] lg:!h-[26px] lg:!w-[40px]"
+                    />
+
+                  </div>
+                </td>
+
+                {/* SUMMER HOURS */}
+
+                <td className="px-1 py-2.5 align-middle sm:px-4 sm:py-4">
+                  <TradingHours
+                    open={row.summer[0]}
+                    close={row.summer[1]}
+                  />
+                </td>
+
+                {/* WINTER HOURS */}
+
+                <td className="px-1 py-2.5 align-middle sm:px-4 sm:py-4">
+                  <TradingHours
+                    open={row.winter[0]}
+                    close={row.winter[1]}
+                  />
+                </td>
+
+              </tr>
+            ))}
+          </tbody>
+
+        </table>
+      </div>
+
+      <div className="mt-3 flex items-center justify-center gap-2 rounded-lg border border-blue-100 bg-[#edf4fc] px-3 py-2.5 text-[11px] leading-5 text-slate-600 sm:text-[13px]">
+        <span
+          dir="ltr"
+          className="shrink-0 rounded bg-white px-2 py-1 font-black text-[#176ac8]"
+        >
+          +1
+        </span>
+
+        تعني أن الإغلاق يحدث في اليوم التالي.
+      </div>
+
+      <div className="mt-3 text-[10px] leading-5 text-slate-500 sm:text-xs sm:leading-6">
+        جميع الأوقات بنظام 24 ساعة وفق التوقيت الصيفي
+        والشتوي الأمريكي. يوضح الجدول ساعات الجلسة
+        الرئيسية للبورصة الأمريكية، وليس كامل ساعات
+        تداول عقود US30 لدى شركات التداول.
+      </div>
     </Panel>
   );
 }
