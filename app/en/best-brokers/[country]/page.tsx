@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import UAECountryEnglishPage, { UAE_EN_TITLE as UAE_META_TITLE, UAE_EN_DESCRIPTION as UAE_META_DESCRIPTION, UAE_EN_UPDATED as UAE_META_UPDATED } from "@/app/best-brokers/[country]/_v2/content/uae-en";
+import { isCountryV2Enabled } from "@/app/best-brokers/[country]/_v2/countryRegistry";
 import SaudiArabiaEnglishPage, { SAUDI_EN_TITLE, SAUDI_EN_DESCRIPTION, SAUDI_EN_UPDATED } from "@/app/best-brokers/[country]/_v2/content/saudi-arabia-en";
 import { getCountryV2Data } from "@/app/best-brokers/[country]/_v2/lib/getCountryData";
 import Image from "next/image";
@@ -1196,6 +1198,65 @@ export async function generateMetadata({
 }: PageProps): Promise<Metadata> {
   const { country } =
     await params;
+
+  if (country === "uae" && isCountryV2Enabled(country)) {
+    const data = await getCountryV2Data(country);
+
+    if (!data) {
+      return {
+        title: "Page Not Found",
+        robots: { index: false, follow: false },
+      };
+    }
+
+    const pageUrl = BASE_URL + "/en/best-brokers/uae";
+    const image = BASE_URL + "/countries/uae.webp";
+
+    return {
+      title: UAE_META_TITLE,
+      description: UAE_META_DESCRIPTION,
+      applicationName: "Broker Alarab",
+      alternates: {
+        canonical: pageUrl,
+        languages: {
+          "ar-AE": BASE_URL + "/best-brokers/uae",
+          "en-AE": BASE_URL + "/en/best-brokers/uae",
+        },
+      },
+      robots: {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+          "max-video-preview": -1,
+        },
+      },
+      openGraph: {
+        type: "article",
+        locale: "en_AE",
+        alternateLocale: ["ar_AE"],
+        title: UAE_META_TITLE,
+        description: UAE_META_DESCRIPTION,
+        modifiedTime: UAE_META_UPDATED,
+        siteName: "Broker Alarab",
+        url: pageUrl,
+        images: [{
+          url: image,
+          width: 1800,
+          height: 600,
+        }],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: UAE_META_TITLE,
+        description: UAE_META_DESCRIPTION,
+        images: [image],
+      },
+    };
+  }
 
   // Searchable companion; deliberately bypasses the en_enabled menu filter.
   if (country === "saudi-arabia") {
@@ -6295,6 +6356,7 @@ export default async function BestBrokersCountryPage({
   const { country } =
     await params;
   // Do not change the existing V1 route for any other English country.
+  if (country === "uae" && isCountryV2Enabled(country)) return <UAECountryEnglishPage />;
   if (country === "saudi-arabia") return <SaudiArabiaEnglishPage />;
 
 

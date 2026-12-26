@@ -3,9 +3,9 @@
 ========================================================= */
 
 const V2_COUNTRIES = new Set<string>([
-  // "saudi-arabia",
+  "saudi-arabia",
   // "kuwait",
-  // "uae",
+  "uae",
 ]);
 
 export function isCountryV2Enabled(country: string): boolean {
@@ -14,7 +14,7 @@ export function isCountryV2Enabled(country: string): boolean {
 
 // Searchable English companions to Arabic-market pages. This allowlist does
 // not change country_pages.en_enabled or the English navigation.
-const ENGLISH_COUNTRY_COMPANIONS = new Set<string>(["saudi-arabia"]);
+const ENGLISH_COUNTRY_COMPANIONS = new Set<string>(["saudi-arabia", "uae"]);
 export function hasEnglishCountryCompanion(slug: string) {
   return ENGLISH_COUNTRY_COMPANIONS.has(slug);
 }
