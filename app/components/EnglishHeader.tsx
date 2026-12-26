@@ -12,6 +12,7 @@ import {
 } from "react";
 
 import { usePathname } from "next/navigation";
+import { hasEnglishCountryCompanion } from "@/app/best-brokers/[country]/_v2/countryRegistry";
 
 import {
   ArrowRight,
@@ -1050,6 +1051,11 @@ export default function EnglishHeader({
 }: HeaderProps) {
 
   const pathname = usePathname();
+  const countryLanguageMatch = pathname?.match(/^\/en\/best-brokers\/([^\/]+)\/?$/);
+  const countryLanguageHref =
+    countryLanguageMatch && hasEnglishCountryCompanion(countryLanguageMatch[1])
+      ? `/best-brokers/${countryLanguageMatch[1]}`
+      : "/";
 
     const headerRef =
     useRef<HTMLElement>(null);
@@ -2529,7 +2535,7 @@ export default function EnglishHeader({
           <div className="hidden shrink-0 2xl:flex">
 
             <Link
-              href="/"
+              href={countryLanguageHref}
               lang="ar"
               prefetch={false}
               onClick={closeMenus}
@@ -2632,7 +2638,7 @@ export default function EnglishHeader({
                 </span>
 
                 <Link
-                  href="/"
+                  href={countryLanguageHref}
                   lang="ar"
                   prefetch={false}
                   onClick={closeMenus}

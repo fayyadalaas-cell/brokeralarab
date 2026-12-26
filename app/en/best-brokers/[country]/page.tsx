@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import SaudiArabiaEnglishPage, { SAUDI_EN_TITLE, SAUDI_EN_DESCRIPTION, SAUDI_EN_UPDATED } from "@/app/best-brokers/[country]/_v2/content/saudi-arabia-en";
+import { getCountryV2Data } from "@/app/best-brokers/[country]/_v2/lib/getCountryData";
 import Image from "next/image";
 import Link from "next/link";
 import Script from "next/script";
@@ -1194,6 +1196,41 @@ export async function generateMetadata({
 }: PageProps): Promise<Metadata> {
   const { country } =
     await params;
+
+  // Searchable companion; deliberately bypasses the en_enabled menu filter.
+  if (country === "saudi-arabia") {
+    const data = await getCountryV2Data(country);
+    if (!data) return { title: "Page Not Found", robots: { index: false, follow: false } };
+    const pageUrl = `${BASE_URL}/en/best-brokers/saudi-arabia`;
+    const image = `${BASE_URL}/countries/saudi-arabia.webp`;
+    return {
+      title: SAUDI_EN_TITLE,
+      description: SAUDI_EN_DESCRIPTION,
+      applicationName: "Broker Alarab",
+      creator: "Broker Alarab Editorial Team",
+      publisher: "Broker Alarab",
+      authors: [{ name: "Broker Alarab Editorial Team" }],
+      alternates: {
+        canonical: pageUrl,
+        languages: {
+          "en-SA": pageUrl,
+          "ar-SA": `${BASE_URL}/best-brokers/saudi-arabia`,
+        },
+      },
+      robots: {
+        index: true, follow: true,
+        googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+      },
+      openGraph: {
+        type: "article", locale: "en_SA", alternateLocale: ["ar_SA"], url: pageUrl,
+        title: SAUDI_EN_TITLE, description: SAUDI_EN_DESCRIPTION, siteName: "Broker Alarab",
+        modifiedTime: SAUDI_EN_UPDATED,
+        images: [{ url: image, width: 1800, height: 600, alt: "Forex broker comparison in Saudi Arabia" }],
+      },
+      twitter: { card: "summary_large_image", title: SAUDI_EN_TITLE, description: SAUDI_EN_DESCRIPTION, images: [image] },
+    };
+  }
+
 
   const data =
     await getCountryData(
@@ -6257,6 +6294,9 @@ export default async function BestBrokersCountryPage({
 }: PageProps) {
   const { country } =
     await params;
+  // Do not change the existing V1 route for any other English country.
+  if (country === "saudi-arabia") return <SaudiArabiaEnglishPage />;
+
 
   const data =
     await getCountryData(

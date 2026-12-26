@@ -6,6 +6,8 @@ import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import SmoothFollowSidebar from "@/app/components/SmoothFollowSidebar";
 import ExpandableCountryText from "./ExpandableCountryText";
+import SaudiArabiaPage from "./_v2/content/saudi-arabia";
+import { hasEnglishCountryCompanion } from "./_v2/countryRegistry";
 
 export const dynamic = "force-dynamic";
 
@@ -776,7 +778,7 @@ export async function generateMetadata({
    * نضيف hreflang الإنجليزي فقط إذا كانت النسخة الإنجليزية
    * موجودة فعليًا لهذه الدولة.
    */
-  if (page.en_enabled) {
+  if (page.en_enabled || hasEnglishCountryCompanion(page.slug)) {
     languages[`en-${countryCode}`] =
       `${BASE_URL}/en/best-brokers/${page.slug}`;
   }
@@ -4698,6 +4700,12 @@ export default async function BestBrokersCountryPage({
   params,
 }: PageProps) {
   const { country } = await params;
+
+  // Country pages migrated to V2
+  if (country === "saudi-arabia") {
+    return <SaudiArabiaPage />;
+  }
+
   const data = await getCountryData(country);
 
   if (!data) notFound();
