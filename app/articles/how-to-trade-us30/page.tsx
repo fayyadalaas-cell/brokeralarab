@@ -800,41 +800,104 @@ function PriceWeightedExample() {
 ========================================================= */
 
 function DowComponentsTable() {
+  const logoDomains: Record<string, string> = {
+    BA: "boeing.com",
+    DIS: "disney.com",
+    IBM: "ibm.com",
+    NKE: "nike.com",
+    UNH: "unitedhealthgroup.com",
+    V: "visa.com",
+  };
+
+  const renderCompany = (
+    company: (typeof DOW_COMPONENTS)[number]
+  ) => (
+    <div
+      key={company.symbol}
+      className="flex min-w-0 flex-col items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 transition hover:border-blue-300 sm:flex-row sm:gap-3 sm:p-4"
+    >
+      <div className="flex h-[42px] w-[54px] shrink-0 items-center justify-center overflow-hidden sm:h-[48px] sm:w-[58px]">
+        <img
+          src={
+            logoDomains[company.symbol]
+              ? `https://www.google.com/s2/favicons?domain=${logoDomains[company.symbol]}&sz=128`
+              : `https://images.financialmodelingprep.com/symbol/${company.symbol}.png`
+          }
+          alt={`شعار ${company.name}`}
+          loading="lazy"
+          decoding="async"
+          className="!m-0 !block !h-[38px] !w-[48px] !max-w-full !rounded-none object-contain sm:!h-[44px] sm:!w-[54px]"
+        />
+      </div>
+
+      <div className="min-w-0 flex-1 text-center sm:text-right">
+        <div
+          dir="ltr"
+          className="break-words text-[12px] font-black leading-5 text-[#102747] sm:text-right sm:text-[14px] lg:text-[15px]"
+        >
+          {company.name}
+        </div>
+
+        <div className="mt-0.5 text-[10px] leading-4 text-slate-500 sm:text-xs">
+          {company.sector}
+        </div>
+      </div>
+
+      <span
+        dir="ltr"
+        className="shrink-0 rounded-md border border-blue-100 bg-[#edf4fc] px-2 py-1 text-[10px] font-black text-[#176ac8] sm:text-[11px]"
+      >
+        {company.symbol}
+      </span>
+    </div>
+  );
+
   return (
     <Panel
       title="الشركات الثلاثون المكونة لمؤشر داو جونز"
       icon={<Building2 size={22} />}
-      footnote={
-        <>
-          قائمة مرجعية لمكونات المؤشر في ديسمبر 2026. قد تتغير المكونات
-          أو تصنيفات الشركات مستقبلاً.
-        </>
-      }
+      footnote="قد تتغير مكونات المؤشر والتصنيفات القطاعية مستقبلاً."
     >
-      <div className="grid gap-2 sm:grid-cols-2">
-        {DOW_COMPONENTS.map((company) => (
-          <div
-            key={company.symbol}
-            className="flex min-w-0 items-center gap-2.5 rounded-lg border border-slate-200 bg-white p-2.5 sm:p-3"
-          >
-            <div className="min-w-0 flex-1">
-              <div className="break-words text-xs font-black text-[#102747] sm:text-sm">
-                {company.name}
-              </div>
+      {/* Mobile layout */}
+      <div dir="rtl" className="sm:hidden">
+        <div className="grid grid-cols-2 gap-2">
+          {DOW_COMPONENTS.slice(0, 8).map(
+            renderCompany
+          )}
+        </div>
 
-              <div className="mt-1 text-[10px] leading-5 text-slate-500 sm:text-xs">
-                {company.sector}
-              </div>
-            </div>
+        <details className="group mt-3">
+          <summary className="flex cursor-pointer list-none items-center justify-center gap-2 rounded-xl border border-blue-200 bg-[#edf4fc] px-3 py-3 text-[13px] font-bold text-[#176ac8] [&::-webkit-details-marker]:hidden">
+            <span className="group-open:hidden">
+              عرض جميع الشركات ({DOW_COMPONENTS.length})
+            </span>
+
+            <span className="hidden group-open:inline">
+              عرض القائمة المختصرة
+            </span>
 
             <span
-              dir="ltr"
-              className="shrink-0 rounded-lg bg-[#edf4fc] px-2.5 py-2 text-[10px] font-black text-[#176ac8] sm:text-xs"
+              aria-hidden="true"
+              className="transition-transform group-open:rotate-180"
             >
-              {company.symbol}
+              ▼
             </span>
+          </summary>
+
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            {DOW_COMPONENTS.slice(8).map(
+              renderCompany
+            )}
           </div>
-        ))}
+        </details>
+      </div>
+
+      {/* Tablet and desktop layout */}
+      <div
+        dir="rtl"
+        className="hidden gap-3 sm:grid sm:grid-cols-2 lg:grid-cols-3"
+      >
+        {DOW_COMPONENTS.map(renderCompany)}
       </div>
     </Panel>
   );

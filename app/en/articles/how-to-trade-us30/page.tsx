@@ -809,33 +809,109 @@ function PriceWeightedExample() {
 ========================================================= */
 
 function DowComponentsTable() {
+  const logoDomains: Record<string, string> = {
+    BA: "boeing.com",
+    DIS: "disney.com",
+    IBM: "ibm.com",
+    NKE: "nike.com",
+    UNH: "unitedhealthgroup.com",
+    V: "visa.com",
+  };
+
+  const renderCompany = (
+    company: (typeof DOW_COMPONENTS)[number]
+  ) => (
+    <div
+      key={company.symbol}
+      className="flex min-w-0 flex-col items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 transition hover:border-blue-300 sm:flex-row sm:gap-3 sm:p-4"
+    >
+      {/* Company logo */}
+
+      <div className="flex h-[42px] w-[54px] shrink-0 items-center justify-center overflow-hidden sm:h-[48px] sm:w-[58px]">
+        <img
+          src={
+            logoDomains[company.symbol]
+              ? `https://www.google.com/s2/favicons?domain=${logoDomains[company.symbol]}&sz=128`
+              : `https://images.financialmodelingprep.com/symbol/${company.symbol}.png`
+          }
+          alt={`${company.name} logo`}
+          loading="lazy"
+          decoding="async"
+          className="!m-0 !block !h-[38px] !w-[48px] !max-w-full !rounded-none object-contain sm:!h-[44px] sm:!w-[54px]"
+        />
+      </div>
+
+      {/* Company information */}
+
+      <div className="min-w-0 flex-1 text-center sm:text-left">
+        <div className="break-words text-[12px] font-black leading-5 text-[#102747] sm:text-[14px] lg:text-[15px]">
+          {company.name}
+        </div>
+
+        <div className="mt-0.5 text-[10px] leading-4 text-slate-500 sm:text-xs">
+          {company.sector}
+        </div>
+      </div>
+
+      {/* Stock symbol */}
+
+      <span
+        dir="ltr"
+        className="shrink-0 rounded-md border border-blue-100 bg-[#edf4fc] px-2 py-1 text-[10px] font-black text-[#176ac8] sm:text-[11px]"
+      >
+        {company.symbol}
+      </span>
+    </div>
+  );
+
   return (
     <Panel
       title="The 30 Companies in the Dow Jones"
       icon={<Building2 size={22} />}
-      footnote="Constituent reference snapshot for December 2026. Index membership and sector classifications may change."
+      footnote="Index membership and sector classifications may change over time."
     >
-      <div className="grid gap-2 sm:grid-cols-2">
-        {DOW_COMPONENTS.map((company) => (
-          <div
-            key={company.symbol}
-            className="flex min-w-0 items-center gap-2.5 rounded-lg border border-slate-200 bg-white p-2.5 sm:p-3"
-          >
-            <div className="min-w-0 flex-1">
-              <div className="break-words text-xs font-black text-[#102747] sm:text-sm">
-                {company.name}
-              </div>
+      {/* MOBILE LAYOUT */}
 
-              <div className="mt-1 text-[10px] leading-5 text-slate-500 sm:text-xs">
-                {company.sector}
-              </div>
-            </div>
+      <div dir="ltr" className="sm:hidden">
+        <div className="grid grid-cols-2 gap-2">
+          {DOW_COMPONENTS.slice(0, 8).map(
+            renderCompany
+          )}
+        </div>
 
-            <span className="shrink-0 rounded-lg bg-[#edf4fc] px-2.5 py-2 text-[10px] font-black text-[#176ac8] sm:text-xs">
-              {company.symbol}
+        <details className="group mt-3">
+          <summary className="flex cursor-pointer list-none items-center justify-center gap-2 rounded-xl border border-blue-200 bg-[#edf4fc] px-3 py-3 text-[13px] font-bold text-[#176ac8] [&::-webkit-details-marker]:hidden">
+            <span className="group-open:hidden">
+              View All {DOW_COMPONENTS.length} Companies
             </span>
+
+            <span className="hidden group-open:inline">
+              Show Less
+            </span>
+
+            <span
+              aria-hidden="true"
+              className="transition-transform group-open:rotate-180"
+            >
+              ▼
+            </span>
+          </summary>
+
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            {DOW_COMPONENTS.slice(8).map(
+              renderCompany
+            )}
           </div>
-        ))}
+        </details>
+      </div>
+
+      {/* TABLET AND DESKTOP LAYOUT */}
+
+      <div
+        dir="ltr"
+        className="hidden gap-3 sm:grid sm:grid-cols-2 lg:grid-cols-3"
+      >
+        {DOW_COMPONENTS.map(renderCompany)}
       </div>
     </Panel>
   );
@@ -1925,49 +2001,200 @@ function ExposureExample() {
 
 function MarketHoursTable() {
   const rows = [
-    ["New York (ET)", "09:30 – 16:00", "09:30 – 16:00"],
-    ["UTC", "13:30 – 20:00", "14:30 – 21:00"],
-    ["Jakarta (WIB)", "20:30 – 03:00", "21:30 – 04:00"],
-    ["Bali (WITA)", "21:30 – 04:00", "22:30 – 05:00"],
-    ["Malaysia (MYT)", "21:30 – 04:00", "22:30 – 05:00"],
-    ["Thailand (ICT)", "20:30 – 03:00", "21:30 – 04:00"],
-    ["Singapore (SGT)", "21:30 – 04:00", "22:30 – 05:00"],
-    ["India (IST)", "19:00 – 01:30", "20:00 – 02:30"],
-    ["Philippines (PHT)", "21:30 – 04:00", "22:30 – 05:00"],
+    {
+      name: "New York",
+      zone: "ET",
+      flag: "us",
+      summer: ["09:30", "16:00"],
+      winter: ["09:30", "16:00"],
+    },
+    {
+      name: "UTC",
+      zone: "",
+      flag: "",
+      summer: ["13:30", "20:00"],
+      winter: ["14:30", "21:00"],
+    },
+    {
+      name: "Jakarta",
+      zone: "WIB",
+      flag: "id",
+      summer: ["20:30", "03:00"],
+      winter: ["21:30", "04:00"],
+    },
+    {
+      name: "Bali",
+      zone: "WITA",
+      flag: "id",
+      summer: ["21:30", "04:00"],
+      winter: ["22:30", "05:00"],
+    },
+    {
+      name: "Malaysia",
+      zone: "MYT",
+      flag: "my",
+      summer: ["21:30", "04:00"],
+      winter: ["22:30", "05:00"],
+    },
+    {
+      name: "Thailand",
+      zone: "ICT",
+      flag: "th",
+      summer: ["20:30", "03:00"],
+      winter: ["21:30", "04:00"],
+    },
+    {
+      name: "Singapore",
+      zone: "SGT",
+      flag: "sg",
+      summer: ["21:30", "04:00"],
+      winter: ["22:30", "05:00"],
+    },
+    {
+      name: "India",
+      zone: "IST",
+      flag: "in",
+      summer: ["19:00", "01:30"],
+      winter: ["20:00", "02:30"],
+    },
+    {
+      name: "Philippines",
+      zone: "PHT",
+      flag: "ph",
+      summer: ["21:30", "04:00"],
+      winter: ["22:30", "05:00"],
+    },
   ];
+
+  const renderSession = (times: string[]) => {
+    const [open, close] = times;
+    const nextDay = close < open;
+
+    return (
+      <div
+        dir="ltr"
+        className="mx-auto flex w-full max-w-[145px] flex-col gap-1.5 sm:max-w-[165px] sm:gap-2"
+      >
+        <div className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 sm:gap-x-2">
+          <span className="text-[10px] font-bold text-emerald-700 sm:text-[13px]">
+            Open:
+          </span>
+
+          <span className="text-[11px] font-black tabular-nums text-[#102747] sm:text-[14px] lg:text-[15px]">
+            {open}
+          </span>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 sm:gap-x-2">
+          <span className="text-[10px] font-bold text-red-600 sm:text-[13px]">
+            Close:
+          </span>
+
+          <span className="whitespace-nowrap text-[11px] font-black tabular-nums text-[#102747] sm:text-[14px] lg:text-[15px]">
+            {close}
+
+            {nextDay && (
+              <sup className="ml-0.5 text-[9px] font-bold text-slate-500">
+                +1
+              </sup>
+            )}
+          </span>
+        </div>
+      </div>
+    );
+  };
 
   return (
     <Panel
       title="US Stock Market Hours in International Time Zones"
       icon={<Clock3 size={22} />}
-      footnote="These times represent the regular US stock market session. The two columns refer to US daylight and standard time. Asian closing times occur on the following calendar day. CFD trading hours may differ."
+      footnote="These times represent the regular US stock market session. CFD trading hours may differ depending on the broker. (+1) indicates the following calendar day."
     >
-      <DataTable
-        headers={[
-          "Location",
-          "US Daylight Time",
-          "US Standard Time",
-        ]}
-        rows={rows.map((row, index) => [
-          row[0],
+      <div
+        dir="ltr"
+        className="overflow-hidden rounded-xl border border-slate-200 bg-white"
+      >
+        <table className="!m-0 w-full table-fixed border-collapse">
+          <colgroup>
+            <col className="w-[30%] sm:w-[26%]" />
+            <col className="w-[35%] sm:w-[37%]" />
+            <col className="w-[35%] sm:w-[37%]" />
+          </colgroup>
 
-          <span
-            key={`${index}-summer`}
-            className="whitespace-nowrap font-bold"
-          >
-            {row[1]}
-          </span>,
+          <thead>
+            <tr className="bg-[#eaf0f7]">
+              <th
+                scope="col"
+                className="px-1.5 py-3 text-center !text-[11px] font-black leading-5 !text-[#102747] sm:px-4 sm:py-4 sm:!text-[14px] lg:!text-[16px]"
+              >
+                Location
+              </th>
 
-          <span
-            key={`${index}-winter`}
-            className="whitespace-nowrap font-bold"
-          >
-            {row[2]}
-          </span>,
-        ])}
-      />
+              <th
+                scope="col"
+                className="px-1.5 py-3 text-center !text-[11px] font-black leading-5 !text-[#102747] sm:px-4 sm:py-4 sm:!text-[14px] lg:!text-[16px]"
+              >
+                US Daylight Time
+              </th>
 
-      <div className="mt-3 rounded-lg border border-blue-100 bg-[#edf4fc] p-3 text-[11px] leading-6 text-[#102747] sm:text-xs">
+              <th
+                scope="col"
+                className="px-1.5 py-3 text-center !text-[11px] font-black leading-5 !text-[#102747] sm:px-4 sm:py-4 sm:!text-[14px] lg:!text-[16px]"
+              >
+                US Standard Time
+              </th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {rows.map((row) => (
+              <tr
+                key={row.name}
+                className="border-t border-slate-200 even:bg-slate-50/70"
+              >
+                <td className="px-1.5 py-3 align-middle sm:px-4 sm:py-3.5">
+                  <div className="flex flex-col items-center justify-center gap-1">
+                    <span className="break-words text-center text-[11px] font-black leading-4 text-[#102747] sm:text-[14px] lg:text-[15px]">
+                      {row.name}
+                    </span>
+
+                    {row.zone && (
+                      <span className="text-[9px] font-medium text-slate-500 sm:text-[11px]">
+                        {row.zone}
+                      </span>
+                    )}
+
+                    {row.flag ? (
+                      <img
+                        src={`https://flagcdn.com/w80/${row.flag}.png`}
+                        alt={`${row.name} flag`}
+                        loading="lazy"
+                        decoding="async"
+                        className="!m-0 !mt-0.5 !h-[16px] !w-[24px] !rounded-sm object-cover shadow-sm sm:!h-[20px] sm:!w-[30px]"
+                      />
+                    ) : (
+                      <Globe2
+                        size={20}
+                        className="mt-0.5 text-[#176ac8]"
+                      />
+                    )}
+                  </div>
+                </td>
+
+                <td className="px-1.5 py-3 align-middle sm:px-4 sm:py-3.5">
+                  {renderSession(row.summer)}
+                </td>
+
+                <td className="px-1.5 py-3 align-middle sm:px-4 sm:py-3.5">
+                  {renderSession(row.winter)}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div className="mt-3 rounded-lg border border-blue-100 bg-[#edf4fc] p-3 text-[11px] leading-6 text-[#102747] sm:text-xs lg:text-sm">
         Traders in the United Kingdom and Australia should
         account for local daylight-saving adjustments, which
         do not always coincide with US clock changes.
