@@ -190,7 +190,7 @@ export const accountPages: Record<AccountPageSlug, AccountPageContent> = {
 ],
 
     seo: {
-      title: "أفضل شركات الفوركس بحساب سنت 2026",
+      title: "أفضل شركات الفوركس بحساب سنت 2027",
       description:
         "قارن أفضل شركات الفوركس التي توفر حساب سنت للمبتدئين حسب الحد الأدنى للإيداع، السبريد، التراخيص، الحساب الإسلامي وشروط التداول.",
       canonical: "https://brokeralarab.com/best-brokers/accounts/cent",
@@ -582,7 +582,7 @@ export const accountPages: Record<AccountPageSlug, AccountPageContent> = {
     ],
 
     seo: {
-      title: "أفضل شركات الفوركس بحساب ستاندرد 2026",
+      title: "أفضل شركات الفوركس بحساب ستاندرد 2027",
       description:
         "قارن أفضل شركات الفوركس بحساب ستاندرد حسب السبريد، الحد الأدنى للإيداع، التراخيص، منصات التداول والحساب الإسلامي.",
       canonical: "https://brokeralarab.com/best-brokers/accounts/standard",
@@ -977,7 +977,7 @@ export const accountPages: Record<AccountPageSlug, AccountPageContent> = {
     ],
 
     seo: {
-      title: "أفضل شركات الفوركس بحساب Raw Spread 2026",
+      title: "أفضل شركات الفوركس بحساب Raw Spread 2027",
       description:
         "قارن أفضل شركات الفوركس بحساب Raw Spread حسب متوسط السبريد، العمولة، الحد الأدنى للإيداع، التنفيذ، التراخيص والحساب الإسلامي.",
       canonical:

@@ -2852,7 +2852,7 @@ export default async function ScalpingStrategyPage() {
                 </span>
 
                 <span className="inline-flex rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[11px] font-black text-slate-600">
-                  2026 Beginner Guide
+                  Beginner Guide
                 </span>
 
               </div>
@@ -2977,7 +2977,7 @@ export default async function ScalpingStrategyPage() {
                 </span>
 
                 <span className="inline-flex rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[10px] font-black text-slate-600">
-                  2026 Guide
+                  Guide
                 </span>
 
               </div>

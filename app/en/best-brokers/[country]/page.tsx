@@ -1233,10 +1233,10 @@ export async function generateMetadata({
    * best forex broker [country]
    */
   const defaultTitle =
-    `Best Forex Brokers in ${countryName} 2026`;
+    `Best Forex Brokers in ${countryName} 2027`;
 
   const defaultDescription =
-    `Compare the best forex brokers in ${countryName} for 2026. Review regulation, trading accounts, spreads, fees, platforms, minimum deposits and local payment methods.`;
+    `Compare the best forex brokers in ${countryName} for 2027. Review regulation, trading accounts, spreads, fees, platforms, minimum deposits and local payment methods.`;
 
   const languages:
   Record<string, string> = {
@@ -6357,11 +6357,11 @@ export default async function BestBrokersCountryPage({
 
 
   const pageTitle =
-    `Best Forex Brokers in ${countryName} 2026`;
+    `Best Forex Brokers in ${countryName} 2027`;
 
 
   const pageDescription =
-    `Compare the best forex brokers in ${countryName} for 2026, including regulation, safety, trading accounts, spreads, fees, platforms, minimum deposits and local payment methods.`;
+    `Compare the best forex brokers in ${countryName} for 2027, including regulation, safety, trading accounts, spreads, fees, platforms, minimum deposits and local payment methods.`;
 
 
 /* =========================================================

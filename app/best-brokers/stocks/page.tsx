@@ -8,10 +8,10 @@ import { createClient } from "@/lib/supabase/server";
 ========================================================= */
 
 export const metadata: Metadata = {
-  title: "أفضل شركات تداول الأسهم عبر الإنترنت 2026",
+  title: "أفضل شركات تداول الأسهم عبر الإنترنت 2027",
 
   description:
-    "قارن أفضل شركات تداول الأسهم عبر الإنترنت في 2026 حسب التقييم والمنصات والتراخيص والحد الأدنى للإيداع والحساب الإسلامي، واختر وسيط تداول الأسهم الأنسب لك.",
+    "قارن أفضل شركات تداول الأسهم عبر الإنترنت في 2027 حسب التقييم والمنصات والتراخيص والحد الأدنى للإيداع والحساب الإسلامي، واختر وسيط تداول الأسهم الأنسب لك.",
 
   alternates: {
     canonical: "https://brokeralarab.com/best-brokers/stocks",
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
 
     openGraph: {
-    title: "أفضل شركات تداول الأسهم عبر الإنترنت 2026",
+    title: "أفضل شركات تداول الأسهم عبر الإنترنت 2027",
 
     description:
       "دليل شامل لمقارنة أفضل شركات ووسطاء تداول الأسهم عبر الإنترنت حسب المنصات والتراخيص والحد الأدنى للإيداع والحسابات المتاحة.",
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
         url: "https://brokeralarab.com/og-image.webp",
         width: 1200,
         height: 630,
-        alt: "أفضل شركات تداول الأسهم 2026 | بروكر العرب",
+        alt: "أفضل شركات تداول الأسهم 2027 | بروكر العرب",
       },
     ],
   },
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
 
-    title: "أفضل شركات تداول الأسهم عبر الإنترنت 2026",
+    title: "أفضل شركات تداول الأسهم عبر الإنترنت 2027",
 
     description:
       "قارن شركات تداول الأسهم والمنصات والحسابات المتاحة واختر الوسيط الأنسب لتداول الأسهم عبر الإنترنت.",
@@ -634,7 +634,7 @@ export default async function BestStockTradingBrokersPage() {
     "@type": "WebPage",
 
     name:
-      "أفضل شركات تداول الأسهم عبر الإنترنت 2026",
+      "أفضل شركات تداول الأسهم عبر الإنترنت 2027",
 
     url:
       "https://brokeralarab.com/best-brokers/stocks",
@@ -656,7 +656,7 @@ export default async function BestStockTradingBrokersPage() {
     "@type": "ItemList",
 
     name:
-      "أفضل شركات تداول الأسهم 2026",
+      "أفضل شركات تداول الأسهم 2027",
 
     numberOfItems:
       featuredBrokers.length,
@@ -771,7 +771,7 @@ export default async function BestStockTradingBrokersPage() {
             <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.07] px-3 py-1.5 text-[9px] font-extrabold text-blue-100 backdrop-blur-sm sm:text-[11px]">
               <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.9)]" />
 
-              دليل تداول الأسهم 2026
+              دليل تداول الأسهم 2027
             </div>
 
             <h1 className="mt-3 max-w-[1300px] text-[30px] font-black leading-[1.12] tracking-[-0.035em] text-white min-[380px]:text-[32px] sm:text-[44px] lg:text-[53px] xl:text-[58px]">
@@ -780,7 +780,7 @@ export default async function BestStockTradingBrokersPage() {
               </span>{" "}
 
               <span className="mt-1.5 block text-[#59c0ff] sm:mt-0 sm:inline">
-                تداول الأسهم عبر الإنترنت 2026
+                تداول الأسهم عبر الإنترنت 2027
               </span>
             </h1>
 

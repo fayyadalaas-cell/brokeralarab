@@ -81,7 +81,7 @@ const footerSections: FooterSection[] = [
         href: routes.compareAccounts,
       },
       {
-        label: "Best Brokers 2026",
+        label: "Best Brokers 2027",
         href: routes.bestBrokers,
       },
     ],

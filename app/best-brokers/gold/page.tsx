@@ -5,9 +5,9 @@ import { createClient } from "@/lib/supabase/server";
 import type { Metadata } from "next";
 
 const PAGE_URL = "https://brokeralarab.com/best-brokers/gold";
-const PAGE_TITLE = "أفضل منصات تداول الذهب 2026 | مقارنة شاملة";
+const PAGE_TITLE = "أفضل منصات تداول الذهب 2027 | مقارنة شاملة";
 const PAGE_DESCRIPTION =
-  "اكتشف أفضل منصات تداول الذهب لعام 2026 مع مقارنة تفصيلية بين الوسطاء من حيث التراخيص، أقل إيداع، الرافعة المالية، الحسابات الإسلامية، وأهم مزايا كل وسيط للمتداول العربي.";
+  "اكتشف أفضل منصات تداول الذهب لعام 2027 مع مقارنة تفصيلية بين الوسطاء من حيث التراخيص، أقل إيداع، الرافعة المالية، الحسابات الإسلامية، وأهم مزايا كل وسيط للمتداول العربي.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -506,7 +506,7 @@ export default async function BestGoldTradingPlatformsPage() {
     "@context": "https://schema.org",
     "@type": "ItemList",
     "@id": `${PAGE_URL}#itemlist`,
-    name: "أفضل منصات تداول الذهب في 2026",
+    name: "أفضل منصات تداول الذهب في 2027",
     itemListOrder: "https://schema.org/ItemListOrderAscending",
     numberOfItems: brokers.length,
     itemListElement: brokers.map((broker, index) => ({
@@ -577,7 +577,7 @@ const collectionPageSchema = {
   className="text-4xl font-black tracking-tight text-slate-950 md:text-5xl lg:text-6xl"
   style={{ lineHeight: 1.15 }}
 >
-  أفضل منصات تداول الذهب في 2026
+  أفضل منصات تداول الذهب في 2027
 </h1>
 
  <p className="mx-auto mt-4 max-w-2xl text-[16px] leading-9 text-slate-700 md:text-[18px]">
@@ -599,7 +599,7 @@ const collectionPageSchema = {
       <div className="overflow-hidden rounded-[26px] border border-slate-200 shadow-sm md:rounded-[28px]">
         <Image
           src="/articles/best-gold-broker.png"
-          alt="أفضل منصات تداول الذهب في 2026"
+          alt="أفضل منصات تداول الذهب في 2027"
           width={1600}
           height={900}
           priority
@@ -615,7 +615,7 @@ const collectionPageSchema = {
   <div className="overflow-hidden rounded-[30px] border border-slate-200 bg-white shadow-sm">
     <div className="px-5 pt-4 pb-5 text-center">
       <div className="text-[30px] font-black leading-[1.35] tracking-tight text-slate-950 sm:text-[32px]">
-  أفضل منصات تداول الذهب في 2026
+  أفضل منصات تداول الذهب في 2027
 </div>
 
       <p className="mx-auto mt-4 max-w-[320px] text-[16px] leading-9 text-slate-700">
@@ -661,7 +661,7 @@ const collectionPageSchema = {
       ركزنا في هذا الدليل على العوامل التي يبحث عنها أغلب المهتمين بتداول
       الذهب، مثل سهولة فتح الحساب، تنوع أدوات التداول، قوة المنصة، مستوى
       التنظيم والموثوقية، وإمكانية الحصول على حساب إسلامي عند الحاجة. لذلك إذا
-      كنت تريد مقارنة سريعة ولكن مفيدة بين أفضل منصات تداول الذهب في 2026، فهذا
+      كنت تريد مقارنة سريعة ولكن مفيدة بين أفضل منصات تداول الذهب في 2027، فهذا
       القسم يمنحك بداية قوية قبل الانتقال إلى التفاصيل الكاملة لكل وسيط.
     </p>
   </div>
@@ -999,10 +999,10 @@ const collectionPageSchema = {
   <div className="overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-sm">
     <div className="border-b border-slate-200 px-5 py-6 md:px-8 text-right">
       <h2 className="text-2xl font-black text-slate-950 md:text-3xl">
-       أفضل 10 منصات تداول الذهب في 2026
+       أفضل 10 منصات تداول الذهب في 2027
       </h2>
       <p className="mt-2 text-sm leading-7 text-slate-500 md:text-base">
-       اكتشف أفضل منصات تداول الذهب لعام 2026 وقارن بين الوسطاء من حيث أقل إيداع، أعلى رافعة مالية، التراخيص، والرسوم لاختيار أفضل وسيط تداول ذهب مناسب لك.
+       اكتشف أفضل منصات تداول الذهب لعام 2027 وقارن بين الوسطاء من حيث أقل إيداع، أعلى رافعة مالية، التراخيص، والرسوم لاختيار أفضل وسيط تداول ذهب مناسب لك.
       </p>
       <p className="mt-2 text-sm leading-7 text-brand-500 md:text-[15px]">
   اضغط على أي شركة لعرض التقييم الكامل وفتح الحساب.

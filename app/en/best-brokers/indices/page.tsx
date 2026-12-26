@@ -8,9 +8,9 @@ import { createClient } from "@/lib/supabase/server";
 ========================================================= */
 
 export const metadata: Metadata = {
-  title: "Best Indices Brokers for Index Trading 2026",
+  title: "Best Indices Brokers for Index Trading 2027",
   description:
-    "Compare the best indices brokers for online index trading in 2026. Review platforms, regulation, minimum deposits and account features for trading the S&P 500, Nasdaq 100, Dow Jones, DAX 40 and other major indices.",
+    "Compare the best indices brokers for online index trading in 2027. Review platforms, regulation, minimum deposits and account features for trading the S&P 500, Nasdaq 100, Dow Jones, DAX 40 and other major indices.",
 
   alternates: {
     canonical: "https://brokeralarab.com/en/best-brokers/indices",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: "Best Indices Brokers for Index Trading 2026",
+    title: "Best Indices Brokers for Index Trading 2027",
 
     description:
       "Compare brokers for trading major global indices including the S&P 500, Nasdaq 100, Dow Jones, DAX 40 and FTSE 100.",
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     images: [
   {
     url: "/og-image.webp",
-    alt: "Best Indices Brokers for Index Trading 2026 | Broker Alarab",
+    alt: "Best Indices Brokers for Index Trading 2027 | Broker Alarab",
   },
 ],
   },
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
 
-    title: "Best Indices Brokers for Index Trading 2026",
+    title: "Best Indices Brokers for Index Trading 2027",
 
     description:
       "Compare index trading brokers, platforms, regulation, minimum deposits and key account features.",
@@ -629,7 +629,7 @@ export default async function BestIndicesTradingBrokersPage() {
     "@type": "WebPage",
 
     name:
-      "Best Indices Brokers for Index Trading 2026",
+      "Best Indices Brokers for Index Trading 2027",
 
     url:
       "https://brokeralarab.com/en/best-brokers/indices",
@@ -651,7 +651,7 @@ export default async function BestIndicesTradingBrokersPage() {
     "@type": "ItemList",
 
     name:
-      "Best Indices Brokers for Index Trading 2026",
+      "Best Indices Brokers for Index Trading 2027",
 
     numberOfItems:
       featuredBrokers.length,
@@ -759,7 +759,7 @@ export default async function BestIndicesTradingBrokersPage() {
             <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.07] px-3 py-1.5 text-[9px] font-extrabold text-blue-100 backdrop-blur-sm sm:text-[11px]">
               <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.9)]" />
 
-              Index Trading Broker Guide 2026
+              Index Trading Broker Guide 2027
             </div>
 
             <h1 className="mt-3 max-w-[1350px] text-[30px] font-black leading-[1.2] tracking-[-0.025em] text-white min-[380px]:text-[32px] sm:text-[44px] lg:text-[53px] xl:text-[58px]">
@@ -768,7 +768,7 @@ export default async function BestIndicesTradingBrokersPage() {
               </span>{" "}
 
               <span className="mt-1.5 block text-[#59c0ff] sm:mt-0 sm:inline">
-                for Index Trading in 2026
+                for Index Trading in 2027
               </span>
             </h1>
 

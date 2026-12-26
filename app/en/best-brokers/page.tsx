@@ -9,10 +9,10 @@ import { createClient } from "@/lib/supabase/server";
 import CountryBrokerRedirect from "@/app/components/CountryBrokerRedirect";
 
 export const metadata: Metadata = {
-  title: "Best Forex Brokers 2026 | Compare Regulated Brokers",
+  title: "Best Forex Brokers 2027 | Compare Regulated Brokers",
 
   description:
-    "What are the best forex brokers in 2026? Compare regulated forex brokers by safety, licences, spreads, platforms, account types and trading conditions. Find the right broker for your country.",
+    "What are the best forex brokers in 2027? Compare regulated forex brokers by safety, licences, spreads, platforms, account types and trading conditions. Find the right broker for your country.",
 
   alternates: {
     canonical: "https://brokeralarab.com/en/best-brokers",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: "Best Forex Brokers in 2026 | Broker Alarab",
+    title: "Best Forex Brokers in 2027 | Broker Alarab",
     description:
       "An independent guide to regulated forex brokers, covering safety, licences, trading accounts, costs, platforms and country-specific broker comparisons.",
     url: "https://brokeralarab.com/en/best-brokers",
@@ -36,14 +36,14 @@ export const metadata: Metadata = {
         url: "https://brokeralarab.com/og-image.png",
         width: 1560,
         height: 820,
-        alt: "Best Forex Brokers in 2026",
+        alt: "Best Forex Brokers in 2027",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "Best Forex Brokers in 2026",
+    title: "Best Forex Brokers in 2027",
     description:
       "Compare regulated forex brokers by safety, ratings, spreads, trading platforms and account types.",
     images: ["https://brokeralarab.com/og-image.png"],
@@ -1274,7 +1274,7 @@ const countries: EnglishCountry[] = allCountries
   const faqItems = [
     {
       question:
-        "What is the best forex broker in 2026?",
+        "What is the best forex broker in 2027?",
       answer:
         "There is no single best forex broker for every trader. The right choice depends on your country of residence, the applicable regulatory licence, account type, trading costs, available platforms and financial instruments.",
     },
@@ -1332,11 +1332,11 @@ const countries: EnglishCountry[] = allCountries
         "https://schema.org",
       "@type": "WebPage",
       name:
-        "Best Forex Brokers in 2026",
+        "Best Forex Brokers in 2027",
       url:
         `${SITE_URL}/en/best-brokers`,
       description:
-        "A comprehensive guide to comparing forex brokers in 2026, including regulations, safety, trading costs, platforms, account types and country-specific broker selection.",
+        "A comprehensive guide to comparing forex brokers in 2027, including regulations, safety, trading costs, platforms, account types and country-specific broker selection.",
       inLanguage: "en",
       datePublished:
         "2026-03-01",
@@ -1373,7 +1373,7 @@ const countries: EnglishCountry[] = allCountries
       mainEntity: {
         "@type": "ItemList",
         name:
-          "Best Forex Brokers in 2026",
+          "Best Forex Brokers in 2027",
         numberOfItems:
           topTen.length,
 
@@ -1428,7 +1428,7 @@ const countries: EnglishCountry[] = allCountries
       "@type":
         "ItemList",
       name:
-        "Best Forex Brokers in 2026",
+        "Best Forex Brokers in 2027",
       description:
         "Forex broker rankings based on published editorial ratings, regulations, safety, trading costs, platforms and available account types.",
       numberOfItems:
@@ -1544,7 +1544,7 @@ const countries: EnglishCountry[] = allCountries
             <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.07] px-3 py-1.5 text-[9px] font-extrabold text-blue-100 backdrop-blur-sm sm:text-[11px]">
               <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.9)]" />
 
-              Independent Forex Broker Guide 2026
+              Independent Forex Broker Guide 2027
             </div>
 
             {/* H1 */}
@@ -1554,7 +1554,7 @@ const countries: EnglishCountry[] = allCountries
               </span>{" "}
 
               <span className="mt-1.5 block text-[#59c0ff] sm:mt-0 sm:inline">
-                in 2026
+                in 2027
               </span>
             </h1>
 
@@ -1570,7 +1570,7 @@ const countries: EnglishCountry[] = allCountries
             {/* Desktop description */}
             <p className="mt-4 hidden max-w-[950px] text-[15px] font-medium leading-8 text-slate-200 sm:block lg:text-[17px]">
               Discover the best forex brokers in
-              2026 through independent broker
+              2027 through independent broker
               ratings and detailed comparisons.
               Evaluate regulations, trading
               costs, platforms and account
@@ -1582,7 +1582,7 @@ const countries: EnglishCountry[] = allCountries
             <div className="mt-2.5 flex flex-wrap items-center justify-start gap-x-3 gap-y-1.5 text-[8px] font-bold text-blue-100/85 sm:mt-3 sm:gap-x-4 sm:text-[11px]">
               <span className="inline-flex items-center gap-1.5">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                Updated Broker Guide 2026
+                Broker Guide 2027
               </span>
 
               <span className="hidden h-3 w-px bg-white/20 sm:block" />
@@ -1699,7 +1699,7 @@ const countries: EnglishCountry[] = allCountries
               <span className="text-[#2b6fd0]">
                 Best Forex Brokers
               </span>{" "}
-              in 2026?
+              in 2027?
             </h2>
 
             <p className="mt-3 text-[13px] font-medium leading-7 text-slate-600 sm:hidden">
@@ -2211,7 +2211,7 @@ const countries: EnglishCountry[] = allCountries
           id="broker-comparison-heading"
           className="text-[25px] font-black leading-[1.35] text-[#081a33] sm:text-[36px] lg:text-[40px]"
         >
-          Compare the Top 10 Forex Brokers in 2026
+          Compare the Top 10 Forex Brokers in 2027
         </h2>
 
         <span className="rounded-full bg-[#eef5fd] px-3 py-1.5 text-[11px] font-bold text-[#1e5bb8]">
@@ -3792,7 +3792,7 @@ const countries: EnglishCountry[] = allCountries
 
               <p className="mt-3 hidden text-[13px] leading-7 text-slate-600 sm:block sm:text-[15px]">
                 Find answers to common questions about
-                the best forex brokers in 2026,
+                the best forex brokers in 2027,
                 regulatory verification, trading
                 accounts and choosing a suitable broker.
               </p>

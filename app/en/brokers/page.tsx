@@ -93,7 +93,7 @@ export async function generateMetadata({
 
   return {
     metadataBase: new URL(BASE_URL),
-    title: "Forex Broker Reviews 2026 | Compare Brokers",
+    title: "Forex Broker Reviews 2027 | Compare Brokers",
     description:
       "Compare forex broker reviews, regulation, trading costs, platforms, minimum deposits, leverage, and account conditions before choosing a broker.",
     applicationName: "Broker Alarab",
@@ -127,7 +127,7 @@ export async function generateMetadata({
           },
         },
     openGraph: {
-      title: "Forex Broker Reviews 2026 | Compare Brokers",
+      title: "Forex Broker Reviews 2027 | Compare Brokers",
       description:
         "Compare forex brokers by regulation, trading costs, platforms, minimum deposit, leverage, and account conditions.",
       url: BROKERS_PAGE_URL,
@@ -145,7 +145,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: "Forex Broker Reviews 2026 | Broker Alarab",
+      title: "Forex Broker Reviews 2027 | Broker Alarab",
       description:
         "Compare forex brokers by rating, regulation, deposits, platforms, leverage, and account conditions.",
       images: [`${BASE_URL}/og-image.webp`],
@@ -2187,7 +2187,7 @@ const illustratedGuideSlugs = new Set(
         "@type": ["WebPage", "CollectionPage"],
         "@id": `${BROKERS_PAGE_URL}#webpage`,
         url: BROKERS_PAGE_URL,
-        name: "Forex Broker Reviews 2026: Compare Trusted Brokers",
+        name: "Forex Broker Reviews 2027: Compare Trusted Brokers",
         headline:
           "Forex broker reviews to help you choose the right broker",
         description:

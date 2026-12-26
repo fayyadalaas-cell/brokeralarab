@@ -14,13 +14,13 @@ const PAGE_URL = `${BASE_URL}/en/best-brokers/scalping`;
 const PAGE_IMAGE_URL = `${BASE_URL}/og-image.webp`;
 
 const PAGE_TITLE =
-  "Best Forex Brokers for Scalping in 2026";
+  "Best Forex Brokers for Scalping in 2027";
 
 const PAGE_HEADLINE =
-  "Best Forex Brokers for Scalping in 2026";
+  "Best Forex Brokers for Scalping in 2027";
 
 const PAGE_DESCRIPTION =
-  "Compare the best forex brokers for scalping in 2026 based on spreads, commissions, execution, Raw and ECN accounts, and support for MT4, MT5, cTrader and TradingView.";
+  "Compare the best forex brokers for scalping in 2027 based on spreads, commissions, execution, Raw and ECN accounts, and support for MT4, MT5, cTrader and TradingView.";
 
 const DATE_PUBLISHED = "2026-07-30";
 const DATE_MODIFIED = "2026-07-30";
@@ -44,7 +44,7 @@ const PAGE_KEYWORDS = [
   "best MT5 broker for scalping",
   "best MT4 broker for scalping",
   "best forex trading platform for scalping",
-  "best forex brokers 2026",
+  "best forex brokers 2027",
 ];
 
 type BrokerAccount = {
@@ -344,7 +344,7 @@ const editorialData: Record<string, EditorialDetails> = {
 
 const faqs = [
   {
-    question: "What is the best forex broker for scalping in 2026?",
+    question: "What is the best forex broker for scalping in 2027?",
     answer:
       "IC Markets ranks first in our 2026 scalping comparison because its cTrader Raw Spread account combines competitive pricing, a broad platform selection and trading conditions suited to short-duration strategies. The best broker for you can still depend on your country, preferred platform, starting capital and regulatory entity.",
   },
@@ -700,7 +700,7 @@ export const metadata: Metadata = {
         url: PAGE_IMAGE_URL,
         width: 1560,
         height: 377,
-        alt: "Best forex brokers for scalping in 2026",
+        alt: "Best forex brokers for scalping in 2027",
         type: "image/webp",
       },
     ],
@@ -941,7 +941,7 @@ export default async function ScalpingBrokersPage() {
     "@context": "https://schema.org",
     "@type": "ItemList",
     "@id": `${PAGE_URL}#broker-ranking`,
-    name: "Best Forex Brokers for Scalping in 2026",
+    name: "Best Forex Brokers for Scalping in 2027",
     description:
       "An editorial ranking of forex brokers and trading accounts suitable for scalping.",
     numberOfItems: brokers.length,
@@ -1155,7 +1155,7 @@ export default async function ScalpingBrokersPage() {
                 Best Forex Brokers
 
                 <span className="mt-1 block text-brand-600">
-                  for Scalping in 2026
+                  for Scalping in 2027
                 </span>
               </h1>
 
@@ -1280,7 +1280,7 @@ export default async function ScalpingBrokersPage() {
               Best Forex Brokers
 
               <span className="mt-1 block text-brand-600">
-                for Scalping in 2026
+                for Scalping in 2027
               </span>
             </h1>
 

@@ -763,7 +763,7 @@ export async function generateMetadata({
     page.country_code?.toUpperCase() || "SA";
 
   const defaultTitle =
-    `أفضل شركات تداول الفوركس في ${page.country_name_ar} 2026`;
+    `أفضل شركات تداول الفوركس في ${page.country_name_ar} 2027`;
 
   const defaultDescription =
     `قارن أفضل شركات تداول الفوركس في ${page.country_name_ar} وأفضل الوسطاء حسب الترخيص، الأمان، السبريد، الحسابات، المنصات، وطرق الإيداع والسحب.`;
@@ -4747,7 +4747,7 @@ const faqId =
 const pageTitle =
   page.seo_title ||
   page.hero_title ||
-  `أفضل شركات تداول الفوركس في ${page.country_name_ar} 2026`;
+  `أفضل شركات تداول الفوركس في ${page.country_name_ar} 2027`;
 
 const pageDescription =
   page.seo_description ||

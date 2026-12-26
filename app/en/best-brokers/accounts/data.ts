@@ -187,7 +187,7 @@ export const accountPages: Record<AccountPageSlug, AccountPageContent> = {
     ],
 
     seo: {
-      title: "Best Forex Brokers With Cent Accounts in 2026",
+      title: "Best Forex Brokers With Cent Accounts in 2027",
       description:
         "Compare the best forex brokers with cent and micro accounts by minimum deposit, spreads, regulation, Islamic account availability and trading conditions.",
       canonical:
@@ -582,7 +582,7 @@ export const accountPages: Record<AccountPageSlug, AccountPageContent> = {
     ],
 
     seo: {
-      title: "Best Standard Account Forex Brokers in 2026",
+      title: "Best Standard Account Forex Brokers in 2027",
       description:
         "Compare the best Standard account forex brokers by typical spread, minimum deposit, regulation, execution, platforms and swap-free availability.",
       canonical:
@@ -983,7 +983,7 @@ export const accountPages: Record<AccountPageSlug, AccountPageContent> = {
     ],
 
     seo: {
-      title: "Best Raw Spread Forex Brokers in 2026",
+      title: "Best Raw Spread Forex Brokers in 2027",
       description:
         "Compare the best Raw Spread forex brokers by average spread, commission, minimum deposit, execution, regulation and swap-free availability.",
       canonical:

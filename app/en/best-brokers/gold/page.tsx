@@ -8,10 +8,10 @@ const PAGE_URL =
   "https://brokeralarab.com/en/best-brokers/gold";
 
 const PAGE_TITLE =
-  "Best Gold Brokers 2026 | Compare Gold Trading Platforms";
+  "Best Gold Brokers 2027 | Compare Gold Trading Platforms";
 
 const PAGE_DESCRIPTION =
-  "Compare the best gold brokers in 2026. Find top-rated gold trading platforms with competitive spreads, strong regulation, low minimum deposits, and advanced trading tools for XAU/USD traders.";
+  "Compare the best gold brokers in 2027. Find top-rated gold trading platforms with competitive spreads, strong regulation, low minimum deposits, and advanced trading tools for XAU/USD traders.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
         url: "https://brokeralarab.com/articles/best-gold-broker.png",
         width: 1600,
         height: 900,
-        alt: "Best Gold Brokers 2026",
+        alt: "Best Gold Brokers 2027",
       },
     ],
   },
@@ -551,7 +551,7 @@ export default async function BestGoldBrokersPage() {
   "@context": "https://schema.org",
   "@type": "ItemList",
   "@id": `${PAGE_URL}#itemlist`,
-  name: "Best Gold Brokers in 2026",
+  name: "Best Gold Brokers in 2027",
   itemListOrder: "https://schema.org/ItemListOrderAscending",
   numberOfItems: brokers.length,
   itemListElement: brokers.map((broker, index) => ({
@@ -630,11 +630,11 @@ const collectionPageSchema = {
                 className="text-4xl font-black tracking-tight text-slate-950 md:text-5xl lg:text-6xl"
                 style={{ lineHeight: 1.15 }}
               >
-                Best Gold Brokers in 2026
+                Best Gold Brokers in 2027
               </h1>
 
               <p className="mx-auto mt-4 max-w-2xl text-[16px] leading-9 text-slate-700 md:text-[18px]">
-                Compare the best gold trading platforms for 2026 based on
+                Compare the best gold trading platforms for 2027 based on
                 regulation, trading costs, minimum deposit, leverage, platform
                 quality, and overall suitability for XAU/USD traders.
               </p>
@@ -652,7 +652,7 @@ const collectionPageSchema = {
             <div className="overflow-hidden rounded-[26px] border border-slate-200 shadow-sm md:rounded-[28px]">
               <Image
                 src="/articles/best-gold-broker.png"
-                alt="Best gold brokers in 2026"
+                alt="Best gold brokers in 2027"
                 width={1600}
                 height={900}
                 priority
@@ -668,7 +668,7 @@ const collectionPageSchema = {
         <div className="overflow-hidden rounded-[30px] border border-slate-200 bg-white shadow-sm">
           <div className="px-5 pt-4 pb-5 text-center">
             <div className="text-[30px] font-black leading-[1.35] tracking-tight text-slate-950 sm:text-[32px]">
-              Best Gold Brokers in 2026
+              Best Gold Brokers in 2027
             </div>
 
             <p className="mx-auto mt-4 max-w-[320px] text-[16px] leading-9 text-slate-700">
@@ -1032,7 +1032,7 @@ const collectionPageSchema = {
         <div className="overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-sm">
           <div className="border-b border-slate-200 px-5 py-6 md:px-8">
             <h2 className="text-2xl font-black text-slate-950 md:text-3xl">
-              Best 10 Gold Brokers in 2026
+              Best 10 Gold Brokers in 2027
             </h2>
 
             <p className="mt-2 text-sm leading-7 text-slate-500 md:text-base">

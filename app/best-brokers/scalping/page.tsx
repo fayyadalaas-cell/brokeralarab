@@ -14,13 +14,13 @@ const PAGE_URL = `${BASE_URL}/best-brokers/scalping`;
 const PAGE_IMAGE_URL = `${BASE_URL}/og-image.webp`;
 
 const PAGE_TITLE =
-  "أفضل شركات الفوركس للسكالبينج 2026";
+  "أفضل شركات الفوركس للسكالبينج 2027";
 
 const PAGE_HEADLINE =
-  "أفضل شركات الفوركس للسكالبينج في 2026";
+  "أفضل شركات الفوركس للسكالبينج في 2027";
 
 const PAGE_DESCRIPTION =
-  "مقارنة أفضل شركات الفوركس للسكالبينج في 2026 حسب السبريد والعمولة وسرعة التنفيذ وحسابات Raw وECN ومنصات MT4 وMT5 وcTrader.";
+  "مقارنة أفضل شركات الفوركس للسكالبينج في 2027 حسب السبريد والعمولة وسرعة التنفيذ وحسابات Raw وECN ومنصات MT4 وMT5 وcTrader.";
 
 const DATE_PUBLISHED = "2026-07-30";
 const DATE_MODIFIED = "2026-07-30";
@@ -48,7 +48,7 @@ const PAGE_KEYWORDS = [
   "أفضل منصة للسكالبينج",
   "أفضل وسيط cTrader للسكالبينج",
   "أفضل وسيط MT5 للسكالبينج",
-  "أفضل شركات الفوركس 2026",
+  "أفضل شركات الفوركس 2027",
 ];
 
 type BrokerAccount = {
@@ -348,7 +348,7 @@ const editorialData: Record<string, EditorialDetails> = {
 
 const faqs = [
   {
-    question: "ما أفضل شركة فوركس للسكالبينج في 2026؟",
+    question: "ما أفضل شركة فوركس للسكالبينج في 2027؟",
     answer:
       "جاءت IC Markets في المركز الأول ضمن تقييم بروكر العرب للسكالبينج بسبب حساب Raw Spread عبر cTrader، التكلفة التنافسية، تنوع المنصات والمرونة المناسبة للصفقات القصيرة. لكن الشركة الأنسب تختلف حسب المنصة والميزانية والكيان التنظيمي.",
   },
@@ -684,7 +684,7 @@ export const metadata: Metadata = {
         url: PAGE_IMAGE_URL,
         width: 1560,
         height: 377,
-        alt: "أفضل شركات الفوركس للسكالبينج في 2026",
+        alt: "أفضل شركات الفوركس للسكالبينج في 2027",
         type: "image/webp",
       },
     ],
@@ -913,7 +913,7 @@ if (
   const itemListJsonLd = {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  name: "أفضل شركات الفوركس للسكالبينج 2026",
+  name: "أفضل شركات الفوركس للسكالبينج 2027",
   numberOfItems: brokers.length,
   itemListElement: brokers.map((item, index) => {
   const editorial = getEditorial(item.broker.slug);
@@ -955,7 +955,7 @@ if (
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: "أفضل شركات الفوركس للسكالبينج 2026",
+    headline: "أفضل شركات الفوركس للسكالبينج 2027",
     description:
       "دليل ومقارنة أفضل شركات وحسابات الفوركس المناسبة للسكالبينج.",
     inLanguage: "ar",
@@ -1072,7 +1072,7 @@ if (
           أفضل شركات الفوركس
 
           <span className="mt-1 block text-brand-600">
-            للسكالبينج في 2026
+            للسكالبينج في 2027
           </span>
         </h1>
 
@@ -1191,7 +1191,7 @@ if (
         أفضل شركات الفوركس
 
         <span className="mt-1 block text-brand-600">
-          للسكالبينج في 2026
+          للسكالبينج في 2027
         </span>
       </h1>
 

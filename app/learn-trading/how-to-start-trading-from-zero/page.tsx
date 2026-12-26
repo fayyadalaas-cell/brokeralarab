@@ -452,7 +452,7 @@ function BrokerComparisonTable({ brokers }: { brokers: Broker[] }) {
     <section className="overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-sm">
       <div className="border-b border-slate-200 bg-slate-50 px-5 py-4 md:px-6">
         <h2 className="text-[24px] font-black leading-[1.45] text-slate-950 md:text-[30px]">
-  أفضل شركات التداول للمبتدئين في 2026
+  أفضل شركات التداول للمبتدئين
 </h2>
         <p className="mt-2 text-sm leading-7 text-slate-600">
           هذه المقارنة تركّز على ما يهم المتداول الجديد فعلاً: سهولة البداية،
@@ -937,7 +937,7 @@ export default async function Page() {
         </div>
 
         <h2 className="mt-0 text-[24px] font-black leading-[1.45] text-slate-950 md:text-[30px]">
-          كيف تبدأ التداول من الصفر (دليل شامل للمبتدئين 2026)
+          كيف تبدأ التداول من الصفر (دليل شامل للمبتدئين)
         </h2>
 
         <p className="mt-3 text-[16px] leading-8 text-slate-700 md:text-[15px]">
@@ -2083,7 +2083,7 @@ export default async function Page() {
   <div className="hidden md:block overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-sm">
     <div className="border-b border-slate-200 bg-[linear-gradient(180deg,#f8fbff_0%,#f3f7ff_100%)] px-6 py-6 md:px-8 md:py-8">
       <h2 className="text-[28px] font-black leading-[1.4] text-slate-950 md:text-[34px]">
-       كيف تختار أفضل شركة تداول للمبتدئين؟ (دليل عملي 2026)
+       كيف تختار أفضل شركة تداول للمبتدئين؟ (دليل عملي)
       </h2>
 
       <p className="mt-4 text-[16px] leading-9 text-slate-700 md:text-[17px]">

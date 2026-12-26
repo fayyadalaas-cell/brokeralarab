@@ -66,7 +66,7 @@ const footerSections: FooterSection[] = [
     { label: "تقييمات الوسطاء", href: routes.brokers },
     { label: "مقارنة شركات التداول", href: routes.compare },
     { label: "مقارنة حسابات التداول", href: routes.compareAccounts },
-    { label: "أفضل الوسطاء 2026", href: routes.bestBrokers },
+    { label: "أفضل الوسطاء 2027", href: routes.bestBrokers },
   ],
 },
   {

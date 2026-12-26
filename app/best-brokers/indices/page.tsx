@@ -10,9 +10,9 @@ import { createClient } from "@/lib/supabase/server";
 
 
 export const metadata: Metadata = {
-  title: "أفضل شركات تداول المؤشرات 2026 | ناسداك وS&P 500 وداو جونز",
+  title: "أفضل شركات تداول المؤشرات 2027 | ناسداك وS&P 500 وداو جونز",
   description:
-    "قارن أفضل شركات تداول المؤشرات العالمية في 2026، بما فيها ناسداك 100 وS&P 500 وداو جونز. اكتشف التراخيص والمنصات والسبريد والحسابات المتاحة.",
+    "قارن أفضل شركات تداول المؤشرات العالمية في 2027، بما فيها ناسداك 100 وS&P 500 وداو جونز. اكتشف التراخيص والمنصات والسبريد والحسابات المتاحة.",
 
   alternates: {
     canonical: "https://brokeralarab.com/best-brokers/indices",
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: "أفضل شركات تداول المؤشرات العالمية 2026",
+    title: "أفضل شركات تداول المؤشرات العالمية 2027",
     description:
       "مقارنة أفضل وسطاء تداول ناسداك وS&P 500 وداو جونز من حيث التراخيص والتكاليف والمنصات وشروط التداول.",
     url: "https://brokeralarab.com/best-brokers/indices",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "أفضل شركات تداول المؤشرات 2026",
+    title: "أفضل شركات تداول المؤشرات 2027",
     description:
       "قارن شركات تداول ناسداك وS&P 500 وداو جونز من حيث التراخيص والسبريد والمنصات والحسابات.",
     images: ["/og-image.webp"],
@@ -625,7 +625,7 @@ export default async function BestIndicesTradingBrokersPage() {
     "@type": "WebPage",
 
     name:
-      "أفضل شركات تداول المؤشرات 2026",
+      "أفضل شركات تداول المؤشرات 2027",
 
     url:
       "https://brokeralarab.com/best-brokers/indices",
@@ -647,7 +647,7 @@ export default async function BestIndicesTradingBrokersPage() {
     "@type": "ItemList",
 
     name:
-      "أفضل شركات تداول المؤشرات 2026",
+      "أفضل شركات تداول المؤشرات 2027",
 
     numberOfItems:
       featuredBrokers.length,
@@ -755,7 +755,7 @@ export default async function BestIndicesTradingBrokersPage() {
             <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.07] px-3 py-1.5 text-[9px] font-extrabold text-blue-100 backdrop-blur-sm sm:text-[11px]">
               <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.9)]" />
 
-              دليل تداول المؤشرات 2026
+              دليل تداول المؤشرات 2027
             </div>
 
             <h1 className="mt-3 max-w-[1300px] text-[30px] font-black leading-[1.25] tracking-[-0.025em] text-white min-[380px]:text-[32px] sm:text-[44px] lg:text-[53px] xl:text-[58px]">
@@ -764,7 +764,7 @@ export default async function BestIndicesTradingBrokersPage() {
               </span>{" "}
 
               <span className="mt-1.5 block text-[#59c0ff] sm:mt-0 sm:inline">
-                في 2026
+                في 2027
               </span>
             </h1>
 

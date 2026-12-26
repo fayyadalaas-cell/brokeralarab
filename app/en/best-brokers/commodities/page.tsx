@@ -8,9 +8,9 @@ import { createClient } from "@/lib/supabase/server";
 ========================================================= */
 
 export const metadata: Metadata = {
-  title: "Best Commodity Brokers for Trading in 2026",
+  title: "Best Commodity Brokers for Trading in 2027",
   description:
-    "Compare the best commodity brokers for trading gold, oil, silver and natural gas in 2026. Review platforms, regulation, minimum deposits and account options.",
+    "Compare the best commodity brokers for trading gold, oil, silver and natural gas in 2027. Review platforms, regulation, minimum deposits and account options.",
 
   alternates: {
     canonical:
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: "Best Commodity Brokers for Trading in 2026",
+    title: "Best Commodity Brokers for Trading in 2027",
 
     description:
       "Compare commodity brokers for gold, oil, silver and natural gas trading, including platforms, account features and key trading conditions.",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/og-image.webp",
-        alt: "Best Commodity Brokers for Trading in 2026 | Broker Alarab",
+        alt: "Best Commodity Brokers for Trading in 2027 | Broker Alarab",
       },
     ],
   },
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
 
-    title: "Best Commodity Brokers 2026",
+    title: "Best Commodity Brokers 2027",
 
         description:
       "Compare brokers for trading gold, oil, silver, natural gas and other commodities online.",
@@ -638,7 +638,7 @@ export default async function BestCommodityBrokersPage() {
     "@type": "WebPage",
 
     name:
-      "Best Commodity Brokers for Trading in 2026",
+      "Best Commodity Brokers for Trading in 2027",
 
     url:
       "https://brokeralarab.com/en/best-brokers/commodities",
@@ -660,7 +660,7 @@ export default async function BestCommodityBrokersPage() {
     "@type": "ItemList",
 
     name:
-      "Best Commodity Brokers 2026",
+      "Best Commodity Brokers 2027",
 
     numberOfItems:
       featuredBrokers.length,
@@ -768,7 +768,7 @@ export default async function BestCommodityBrokersPage() {
             <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.07] px-3 py-1.5 text-[9px] font-extrabold text-blue-100 backdrop-blur-sm sm:text-[11px]">
               <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.9)]" />
 
-              Commodity Broker Guide 2026
+              Commodity Broker Guide 2027
             </div>
 
             <h1 className="mt-3 max-w-[1350px] text-[30px] font-black leading-[1.2] tracking-[-0.025em] text-white min-[380px]:text-[32px] sm:text-[44px] lg:text-[53px] xl:text-[58px]">
@@ -777,7 +777,7 @@ export default async function BestCommodityBrokersPage() {
               </span>{" "}
 
               <span className="mt-1.5 block text-[#59c0ff] sm:mt-0 sm:inline">
-                for Trading in 2026
+                for Trading in 2027
               </span>
             </h1>
 

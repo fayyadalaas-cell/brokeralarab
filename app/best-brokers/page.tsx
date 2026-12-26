@@ -9,10 +9,10 @@ import CountryBrokerRedirect from "@/app/components/CountryBrokerRedirect";
 
 
 export const metadata: Metadata = {
-  title: "أفضل شركات تداول الفوركس 2026 | مقارنة الوسطاء المرخصين",
+  title: "أفضل شركات تداول الفوركس 2027 | مقارنة الوسطاء المرخصين",
 
   description:
-    "ما أفضل شركة تداول فوركس في 2026؟ قارن شركات الفوركس المرخصة والموثوقة حسب التراخيص والأمان والسبريد والمنصات والحسابات الإسلامية، واختر الوسيط المناسب لبلدك.",
+    "ما أفضل شركة تداول فوركس في 2027؟ قارن شركات الفوركس المرخصة والموثوقة حسب التراخيص والأمان والسبريد والمنصات والحسابات الإسلامية، واختر الوسيط المناسب لبلدك.",
 
   alternates: {
     canonical: "https://brokeralarab.com/best-brokers",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: "أفضل شركات تداول الفوركس في 2026 | بروكر العرب",
+    title: "أفضل شركات تداول الفوركس في 2027 | بروكر العرب",
     description:
       "دليل مقارنة شركات تداول الفوركس المرخصة، مع تقييم الأمان والتراخيص والحسابات وتكاليف التداول واختيار الوسيط المناسب في الدول العربية.",
     url: "https://brokeralarab.com/best-brokers",
@@ -36,14 +36,14 @@ export const metadata: Metadata = {
         url: "https://brokeralarab.com/og-image.png",
         width: 1560,
         height: 820,
-        alt: "أفضل شركات تداول الفوركس في 2026",
+        alt: "أفضل شركات تداول الفوركس في 2027",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "أفضل شركات تداول الفوركس في 2026",
+    title: "أفضل شركات تداول الفوركس في 2027",
     description:
       "قارن أفضل شركات الفوركس المرخصة حسب الأمان والتقييم والسبريد والمنصات والحسابات المتاحة.",
     images: ["https://brokeralarab.com/og-image.png"],
@@ -772,7 +772,7 @@ const mobileComparisons = preparedComparisons.map((comparison) => ({
 
   const faqItems = [
   {
-    question: "ما أفضل شركة تداول في 2026؟",
+    question: "ما أفضل شركة تداول في 2027؟",
     answer:
       "لا توجد شركة واحدة هي الأفضل لجميع المتداولين. يعتمد الاختيار على بلد الإقامة والترخيص المتاح ونوع الحساب وتكاليف التداول والمنصة والأدوات المالية المطلوبة.",
   },
@@ -814,17 +814,17 @@ const mobileComparisons = preparedComparisons.map((comparison) => ({
 ];
 
     /* =========================================================
-     STRUCTURED DATA — BEST FOREX BROKERS 2026
+     STRUCTURED DATA — BEST FOREX BROKERS 2027
   ========================================================= */
 
   const schemaData = [
     {
       "@context": "https://schema.org",
       "@type": "WebPage",
-      name: "أفضل شركات تداول الفوركس في 2026",
+      name: "أفضل شركات تداول الفوركس في 2027",
       url: `${SITE_URL}/best-brokers`,
       description:
-        "دليل شامل لمقارنة أفضل شركات تداول الفوركس في 2026، مع تقييم شركات الفوركس المرخصة والموثوقة حسب قوة التراخيص والأمان والسبريد والمنصات وأنواع الحسابات، ومساعدة المتداولين في الدول العربية على اختيار الوسيط المناسب.",
+        "دليل شامل لمقارنة أفضل شركات تداول الفوركس في 2027، مع تقييم شركات الفوركس المرخصة والموثوقة حسب قوة التراخيص والأمان والسبريد والمنصات وأنواع الحسابات، ومساعدة المتداولين في الدول العربية على اختيار الوسيط المناسب.",
       inLanguage: "ar",
 
            datePublished: "2026-03-01",
@@ -850,7 +850,7 @@ const mobileComparisons = preparedComparisons.map((comparison) => ({
 
       mainEntity: {
         "@type": "ItemList",
-        name: "أفضل شركات تداول الفوركس في 2026",
+        name: "أفضل شركات تداول الفوركس في 2027",
         numberOfItems: topTen.length,
         itemListElement: topTen.map((broker, index) => ({
           "@type": "ListItem",
@@ -893,7 +893,7 @@ const mobileComparisons = preparedComparisons.map((comparison) => ({
     {
       "@context": "https://schema.org",
       "@type": "ItemList",
-      name: "أفضل شركات تداول الفوركس في 2026",
+      name: "أفضل شركات تداول الفوركس في 2027",
       description:
         "ترتيب ومقارنة شركات تداول الفوركس بناءً على تقييم بروكر العرب ومعايير التراخيص والأمان والتكاليف والمنصات والحسابات المتاحة.",
       numberOfItems: topTen.length,
@@ -987,7 +987,7 @@ const mobileComparisons = preparedComparisons.map((comparison) => ({
       {/* Eyebrow */}
       <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.07] px-3 py-1.5 text-[9px] font-extrabold text-blue-100 backdrop-blur-sm sm:text-[11px]">
         <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.9)]" />
-        دليل أفضل وسطاء الفوركس 2026
+        دليل أفضل وسطاء الفوركس 2027
       </div>
 
       {/* H1 */}
@@ -997,7 +997,7 @@ const mobileComparisons = preparedComparisons.map((comparison) => ({
         </span>{" "}
 
         <span className="mt-1.5 block text-[#59c0ff] sm:mt-0 sm:inline">
-          تداول الفوركس في 2026
+          تداول الفوركس في 2027
         </span>
       </h1>
 
@@ -1011,7 +1011,7 @@ const mobileComparisons = preparedComparisons.map((comparison) => ({
       
 {/* Desktop description — concise and focused */}
 <p className="mt-4 hidden max-w-[950px] text-[15px] font-medium leading-8 text-slate-200 sm:block lg:text-[17px]">
-  اكتشف أفضل شركات تداول الفوركس في 2026، وقارن الوسطاء
+  اكتشف أفضل شركات تداول الفوركس في 2027، وقارن الوسطاء
   حسب التراخيص والأمان وتكاليف التداول وأنواع الحسابات.
   تصفّح التقييمات المستقلة واختر الشركة المناسبة لاحتياجاتك
   وبلد إقامتك.
@@ -1023,7 +1023,7 @@ const mobileComparisons = preparedComparisons.map((comparison) => ({
 
         <span className="inline-flex items-center gap-1.5">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-          دليل الفوركس 2026
+          دليل الفوركس 2027
         </span>
 
         <span className="hidden h-3 w-px bg-white/20 sm:block" />
@@ -1105,7 +1105,7 @@ const mobileComparisons = preparedComparisons.map((comparison) => ({
 
            
 {/* =========================================================
-    TOP THREE — BEST FOREX BROKERS 2026
+    TOP THREE — BEST FOREX BROKERS 2027
 ========================================================= */}
 
 <section
@@ -1128,7 +1128,7 @@ const mobileComparisons = preparedComparisons.map((comparison) => ({
     <span className="text-[#2b6fd0]">
       {" "}شركات تداول الفوركس{" "}
     </span>
-    في 2026؟
+    في 2027؟
   </h2>
 
   {/* Mobile description — unchanged */}
@@ -1778,7 +1778,7 @@ const mobileComparisons = preparedComparisons.map((comparison) => ({
           id="broker-comparison-heading"
           className="text-[25px] font-black leading-[1.35] text-[#081a33] sm:text-[36px] lg:text-[40px]"
         >
-          مقارنة أفضل 10 شركات تداول فوركس في 2026
+          مقارنة أفضل 10 شركات تداول فوركس في 2027
         </h2>
 
         <span className="rounded-full bg-[#eef5fd] px-3 py-1.5 text-[11px] font-bold text-[#1e5bb8]">
@@ -3249,7 +3249,7 @@ CMA: "ae",
       {/* DESKTOP DESCRIPTION */}
       <p className="mt-3 hidden text-[13px] leading-7 text-slate-600 sm:block sm:text-[15px]">
         تعرف على إجابات أهم الأسئلة حول أفضل شركات تداول الفوركس
-        في 2026، وكيفية التحقق من التراخيص، ومقارنة الرسوم
+        في 2027، وكيفية التحقق من التراخيص، ومقارنة الرسوم
         والحسابات واختيار وسيط التداول المناسب.
       </p>
     </div>

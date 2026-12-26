@@ -10,10 +10,10 @@ const AR_PAGE_URL =
   "https://brokeralarab.com/best-brokers/low-minimum-deposit";
 
 export const metadata: Metadata = {
-  title: "Best Forex Brokers with Low Minimum Deposit 2026",
+  title: "Best Forex Brokers with Low Minimum Deposit 2027",
 
   description:
-    "Compare the best forex brokers with low minimum deposits in 2026, including account requirements, spreads, commissions, and account types for smaller trading capital.",
+    "Compare the best forex brokers with low minimum deposits in 2027, including account requirements, spreads, commissions, and account types for smaller trading capital.",
 
   keywords: [
     "best forex brokers with low minimum deposit",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: "Best Forex Brokers with Low Minimum Deposit 2026",
+    title: "Best Forex Brokers with Low Minimum Deposit 2027",
 
     description:
       "Compare forex brokers by minimum deposit, account type, spreads, and commissions to find an account that fits a smaller starting balance.",
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
 
-    title: "Best Forex Brokers with Low Minimum Deposit 2026",
+    title: "Best Forex Brokers with Low Minimum Deposit 2027",
 
     description:
       "Compare minimum deposits across forex brokers and trading account types for smaller starting capital.",
@@ -1120,7 +1120,7 @@ const {
       "WebPage",
 
     name:
-      "Best Forex Brokers with Low Minimum Deposit 2026",
+      "Best Forex Brokers with Low Minimum Deposit 2027",
 
     url:
       PAGE_URL,
@@ -1151,7 +1151,7 @@ const {
       "ItemList",
 
     name:
-      "Best Forex Brokers with Low Minimum Deposit 2026",
+      "Best Forex Brokers with Low Minimum Deposit 2027",
 
     itemListOrder:
       "https://schema.org/ItemListOrderAscending",
@@ -1248,7 +1248,7 @@ const {
 
                 <span className="h-1.5 w-1.5 rounded-full bg-brand-500" />
 
-                Minimum Deposit Comparison 2026
+                Minimum Deposit Comparison 2027
               </div>
 
               <h1 className="mt-3 max-w-[940px] text-[30px] font-black leading-[1.15] tracking-[-0.02em] text-slate-950 min-[380px]:text-[32px] sm:text-[43px] sm:leading-[1.1] lg:text-[48px] xl:text-[52px]">
@@ -1256,7 +1256,7 @@ const {
                 Best Forex Brokers
 
                 <span className="mt-0.5 block text-brand-500">
-                  with Low Minimum Deposit in 2026
+                  with Low Minimum Deposit in 2027
                 </span>
               </h1>
 

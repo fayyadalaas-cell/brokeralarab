@@ -9,9 +9,9 @@ import { createClient } from "@/lib/supabase/server";
 
 
 export const metadata: Metadata = {
-  title: "أفضل شركات تداول السلع 2026 | الذهب والنفط والمعادن",
+  title: "أفضل شركات تداول السلع 2027 | الذهب والنفط والمعادن",
   description:
-    "قارن أفضل شركات تداول السلع في 2026 لتداول الذهب والنفط والفضة والغاز الطبيعي. تعرف على المنصات والتراخيص والحد الأدنى للإيداع والحسابات الإسلامية.",
+    "قارن أفضل شركات تداول السلع في 2027 لتداول الذهب والنفط والفضة والغاز الطبيعي. تعرف على المنصات والتراخيص والحد الأدنى للإيداع والحسابات الإسلامية.",
 
   alternates: {
     canonical: "https://brokeralarab.com/best-brokers/commodities",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: "أفضل شركات تداول السلع والذهب والنفط 2026",
+    title: "أفضل شركات تداول السلع والذهب والنفط 2027",
     description:
       "مقارنة شركات تداول السلع عبر الإنترنت لتداول الذهب والنفط والفضة والغاز الطبيعي والمعادن والطاقة.",
     url: "https://brokeralarab.com/best-brokers/commodities",
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "أفضل شركات تداول السلع 2026",
+    title: "أفضل شركات تداول السلع 2027",
     description:
       "قارن شركات تداول الذهب والنفط والفضة والغاز الطبيعي والمنصات والحسابات المتاحة.",
     images: ["/og-image.webp"],
@@ -644,7 +644,7 @@ export default async function BestCommodityBrokersPage() {
     "@type": "WebPage",
 
     name:
-      "أفضل شركات تداول السلع 2026",
+      "أفضل شركات تداول السلع 2027",
 
     url:
       "https://brokeralarab.com/best-brokers/commodities",
@@ -666,7 +666,7 @@ export default async function BestCommodityBrokersPage() {
     "@type": "ItemList",
 
     name:
-      "أفضل شركات تداول السلع 2026",
+      "أفضل شركات تداول السلع 2027",
 
     numberOfItems:
       featuredBrokers.length,
@@ -774,7 +774,7 @@ export default async function BestCommodityBrokersPage() {
             <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.07] px-3 py-1.5 text-[9px] font-extrabold text-blue-100 backdrop-blur-sm sm:text-[11px]">
               <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.9)]" />
 
-              دليل شركات تداول السلع 2026
+              دليل شركات تداول السلع 2027
             </div>
 
             <h1 className="mt-3 max-w-[1350px] text-[30px] font-black leading-[1.2] tracking-[-0.025em] text-white min-[380px]:text-[32px] sm:text-[44px] lg:text-[53px] xl:text-[58px]">
@@ -783,7 +783,7 @@ export default async function BestCommodityBrokersPage() {
               </span>{" "}
 
               <span className="mt-1.5 block text-[#59c0ff] sm:mt-0 sm:inline">
-                والذهب والنفط 2026
+                والذهب والنفط 2027
               </span>
             </h1>
 

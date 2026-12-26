@@ -1160,7 +1160,7 @@ export default async function AccountTypePage({
                       <Clock3 className="h-3.5 w-3.5 shrink-0" />
 
                       <span>
-                        Updated for 2026
+                        2027 Account Guide
                       </span>
                     </span>
                   </div>

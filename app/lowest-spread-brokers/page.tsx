@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import LowestSpreadHeadToHead from "@/app/components/LowestSpreadHeadToHead";
 
 export const metadata: Metadata = {
-  title: "أفضل شركات التداول بأقل سبريد 2026",
+  title: "أفضل شركات التداول بأقل سبريد 2027",
 
   description:
     "قارن أفضل شركات التداول ووسطاء الفوركس بأقل سبريد حسب متوسط السبريد والعمولة ونوع الحساب والحد الأدنى للإيداع، لمعرفة الحساب الأقل تكلفة.",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 
   openGraph: {
     title:
-      "أفضل شركات التداول بأقل سبريد 2026 | بروكر العرب",
+      "أفضل شركات التداول بأقل سبريد 2027 | بروكر العرب",
 
     description:
       "قارن أفضل شركات التداول ووسطاء الفوركس بأقل سبريد حسب متوسط السبريد والعمولة ونوع الحساب والتكلفة الفعلية.",
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
 
     title:
-      "أفضل شركات التداول بأقل سبريد 2026 | بروكر العرب",
+      "أفضل شركات التداول بأقل سبريد 2027 | بروكر العرب",
 
     description:
       "قارن حسابات Standard وRaw وECN وCent حسب السبريد والعمولة والتكلفة الفعلية.",
@@ -665,7 +665,7 @@ const bestOverall = selectBestAccountPerBroker(accounts).slice(0, 8);
   const webPageJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  name: "أفضل شركات التداول بأقل سبريد 2026",
+  name: "أفضل شركات التداول بأقل سبريد 2027",
   url:
     "https://brokeralarab.com/lowest-spread-brokers",
   description:
@@ -861,7 +861,7 @@ const comparedAccountsCount = accounts.filter((account) =>
       {/* Badge */}
       <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.07] px-3 py-1.5 text-[9px] font-extrabold text-blue-100 backdrop-blur-sm sm:text-[11px]">
         <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.9)]" />
-        مقارنة حسابات التداول 2026
+        مقارنة حسابات التداول 2027
       </div>
 
       {/* Heading */}
@@ -871,7 +871,7 @@ const comparedAccountsCount = accounts.filter((account) =>
         </span>{" "}
 
         <span className="mt-1.5 block text-[#59c0ff] sm:mt-0 sm:inline">
-          بأقل سبريد في 2026
+          بأقل سبريد في 2027
         </span>
       </h1>
 

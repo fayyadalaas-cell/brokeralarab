@@ -22,7 +22,7 @@ import HomeTechnicalSnapshotEn, {
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Best Trading Brokers & Broker Reviews 2026 | Broker Alarab",
+    absolute: "Best Trading Brokers & Broker Reviews 2027 | Broker Alarab",
   },
 
   description:
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     "MT4 brokers",
     "MT5 brokers",
     "trading platforms",
-    "best brokers 2026",
+    "best brokers 2027",
   ],
 
   alternates: {
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
 },
 
   openGraph: {
-    title: "Best Trading Brokers & Broker Reviews 2026 | Broker Alarab",
+    title: "Best Trading Brokers & Broker Reviews 2027 | Broker Alarab",
     description:
       "Compare trading brokers by regulation, fees, spreads, account types, platforms, deposits, and withdrawals. Independent reviews for smarter broker selection.",
     url: "https://brokeralarab.com/en",
@@ -73,7 +73,7 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "Best Trading Brokers & Broker Reviews 2026 | Broker Alarab",
+    title: "Best Trading Brokers & Broker Reviews 2027 | Broker Alarab",
     description:
       "Compare regulated trading brokers by fees, spreads, platforms, accounts, deposits, and withdrawals.",
     images: ["https://brokeralarab.com/og-image.webp"],

@@ -1012,7 +1012,7 @@ export default async function AccountTypePage({ params }: PageProps) {
 
                     <span className="inline-flex min-h-8 items-center justify-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-[10px] font-bold text-slate-600 shadow-sm sm:text-xs">
                       <Clock3 className="h-3.5 w-3.5 shrink-0" />
-                      <span>تحديث 2026</span>
+                      <span>دليل الحسابات 2027</span>
                     </span>
                   </div>
 

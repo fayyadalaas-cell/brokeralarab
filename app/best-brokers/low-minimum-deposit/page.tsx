@@ -8,10 +8,10 @@ const PAGE_URL =
   "https://brokeralarab.com/best-brokers/low-minimum-deposit";
 
 export const metadata: Metadata = {
-  title: "أفضل شركات الفوركس بأقل إيداع 2026",
+  title: "أفضل شركات الفوركس بأقل إيداع 2027",
 
   description:
-    "قارن أفضل شركات الفوركس بأقل إيداع في 2026، وتعرف على الحد الأدنى للإيداع لكل حساب مع مقارنة السبريد والعمولة وأنواع الحسابات المناسبة لرأس المال الصغير.",
+    "قارن أفضل شركات الفوركس بأقل إيداع في 2027، وتعرف على الحد الأدنى للإيداع لكل حساب مع مقارنة السبريد والعمولة وأنواع الحسابات المناسبة لرأس المال الصغير.",
 
   keywords: [
     "أفضل شركات الفوركس بأقل إيداع",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: "أفضل شركات الفوركس بأقل إيداع 2026",
+    title: "أفضل شركات الفوركس بأقل إيداع 2027",
     description:
       "مقارنة شركات الفوركس حسب الحد الأدنى للإيداع، مع تفاصيل الحساب والسبريد والعمولة لاختيار الحساب المناسب لرأس المال الصغير.",
     url: PAGE_URL,
@@ -49,14 +49,14 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/og-image.webp",
-        alt: "أفضل شركات الفوركس بأقل إيداع 2026 | بروكر العرب",
+        alt: "أفضل شركات الفوركس بأقل إيداع 2027 | بروكر العرب",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "أفضل شركات الفوركس بأقل إيداع 2026",
+    title: "أفضل شركات الفوركس بأقل إيداع 2027",
         description:
       "قارن الحد الأدنى للإيداع لدى شركات الفوركس وحسابات التداول المناسبة لرأس المال الصغير.",
     images: ["/og-image.webp"],
@@ -1071,7 +1071,7 @@ export default async function LowMinimumDepositBrokersPage() {
       "WebPage",
 
     name:
-      "أفضل شركات الفوركس بأقل إيداع 2026",
+      "أفضل شركات الفوركس بأقل إيداع 2027",
 
     url:
       PAGE_URL,
@@ -1102,7 +1102,7 @@ export default async function LowMinimumDepositBrokersPage() {
       "ItemList",
 
     name:
-      "أفضل شركات الفوركس بأقل إيداع 2026",
+      "أفضل شركات الفوركس بأقل إيداع 2027",
 
     itemListOrder:
       "https://schema.org/ItemListOrderAscending",
@@ -1195,14 +1195,14 @@ export default async function LowMinimumDepositBrokersPage() {
       <div className="text-right">
         <div className="inline-flex items-center gap-2 rounded-full border border-brand-100 bg-brand-50 px-3 py-1 text-[11px] font-extrabold text-brand-600 sm:text-xs">
           <span className="h-1.5 w-1.5 rounded-full bg-brand-500" />
-          مقارنة الحد الأدنى للإيداع 2026
+          مقارنة الحد الأدنى للإيداع 2027
         </div>
 
         <h1 className="mt-3 max-w-[940px] text-[30px] font-black leading-[1.15] tracking-[-0.02em] text-slate-950 min-[380px]:text-[32px] sm:text-[43px] sm:leading-[1.1] lg:text-[48px] xl:text-[52px]">
           أفضل شركات الفوركس
 
           <span className="mt-0.5 block text-brand-500">
-            بأقل إيداع في 2026
+            بأقل إيداع في 2027
           </span>
         </h1>
 

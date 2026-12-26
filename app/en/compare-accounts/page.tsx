@@ -7,7 +7,7 @@ import MobileFeaturedBrokers from "./MobileFeaturedBrokers";
 
 const SITE = "https://brokeralarab.com";
 const PAGE_URL = `${SITE}/en/compare-accounts`;
-const PAGE_TITLE = "Compare Forex Trading Accounts 2026 | Spreads & Fees";
+const PAGE_TITLE = "Compare Forex Trading Accounts 2027 | Spreads & Fees";
 const PAGE_DESCRIPTION =
   "Compare forex trading accounts by spreads, commissions, minimum deposits and account features. Explore Standard, Raw Spread and ECN accounts across brokers.";
 
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   keywords: [
     "compare forex trading accounts",
     "forex account comparison",
-    "trading account comparison 2026",
+    "trading account comparison 2027",
     
 "Standard account broker comparison",
 "Raw Spread account broker comparison",

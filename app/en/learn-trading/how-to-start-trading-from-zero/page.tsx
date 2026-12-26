@@ -49,7 +49,7 @@ const PAGE_IMAGE =
   "https://brokeralarab.com/articles/how-to-start-trading-from-zero.png";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const title = "How to Start Trading from Zero: Beginner Guide 2026";
+  const title = "How to Start Trading from Zero: Beginner Guide";
 
   const description =
     "Learn how to start trading from zero with a practical beginner guide covering forex basics, demo accounts, risk management, broker selection, spreads, leverage, and common mistakes.";

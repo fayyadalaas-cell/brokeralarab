@@ -92,7 +92,7 @@ export async function generateMetadata({
     metadataBase: new URL(BASE_URL),
 
     // SEO TITLE — KEEP UNCHANGED
-    title: "تقييم شركات الفوركس 2026 | دليل الوسطاء",
+    title: "تقييم شركات الفوركس 2027 | دليل الوسطاء",
 
     // META DESCRIPTION — KEEP UNCHANGED
     description:
@@ -138,7 +138,7 @@ export async function generateMetadata({
 
     // OPEN GRAPH
     openGraph: {
-      title: "تقييم شركات الفوركس 2026 | دليل الوسطاء",
+      title: "تقييم شركات الفوركس 2027 | دليل الوسطاء",
       description:
         "قارن شركات الفوركس من حيث التراخيص والتكاليف والمنصات والإيداع والحساب الإسلامي قبل اختيار الوسيط.",
       url: BROKERS_PAGE_URL,
@@ -158,7 +158,7 @@ export async function generateMetadata({
     // TWITTER / X
     twitter: {
       card: "summary_large_image",
-      title: "تقييم شركات الفوركس 2026 | بروكر العرب",
+      title: "تقييم شركات الفوركس 2027 | بروكر العرب",
       description:
         "قارن شركات الفوركس حسب التقييم والتراخيص والإيداع والمنصات والحساب الإسلامي.",
       images: [`${BASE_URL}/og-image.webp`],
@@ -2220,7 +2220,7 @@ const structuredData = {
       "@type": ["WebPage", "CollectionPage"],
       "@id": `${BROKERS_PAGE_URL}#webpage`,
       url: BROKERS_PAGE_URL,
-      name: "تقييم شركات الفوركس 2026: أفضل الوسطاء الموثوقين",
+      name: "تقييم شركات الفوركس 2027: أفضل الوسطاء الموثوقين",
       headline: "تقييمات شركات الفوركس لمساعدتك في اختيار الوسيط",
       description:
         "قائمة ومقارنة لتقييم شركات الفوركس حسب التراخيص والتكاليف والمنصات والحد الأدنى للإيداع والحساب الإسلامي والدعم العربي.",

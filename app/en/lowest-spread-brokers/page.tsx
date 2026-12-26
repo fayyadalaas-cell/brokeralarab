@@ -5,10 +5,10 @@ import { createClient } from "@/lib/supabase/server";
 import LowestSpreadHeadToHeadEn from "@/app/components/LowestSpreadHeadToHeadEn";
 
 export const metadata: Metadata = {
-  title: "Best Low Spread Forex Brokers 2026 | Compare Trading Costs",
+  title: "Best Low Spread Forex Brokers 2027 | Compare Trading Costs",
 
   description:
-  "Compare the best low spread forex brokers in 2026. Review average spreads, commissions, minimum deposits and total trading costs by account type.",
+  "Compare the best low spread forex brokers in 2027. Review average spreads, commissions, minimum deposits and total trading costs by account type.",
 
   keywords: [
     "best low spread forex brokers",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-  title: "Best Low Spread Forex Brokers 2026 | Broker Alarab",
+  title: "Best Low Spread Forex Brokers 2027 | Broker Alarab",
 
   description:
     "Compare forex brokers by average spreads, commissions, minimum deposits and total trading costs across Standard, Raw Spread, ECN and Cent accounts.",
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
       url: "https://brokeralarab.com/og-image.webp",
       width: 1200,
       height: 630,
-      alt: "Best Low Spread Forex Brokers 2026",
+      alt: "Best Low Spread Forex Brokers 2027",
     },
   ],
 },
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
 twitter: {
   card: "summary_large_image",
 
-  title: "Best Low Spread Forex Brokers 2026",
+  title: "Best Low Spread Forex Brokers 2027",
 
   description:
     "Compare Standard, Raw Spread, ECN and Cent accounts by spreads, commissions and total trading costs.",
@@ -861,7 +861,7 @@ const bestOverall = selectUniqueBrokerAccounts(accounts).slice(0, 8);
 
     "@type": "WebPage",
 
-    name: "Best Low Spread Forex Brokers 2026",
+    name: "Best Low Spread Forex Brokers 2027",
 
     url:
       "https://brokeralarab.com/en/lowest-spread-brokers",
@@ -992,7 +992,7 @@ const bestOverall = selectUniqueBrokerAccounts(accounts).slice(0, 8);
         <div className="mt-0 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.07] px-3 py-1.5 text-[9px] font-extrabold text-blue-100 backdrop-blur-sm sm:mt-5 sm:text-[11px]">
           <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.9)]" />
 
-          Forex Broker Comparison 2026
+          Forex Broker Comparison 2027
         </div>
 
         {/* Heading */}
@@ -1002,7 +1002,7 @@ const bestOverall = selectUniqueBrokerAccounts(accounts).slice(0, 8);
           </span>
 
           <span className="inline text-[#59c0ff]">
-            in 2026
+            in 2027
           </span>
         </h1>
 

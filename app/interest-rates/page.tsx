@@ -740,11 +740,11 @@ export async function generateMetadata(): Promise<Metadata> {
   // the root layout already handles the title template.
   const title =
   hub?.seo_title_ar?.trim() ||
-  "أسعار الفائدة العالمية اليوم 2026 | قرارات البنوك المركزية";
+  "أسعار الفائدة العالمية اليوم | البنوك المركزية";
 
 const description =
   hub?.seo_description_ar?.trim() ||
-  "تابع أسعار الفائدة العالمية لعام 2026، وقارن معدلات البنوك المركزية، واطلع على قرارات الفيدرالي الأمريكي ومواعيد الاجتماعات القادمة والسجل التاريخي للفائدة.";
+  "تابع أسعار الفائدة العالمية، وقارن معدلات البنوك المركزية، واطلع على قرارات الفيدرالي الأمريكي ومواعيد الاجتماعات القادمة والسجل التاريخي للفائدة.";
 
   const ogTitle = hub?.og_title_ar?.trim() || title;
   const ogDescription =
