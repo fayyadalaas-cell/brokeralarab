@@ -1436,25 +1436,25 @@ useEffect(() => {
                   .pop() ?? "";
 
               const flagMap: Record<string, string> = {
-                "saudi-arabia": "/flags/sa.svg",
-                uae: "/flags/ae.svg",
-                egypt: "/flags/eg.svg",
-                jordan: "/flags/jo.svg",
-                kuwait: "/flags/kw.svg",
-                qatar: "/flags/qa.svg",
-                bahrain: "/flags/bh.svg",
-                oman: "/flags/om.svg",
-                algeria: "https://flagcdn.com/w80/dz.png",
-                palestine: "https://flagcdn.com/w80/ps.png",
-                lebanon: "https://flagcdn.com/w80/lb.png",
-                iraq: "https://flagcdn.com/w80/iq.png",
-                libya: "https://flagcdn.com/w80/ly.png",
-                syria: "https://flagcdn.com/w80/sy.png",
-                yemen: "https://flagcdn.com/w80/ye.png",
-              };
+  "saudi-arabia": "https://flagcdn.com/w80/sa.png",
+  uae: "https://flagcdn.com/w80/ae.png",
+  egypt: "https://flagcdn.com/w80/eg.png",
+  jordan: "https://flagcdn.com/w80/jo.png",
+  kuwait: "https://flagcdn.com/w80/kw.png",
+  qatar: "https://flagcdn.com/w80/qa.png",
+  bahrain: "https://flagcdn.com/w80/bh.png",
+  oman: "https://flagcdn.com/w80/om.png",
+  algeria: "https://flagcdn.com/w80/dz.png",
+  palestine: "https://flagcdn.com/w80/ps.png",
+  lebanon: "https://flagcdn.com/w80/lb.png",
+  iraq: "https://flagcdn.com/w80/iq.png",
+  libya: "https://flagcdn.com/w80/ly.png",
+  syria: "https://flagcdn.com/w80/sy.png",
+  yemen: "https://flagcdn.com/w80/ye.png",
+};
 
               const flag =
-                item.flag || flagMap[countrySlug];
+  flagMap[countrySlug] || item.flag;
 
               return (
 
@@ -1464,21 +1464,21 @@ useEffect(() => {
                   prefetch={false}
                   title={item.label}
                   onClick={closeMenus}
-                  className="group/country flex min-h-[48px] min-w-0 items-center justify-center gap-2 rounded-[10px] border border-slate-200 bg-[#f8fafc] px-2 py-2 transition-colors hover:border-[#c5d9f2] hover:bg-[#edf3fc] last:odd:col-span-2 sm:last:odd:col-span-1"
+                  className="group/country flex min-h-[48px] min-w-0 items-center justify-start gap-2.5 rounded-[10px] border border-slate-200 bg-[#f8fafc] px-3 py-2 transition-colors hover:border-[#c5d9f2] hover:bg-[#edf3fc] last:odd:col-span-2 sm:last:odd:col-span-1"
                 >
 
                   {flag && (
-
-                    <img
-                      src={flag}
-                      alt=""
-                      loading="lazy"
-                      width={24}
-                      height={24}
-                      className="h-6 w-6 shrink-0 rounded-full border border-white object-cover shadow-sm"
-                    />
-
-                  )}
+  <span className="flex h-[24px] w-[32px] shrink-0 items-center justify-center">
+    <img
+      src={flag}
+      alt=""
+      loading="lazy"
+      width={30}
+      height={20}
+      className="h-[20px] w-[30px] rounded-[3px] object-fill drop-shadow-sm transition-transform duration-200 group-hover/country:scale-105"
+    />
+  </span>
+)}
 
                   <span className="text-[12px] font-bold text-[#10233f] transition-colors group-hover/country:text-[#194b92]">
 

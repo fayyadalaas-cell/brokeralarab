@@ -1682,37 +1682,37 @@ export default function EnglishHeader({
 
                   {COUNTRY_MENU_ITEMS.map((item) => (
 
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      prefetch={false}
-                      title={item.label}
-                      onClick={closeMenus}
-                      className="group/country flex min-h-[48px] min-w-0 items-center justify-center gap-2 rounded-[10px] border border-slate-200 bg-[#f8fafc] px-2 py-2 transition-colors hover:border-[#c5d9f2] hover:bg-[#edf3fc]"
-                    >
+  <Link
+    key={item.href}
+    href={item.href}
+    prefetch={false}
+    title={item.label}
+    onClick={closeMenus}
+    className="group/country flex min-h-[48px] min-w-0 items-center justify-start gap-1.5 rounded-[10px] border border-slate-200 bg-[#f8fafc] px-2 py-2 transition-colors hover:border-[#c5d9f2] hover:bg-[#edf3fc]"
+  >
 
-                      {item.flag && (
+    {item.flag && (
+      <span className="flex h-[24px] w-[32px] shrink-0 items-center justify-center">
+        <img
+          src={item.flag}
+          alt=""
+          loading="lazy"
+          width={30}
+          height={20}
+          className="h-[20px] w-[30px] shrink-0 rounded-[3px] object-fill drop-shadow-sm transition-transform duration-200 group-hover/country:scale-105"
+        />
+      </span>
+    )}
 
-                        <img
-                          src={item.flag}
-                          alt=""
-                          loading="lazy"
-                          width={24}
-                          height={24}
-                          className="h-6 w-6 shrink-0 rounded-full border border-white object-cover shadow-sm"
-                        />
+    <span className="min-w-0 whitespace-nowrap text-left text-[12px] font-bold leading-5 text-[#10233f] transition-colors group-hover/country:text-[#194b92]">
 
-                      )}
+      {item.shortLabel}
 
-                      <span className="min-w-0 text-center text-[12px] font-bold leading-5 text-[#10233f] transition-colors group-hover/country:text-[#194b92]">
+    </span>
 
-                        {item.shortLabel}
+  </Link>
 
-                      </span>
-
-                    </Link>
-
-                  ))}
+))}
 
                 </div>
 
