@@ -1,3 +1,4 @@
+import OmanEnglishPage, { OMAN_EN_TITLE as OMAN_META_TITLE, OMAN_EN_DESCRIPTION as OMAN_META_DESCRIPTION, OMAN_EN_UPDATED as OMAN_META_UPDATED } from "@/app/best-brokers/[country]/_v2/content/oman-en";
 import type { Metadata } from "next";
 import UAECountryEnglishPage, { UAE_EN_TITLE as UAE_META_TITLE, UAE_EN_DESCRIPTION as UAE_META_DESCRIPTION, UAE_EN_UPDATED as UAE_META_UPDATED } from "@/app/best-brokers/[country]/_v2/content/uae-en";
 import KuwaitEnglishPage, { KUWAIT_EN_TITLE as KUWAIT_META_TITLE, KUWAIT_EN_DESCRIPTION as KUWAIT_META_DESCRIPTION, KUWAIT_EN_UPDATED as KUWAIT_META_UPDATED } from "@/app/best-brokers/[country]/_v2/content/kuwait-en";
@@ -1200,6 +1201,65 @@ export async function generateMetadata({
 }: PageProps): Promise<Metadata> {
   const { country } =
     await params;
+
+  if (country === "oman" && isCountryV2Enabled(country)) {
+    const data = await getCountryV2Data(country);
+
+    if (!data) {
+      return {
+        title: "Page Not Found",
+        robots: { index: false, follow: false },
+      };
+    }
+
+    const pageUrl = BASE_URL + "/en/best-brokers/oman";
+    const image = BASE_URL + "/countries/oman.webp";
+
+    return {
+      title: OMAN_META_TITLE,
+      description: OMAN_META_DESCRIPTION,
+      applicationName: "Broker Alarab",
+      alternates: {
+        canonical: pageUrl,
+        languages: {
+          "ar-OM": BASE_URL + "/best-brokers/oman",
+          "en-OM": BASE_URL + "/en/best-brokers/oman",
+        },
+      },
+      robots: {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+          "max-video-preview": -1,
+        },
+      },
+      openGraph: {
+        type: "article",
+        locale: "en_OM",
+        alternateLocale: ["ar_OM"],
+        title: OMAN_META_TITLE,
+        description: OMAN_META_DESCRIPTION,
+        modifiedTime: OMAN_META_UPDATED,
+        siteName: "Broker Alarab",
+        url: pageUrl,
+        images: [{
+          url: image,
+          width: 1800,
+          height: 600,
+        }],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: OMAN_META_TITLE,
+        description: OMAN_META_DESCRIPTION,
+        images: [image],
+      },
+    };
+  }
 
   if (country === "qatar" && isCountryV2Enabled(country)) {
     const data = await getCountryV2Data(country);
@@ -6476,6 +6536,8 @@ export default async function BestBrokersCountryPage({
   const { country } =
     await params;
   // Do not change the existing V1 route for any other English country.
+  if (country === "oman" && isCountryV2Enabled(country)) return <OmanEnglishPage />;
+
   if (country === "qatar" && isCountryV2Enabled(country)) return <QatarEnglishPage />;
   if (country === "kuwait" && isCountryV2Enabled(country)) return <KuwaitEnglishPage />;
   if (country === "uae" && isCountryV2Enabled(country)) return <UAECountryEnglishPage />;

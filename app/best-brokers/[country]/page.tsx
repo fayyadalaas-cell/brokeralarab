@@ -1,3 +1,4 @@
+import OmanPage, { OMAN_TITLE, OMAN_DESCRIPTION, OMAN_UPDATED } from "./_v2/content/oman";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -749,6 +750,65 @@ export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { country } = await params;
+  if (country === "oman" && isCountryV2Enabled(country)) {
+    const data = await getCountryV2Data(country);
+
+    if (!data) {
+      return {
+        title: "Page Not Found",
+        robots: { index: false, follow: false },
+      };
+    }
+
+    const pageUrl = BASE_URL + "/best-brokers/oman";
+    const image = BASE_URL + "/countries/oman.webp";
+
+    return {
+      title: OMAN_TITLE,
+      description: OMAN_DESCRIPTION,
+      applicationName: "Broker Alarab",
+      alternates: {
+        canonical: pageUrl,
+        languages: {
+          "ar-OM": BASE_URL + "/best-brokers/oman",
+          "en-OM": BASE_URL + "/en/best-brokers/oman",
+        },
+      },
+      robots: {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+          "max-video-preview": -1,
+        },
+      },
+      openGraph: {
+        type: "article",
+        locale: "ar_OM",
+        alternateLocale: ["en_OM"],
+        title: OMAN_TITLE,
+        description: OMAN_DESCRIPTION,
+        modifiedTime: OMAN_UPDATED,
+        siteName: "Broker Alarab",
+        url: pageUrl,
+        images: [{
+          url: image,
+          width: 1800,
+          height: 600,
+        }],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: OMAN_TITLE,
+        description: OMAN_DESCRIPTION,
+        images: [image],
+      },
+    };
+  }
+
   if (country === "qatar" && isCountryV2Enabled(country)) {
     const data = await getCountryV2Data(country);
 
@@ -4883,6 +4943,10 @@ export default async function BestBrokersCountryPage({
   const { country } = await params;
 
   // Country pages migrated to V2
+  if (country === "oman" && isCountryV2Enabled(country)) {
+    return <OmanPage />;
+  }
+
   if (country === "qatar" && isCountryV2Enabled(country)) {
     return <QatarPage />;
   }
