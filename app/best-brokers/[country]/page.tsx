@@ -9,6 +9,7 @@ import ExpandableCountryText from "./ExpandableCountryText";
 import SaudiArabiaPage from "./_v2/content/saudi-arabia";
 import UAECountryPage, { UAE_TITLE, UAE_DESCRIPTION, UAE_UPDATED } from "./_v2/content/uae";
 import KuwaitPage, { KUWAIT_TITLE, KUWAIT_DESCRIPTION, KUWAIT_UPDATED } from "./_v2/content/kuwait";
+import QatarPage, { QATAR_TITLE, QATAR_DESCRIPTION, QATAR_UPDATED } from "./_v2/content/qatar";
 import { getCountryV2Data } from "./_v2/lib/getCountryData";
 import { hasEnglishCountryCompanion, isCountryV2Enabled } from "./_v2/countryRegistry";
 
@@ -748,6 +749,65 @@ export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { country } = await params;
+  if (country === "qatar" && isCountryV2Enabled(country)) {
+    const data = await getCountryV2Data(country);
+
+    if (!data) {
+      return {
+        title: "Page Not Found",
+        robots: { index: false, follow: false },
+      };
+    }
+
+    const pageUrl = BASE_URL + "/best-brokers/qatar";
+    const image = BASE_URL + "/countries/qatar.webp";
+
+    return {
+      title: QATAR_TITLE,
+      description: QATAR_DESCRIPTION,
+      applicationName: "Broker Alarab",
+      alternates: {
+        canonical: pageUrl,
+        languages: {
+          "ar-QA": BASE_URL + "/best-brokers/qatar",
+          "en-QA": BASE_URL + "/en/best-brokers/qatar",
+        },
+      },
+      robots: {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+          "max-video-preview": -1,
+        },
+      },
+      openGraph: {
+        type: "article",
+        locale: "ar_QA",
+        alternateLocale: ["en_QA"],
+        title: QATAR_TITLE,
+        description: QATAR_DESCRIPTION,
+        modifiedTime: QATAR_UPDATED,
+        siteName: "Broker Alarab",
+        url: pageUrl,
+        images: [{
+          url: image,
+          width: 1800,
+          height: 600,
+        }],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: QATAR_TITLE,
+        description: QATAR_DESCRIPTION,
+        images: [image],
+      },
+    };
+  }
+
   if (country === "kuwait" && isCountryV2Enabled(country)) {
     const data = await getCountryV2Data(country);
 
@@ -4823,6 +4883,10 @@ export default async function BestBrokersCountryPage({
   const { country } = await params;
 
   // Country pages migrated to V2
+  if (country === "qatar" && isCountryV2Enabled(country)) {
+    return <QatarPage />;
+  }
+
   if (country === "kuwait" && isCountryV2Enabled(country)) {
     return <KuwaitPage />;
   }
