@@ -1,6 +1,7 @@
 import YemenEnglishPage, { YEMEN_EN_TITLE as YEMEN_META_TITLE, YEMEN_EN_DESCRIPTION as YEMEN_META_DESCRIPTION, YEMEN_EN_UPDATED as YEMEN_META_UPDATED } from "@/app/best-brokers/[country]/_v2/content/yemen-en";
 import IraqEnglishPage, { IRAQ_EN_TITLE as IRAQ_META_TITLE, IRAQ_EN_DESCRIPTION as IRAQ_META_DESCRIPTION, IRAQ_EN_UPDATED as IRAQ_META_UPDATED } from "@/app/best-brokers/[country]/_v2/content/iraq-en";
 import JordanEnglishPage, { JORDAN_EN_TITLE as JORDAN_META_TITLE, JORDAN_EN_DESCRIPTION as JORDAN_META_DESCRIPTION, JORDAN_EN_UPDATED as JORDAN_META_UPDATED } from "@/app/best-brokers/[country]/_v2/content/jordan-en";
+import LibyaEnglishPage, { LIBYA_EN_TITLE as LIBYA_META_TITLE, LIBYA_EN_DESCRIPTION as LIBYA_META_DESCRIPTION, LIBYA_EN_UPDATED as LIBYA_META_UPDATED } from "@/app/best-brokers/[country]/_v2/content/libya-en";
 import LebanonEnglishPage, { LEBANON_EN_TITLE as LEBANON_META_TITLE, LEBANON_EN_DESCRIPTION as LEBANON_META_DESCRIPTION, LEBANON_EN_UPDATED as LEBANON_META_UPDATED } from "@/app/best-brokers/[country]/_v2/content/lebanon-en";
 import AlgeriaEnglishPage, { ALGERIA_EN_TITLE as ALGERIA_META_TITLE, ALGERIA_EN_DESCRIPTION as ALGERIA_META_DESCRIPTION, ALGERIA_EN_UPDATED as ALGERIA_META_UPDATED } from "@/app/best-brokers/[country]/_v2/content/algeria-en";
 import SyriaEnglishPage, { SYRIA_EN_TITLE as SYRIA_META_TITLE, SYRIA_EN_DESCRIPTION as SYRIA_META_DESCRIPTION, SYRIA_EN_UPDATED as SYRIA_META_UPDATED } from "@/app/best-brokers/[country]/_v2/content/syria-en";
@@ -1382,6 +1383,65 @@ export async function generateMetadata({
         card: "summary_large_image",
         title: JORDAN_META_TITLE,
         description: JORDAN_META_DESCRIPTION,
+        images: [image],
+      },
+    };
+  }
+
+  if (country === "libya" && isCountryV2Enabled(country)) {
+    const data = await getCountryV2Data(country);
+
+    if (!data) {
+      return {
+        title: "Page Not Found",
+        robots: { index: false, follow: false },
+      };
+    }
+
+    const pageUrl = BASE_URL + "/en/best-brokers/libya";
+    const image = BASE_URL + "/countries/libya.webp";
+
+    return {
+      title: LIBYA_META_TITLE,
+      description: LIBYA_META_DESCRIPTION,
+      applicationName: "Broker Alarab",
+      alternates: {
+        canonical: pageUrl,
+        languages: {
+          "ar-LY": BASE_URL + "/best-brokers/libya",
+          "en-LY": BASE_URL + "/en/best-brokers/libya",
+        },
+      },
+      robots: {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+          "max-video-preview": -1,
+        },
+      },
+      openGraph: {
+        type: "article",
+        locale: "en_SY",
+        alternateLocale: ["ar_LY"],
+        title: LIBYA_META_TITLE,
+        description: LIBYA_META_DESCRIPTION,
+        modifiedTime: LIBYA_META_UPDATED,
+        siteName: "Broker Alarab",
+        url: pageUrl,
+        images: [{
+          url: image,
+          width: 1800,
+          height: 600,
+        }],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: LIBYA_META_TITLE,
+        description: LIBYA_META_DESCRIPTION,
         images: [image],
       },
     };
@@ -7021,6 +7081,8 @@ export default async function BestBrokersCountryPage({
   if (country === "iraq" && isCountryV2Enabled(country)) return <IraqEnglishPage />;
 
   if (country === "jordan" && isCountryV2Enabled(country)) return <JordanEnglishPage />;
+
+  if (country === "libya" && isCountryV2Enabled(country)) return <LibyaEnglishPage />;
 
   if (country === "lebanon" && isCountryV2Enabled(country)) return <LebanonEnglishPage />;
 
