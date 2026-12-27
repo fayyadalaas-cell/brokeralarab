@@ -1,3 +1,4 @@
+import BahrainPage, { BAHRAIN_TITLE, BAHRAIN_DESCRIPTION, BAHRAIN_UPDATED } from "./_v2/content/bahrain";
 import OmanPage, { OMAN_TITLE, OMAN_DESCRIPTION, OMAN_UPDATED } from "./_v2/content/oman";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -750,6 +751,65 @@ export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { country } = await params;
+  if (country === "bahrain" && isCountryV2Enabled(country)) {
+    const data = await getCountryV2Data(country);
+
+    if (!data) {
+      return {
+        title: "Page Not Found",
+        robots: { index: false, follow: false },
+      };
+    }
+
+    const pageUrl = BASE_URL + "/best-brokers/bahrain";
+    const image = BASE_URL + "/countries/bahrain.webp";
+
+    return {
+      title: BAHRAIN_TITLE,
+      description: BAHRAIN_DESCRIPTION,
+      applicationName: "Broker Alarab",
+      alternates: {
+        canonical: pageUrl,
+        languages: {
+          "ar-BH": BASE_URL + "/best-brokers/bahrain",
+          "en-BH": BASE_URL + "/en/best-brokers/bahrain",
+        },
+      },
+      robots: {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+          "max-video-preview": -1,
+        },
+      },
+      openGraph: {
+        type: "article",
+        locale: "ar_BH",
+        alternateLocale: ["en_BH"],
+        title: BAHRAIN_TITLE,
+        description: BAHRAIN_DESCRIPTION,
+        modifiedTime: BAHRAIN_UPDATED,
+        siteName: "Broker Alarab",
+        url: pageUrl,
+        images: [{
+          url: image,
+          width: 1800,
+          height: 600,
+        }],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: BAHRAIN_TITLE,
+        description: BAHRAIN_DESCRIPTION,
+        images: [image],
+      },
+    };
+  }
+
   if (country === "oman" && isCountryV2Enabled(country)) {
     const data = await getCountryV2Data(country);
 
@@ -4943,6 +5003,10 @@ export default async function BestBrokersCountryPage({
   const { country } = await params;
 
   // Country pages migrated to V2
+  if (country === "bahrain" && isCountryV2Enabled(country)) {
+    return <BahrainPage />;
+  }
+
   if (country === "oman" && isCountryV2Enabled(country)) {
     return <OmanPage />;
   }
