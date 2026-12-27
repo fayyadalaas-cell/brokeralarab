@@ -1,3 +1,4 @@
+import JordanPage, { JORDAN_TITLE, JORDAN_DESCRIPTION, JORDAN_UPDATED } from "./_v2/content/jordan";
 import EgyptPage, { EGYPT_TITLE, EGYPT_DESCRIPTION, EGYPT_UPDATED } from "./_v2/content/egypt";
 import BahrainPage, { BAHRAIN_TITLE, BAHRAIN_DESCRIPTION, BAHRAIN_UPDATED } from "./_v2/content/bahrain";
 import OmanPage, { OMAN_TITLE, OMAN_DESCRIPTION, OMAN_UPDATED } from "./_v2/content/oman";
@@ -752,6 +753,65 @@ export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { country } = await params;
+  if (country === "jordan" && isCountryV2Enabled(country)) {
+    const data = await getCountryV2Data(country);
+
+    if (!data) {
+      return {
+        title: "Page Not Found",
+        robots: { index: false, follow: false },
+      };
+    }
+
+    const pageUrl = BASE_URL + "/best-brokers/jordan";
+    const image = BASE_URL + "/countries/jordan.webp";
+
+    return {
+      title: JORDAN_TITLE,
+      description: JORDAN_DESCRIPTION,
+      applicationName: "Broker Alarab",
+      alternates: {
+        canonical: pageUrl,
+        languages: {
+          "ar-JO": BASE_URL + "/best-brokers/jordan",
+          "en-JO": BASE_URL + "/en/best-brokers/jordan",
+        },
+      },
+      robots: {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+          "max-video-preview": -1,
+        },
+      },
+      openGraph: {
+        type: "article",
+        locale: "ar_JO",
+        alternateLocale: ["en_JO"],
+        title: JORDAN_TITLE,
+        description: JORDAN_DESCRIPTION,
+        modifiedTime: JORDAN_UPDATED,
+        siteName: "Broker Alarab",
+        url: pageUrl,
+        images: [{
+          url: image,
+          width: 1800,
+          height: 600,
+        }],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: JORDAN_TITLE,
+        description: JORDAN_DESCRIPTION,
+        images: [image],
+      },
+    };
+  }
+
   if (country === "egypt" && isCountryV2Enabled(country)) {
     const data = await getCountryV2Data(country);
 
@@ -5063,6 +5123,10 @@ export default async function BestBrokersCountryPage({
   const { country } = await params;
 
   // Country pages migrated to V2
+  if (country === "jordan" && isCountryV2Enabled(country)) {
+    return <JordanPage />;
+  }
+
   if (country === "egypt" && isCountryV2Enabled(country)) {
     return <EgyptPage />;
   }
