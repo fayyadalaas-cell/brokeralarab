@@ -1,3 +1,4 @@
+import { hasArabicCountryCompanion } from "../countryRegistry";
 import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 
@@ -21,7 +22,7 @@ export const getCountryV2Data = cache(
       .from("country_pages")
       .select("*")
       .eq("slug", slug)
-      .eq("ar_enabled", true)
+      .eq(hasArabicCountryCompanion(slug) ? "en_enabled" : "ar_enabled", true)
       .maybeSingle();
 
     if (countryError) {

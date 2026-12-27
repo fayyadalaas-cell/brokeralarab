@@ -1,3 +1,6 @@
+import IndonesiaPage, { INDONESIA_TITLE, INDONESIA_DESCRIPTION, INDONESIA_UPDATED } from "./_v2/content/indonesia";
+import MalaysiaPage, { MALAYSIA_TITLE, MALAYSIA_DESCRIPTION, MALAYSIA_UPDATED } from "./_v2/content/malaysia";
+import VietnamPage, { VIETNAM_TITLE, VIETNAM_DESCRIPTION, VIETNAM_UPDATED } from "./_v2/content/vietnam";
 import YemenPage, { YEMEN_TITLE, YEMEN_DESCRIPTION, YEMEN_UPDATED } from "./_v2/content/yemen";
 import IraqPage, { IRAQ_TITLE, IRAQ_DESCRIPTION, IRAQ_UPDATED } from "./_v2/content/iraq";
 import JordanPage, { JORDAN_TITLE, JORDAN_DESCRIPTION, JORDAN_UPDATED } from "./_v2/content/jordan";
@@ -760,6 +763,183 @@ export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { country } = await params;
+  if (country === "indonesia" && isCountryV2Enabled(country)) {
+    const data = await getCountryV2Data(country);
+
+    if (!data) {
+      return {
+        title: "Page Not Found",
+        robots: { index: false, follow: false },
+      };
+    }
+
+    const pageUrl = BASE_URL + "/best-brokers/indonesia";
+    const image = BASE_URL + "/countries/indonesia.webp";
+
+    return {
+      title: INDONESIA_TITLE,
+      description: INDONESIA_DESCRIPTION,
+      applicationName: "Broker Alarab",
+      alternates: {
+        canonical: pageUrl,
+        languages: {
+          "ar-ID": BASE_URL + "/best-brokers/indonesia",
+          "en-ID": BASE_URL + "/en/best-brokers/indonesia",
+        },
+      },
+      robots: {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+          "max-video-preview": -1,
+        },
+      },
+      openGraph: {
+        type: "article",
+        locale: "ar_ID",
+        alternateLocale: ["en_ID"],
+        title: INDONESIA_TITLE,
+        description: INDONESIA_DESCRIPTION,
+        modifiedTime: INDONESIA_UPDATED,
+        siteName: "Broker Alarab",
+        url: pageUrl,
+        images: [{
+          url: image,
+          width: 1800,
+          height: 600,
+        }],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: INDONESIA_TITLE,
+        description: INDONESIA_DESCRIPTION,
+        images: [image],
+      },
+    };
+  }
+
+  if (country === "malaysia" && isCountryV2Enabled(country)) {
+    const data = await getCountryV2Data(country);
+
+    if (!data) {
+      return {
+        title: "Page Not Found",
+        robots: { index: false, follow: false },
+      };
+    }
+
+    const pageUrl = BASE_URL + "/best-brokers/malaysia";
+    const image = BASE_URL + "/countries/malaysia.webp";
+
+    return {
+      title: MALAYSIA_TITLE,
+      description: MALAYSIA_DESCRIPTION,
+      applicationName: "Broker Alarab",
+      alternates: {
+        canonical: pageUrl,
+        languages: {
+          "ar-MY": BASE_URL + "/best-brokers/malaysia",
+          "en-MY": BASE_URL + "/en/best-brokers/malaysia",
+        },
+      },
+      robots: {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+          "max-video-preview": -1,
+        },
+      },
+      openGraph: {
+        type: "article",
+        locale: "ar_MY",
+        alternateLocale: ["en_MY"],
+        title: MALAYSIA_TITLE,
+        description: MALAYSIA_DESCRIPTION,
+        modifiedTime: MALAYSIA_UPDATED,
+        siteName: "Broker Alarab",
+        url: pageUrl,
+        images: [{
+          url: image,
+          width: 1800,
+          height: 600,
+        }],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: MALAYSIA_TITLE,
+        description: MALAYSIA_DESCRIPTION,
+        images: [image],
+      },
+    };
+  }
+
+  if (country === "vietnam" && isCountryV2Enabled(country)) {
+    const data = await getCountryV2Data(country);
+
+    if (!data) {
+      return {
+        title: "Page Not Found",
+        robots: { index: false, follow: false },
+      };
+    }
+
+    const pageUrl = BASE_URL + "/best-brokers/vietnam";
+    const image = BASE_URL + "/countries/vietnam.webp";
+
+    return {
+      title: VIETNAM_TITLE,
+      description: VIETNAM_DESCRIPTION,
+      applicationName: "Broker Alarab",
+      alternates: {
+        canonical: pageUrl,
+        languages: {
+          "ar-VN": BASE_URL + "/best-brokers/vietnam",
+          "en-VN": BASE_URL + "/en/best-brokers/vietnam",
+        },
+      },
+      robots: {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+          "max-video-preview": -1,
+        },
+      },
+      openGraph: {
+        type: "article",
+        locale: "ar_VN",
+        alternateLocale: ["en_VN"],
+        title: VIETNAM_TITLE,
+        description: VIETNAM_DESCRIPTION,
+        modifiedTime: VIETNAM_UPDATED,
+        siteName: "Broker Alarab",
+        url: pageUrl,
+        images: [{
+          url: image,
+          width: 1800,
+          height: 600,
+        }],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: VIETNAM_TITLE,
+        description: VIETNAM_DESCRIPTION,
+        images: [image],
+      },
+    };
+  }
+
   if (country === "yemen" && isCountryV2Enabled(country)) {
     const data = await getCountryV2Data(country);
 
@@ -5543,6 +5723,18 @@ export default async function BestBrokersCountryPage({
   const { country } = await params;
 
   // Country pages migrated to V2
+  if (country === "indonesia" && isCountryV2Enabled(country)) {
+    return <IndonesiaPage />;
+  }
+
+  if (country === "malaysia" && isCountryV2Enabled(country)) {
+    return <MalaysiaPage />;
+  }
+
+  if (country === "vietnam" && isCountryV2Enabled(country)) {
+    return <VietnamPage />;
+  }
+
   if (country === "yemen" && isCountryV2Enabled(country)) {
     return <YemenPage />;
   }

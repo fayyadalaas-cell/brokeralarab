@@ -12,7 +12,7 @@ import {
 } from "react";
 
 import { usePathname } from "next/navigation";
-import { hasEnglishCountryCompanion } from "@/app/best-brokers/[country]/_v2/countryRegistry";
+import { hasEnglishCountryCompanion, hasArabicCountryCompanion } from "@/app/best-brokers/[country]/_v2/countryRegistry";
 
 import {
   ArrowRight,
@@ -1053,7 +1053,9 @@ export default function EnglishHeader({
   const pathname = usePathname();
   const countryLanguageMatch = pathname?.match(/^\/en\/best-brokers\/([^\/]+)\/?$/);
   const countryLanguageHref =
-    countryLanguageMatch && hasEnglishCountryCompanion(countryLanguageMatch[1])
+    countryLanguageMatch &&
+    (hasEnglishCountryCompanion(countryLanguageMatch[1]) ||
+      hasArabicCountryCompanion(countryLanguageMatch[1]))
       ? `/best-brokers/${countryLanguageMatch[1]}`
       : "/";
 

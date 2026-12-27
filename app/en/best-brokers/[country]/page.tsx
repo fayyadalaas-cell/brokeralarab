@@ -1,3 +1,6 @@
+import IndonesiaEnglishPage, { INDONESIA_EN_UPDATED } from "@/app/best-brokers/[country]/_v2/content/indonesia-en";
+import MalaysiaEnglishPage, { MALAYSIA_EN_UPDATED } from "@/app/best-brokers/[country]/_v2/content/malaysia-en";
+import VietnamEnglishPage, { VIETNAM_EN_UPDATED } from "@/app/best-brokers/[country]/_v2/content/vietnam-en";
 import YemenEnglishPage, { YEMEN_EN_TITLE as YEMEN_META_TITLE, YEMEN_EN_DESCRIPTION as YEMEN_META_DESCRIPTION, YEMEN_EN_UPDATED as YEMEN_META_UPDATED } from "@/app/best-brokers/[country]/_v2/content/yemen-en";
 import IraqEnglishPage, { IRAQ_EN_TITLE as IRAQ_META_TITLE, IRAQ_EN_DESCRIPTION as IRAQ_META_DESCRIPTION, IRAQ_EN_UPDATED as IRAQ_META_UPDATED } from "@/app/best-brokers/[country]/_v2/content/iraq-en";
 import JordanEnglishPage, { JORDAN_EN_TITLE as JORDAN_META_TITLE, JORDAN_EN_DESCRIPTION as JORDAN_META_DESCRIPTION, JORDAN_EN_UPDATED as JORDAN_META_UPDATED } from "@/app/best-brokers/[country]/_v2/content/jordan-en";
@@ -1206,7 +1209,61 @@ async function getBrokerAccounts(
    METADATA / SEO
 ========================================================= */
 
-export async function generateMetadata({
+
+export async function generateMetadata(
+  props: PageProps
+): Promise<Metadata> {
+  const { country } = await props.params;
+
+  const metadata = await generateExistingCountryMetadata(props);
+
+  const foreignCountries: Record<string, {
+    code: string;
+    updated: string;
+  }> = {
+    indonesia: {
+      code: "ID",
+      updated: INDONESIA_EN_UPDATED,
+    },
+    malaysia: {
+      code: "MY",
+      updated: MALAYSIA_EN_UPDATED,
+    },
+    vietnam: {
+      code: "VN",
+      updated: VIETNAM_EN_UPDATED,
+    },
+  };
+
+  const config = foreignCountries[country];
+
+  if (!config || !isCountryV2Enabled(country)) {
+    return metadata;
+  }
+
+  return {
+    ...metadata,
+    alternates: {
+      ...metadata.alternates,
+      languages: {
+        ...metadata.alternates?.languages,
+        [`ar-${config.code}`]:
+          BASE_URL + "/best-brokers/" + country,
+        [`en-${config.code}`]:
+          BASE_URL + "/en/best-brokers/" + country,
+      },
+    },
+    openGraph: {
+      ...metadata.openGraph,
+      type: "article",
+      locale: `en_${config.code}`,
+      alternateLocale: [`ar_${config.code}`],
+      modifiedTime: config.updated,
+    },
+  };
+}
+
+async function generateExistingCountryMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { country } =
@@ -7136,6 +7193,12 @@ export default async function BestBrokersCountryPage({
   const { country } =
     await params;
   // Do not change the existing V1 route for any other English country.
+  if (country === "indonesia" && isCountryV2Enabled(country)) return <IndonesiaEnglishPage />;
+
+  if (country === "malaysia" && isCountryV2Enabled(country)) return <MalaysiaEnglishPage />;
+
+  if (country === "vietnam" && isCountryV2Enabled(country)) return <VietnamEnglishPage />;
+
   if (country === "yemen" && isCountryV2Enabled(country)) return <YemenEnglishPage />;
 
   if (country === "iraq" && isCountryV2Enabled(country)) return <IraqEnglishPage />;
