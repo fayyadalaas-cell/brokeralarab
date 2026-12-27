@@ -123,89 +123,15 @@ function Table(props: TableProps) {
 
 const SOURCES = [
   {
-    name: "Financial Regulatory Authority (FRA)",
-    url: "https://fra.gov.eg/",
-    description:
-      "Egypt's regulator for non-banking financial markets and activities.",
+    "name": "Financial Regulatory Authority (FRA)",
+    "url": "https://fra.gov.eg/",
+    "description": "Egypt's regulator for non-banking financial markets and activities."
   },
   {
-    name: "FRA — Official Statement Concerning Forex and Unauthorised Financial Products",
-    url: "https://fra.gov.eg/fra_news/%D8%A7%D9%84%D8%B1%D9%82%D8%A7%D8%A8%D8%A9-%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%D8%A9-%D8%AA%D8%B7%D9%84%D9%82-%D8%AA%D8%AD%D8%B0%D9%8A%D8%B1-%D8%A8%D8%B4%D8%A3%D9%86-%D9%85%D8%A7-%D8%AA%D9%85-%D8%B1/",
-    description:
-      "The December 2022 official statement concerning forex instruments and the promotion of unauthorised financial activities in Egypt.",
-  },
-  {
-    name: "FRA — Awareness Campaign Against Unlicensed Investment Platforms",
-    url: "https://fra.gov.eg/fra_news/%D8%A7%D8%AD%D8%B0%D8%B1-%D9%85%D9%86-%D8%A7%D9%84%D9%86%D8%B5%D8%A8-%D8%A8%D8%AF%D8%B9%D9%88%D9%89-%D8%AA%D8%AD%D9%82%D9%8A%D9%82-%D8%A3%D8%B1%D8%A8%D8%A7%D8%AD-%D8%AE%D9%8A%D8%A7%D9%84%D9%8A%D8%A9/",
-    description:
-      "Official investor awareness guidance concerning unlicensed financial institutions and investment platforms published in 2026.",
-  },
-  {
-    name: "FRA — Reports and Inquiries",
-    url: "https://fra.gov.eg/en/%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9-%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A9/",
-    description:
-      "Official channels for reporting unauthorised financial activities and submitting regulatory inquiries.",
-  },
-  {
-    name: "Central Bank of Egypt (CBE)",
-    url: "https://www.cbe.org.eg/",
-    description:
-      "Egypt's central bank, responsible for monetary policy, banking supervision and foreign exchange regulation.",
-  },
-  {
-    name: "Central Bank and Banking System Law No. 194 of 2020",
-    url: "https://www.cbe.org.eg/-/media/project/cbe/page-content/other-links/cbe-law-no%2C-d-%2C-194-of-2020.pdf",
-    description:
-      "The legal framework governing banking activities and foreign currency transactions in Egypt.",
-  },
-  {
-    name: "CBE — Official Exchange Rates",
-    url: "https://www.cbe.org.eg/en/economic-research/statistics/cbe-exchange-rates",
-    description:
-      "Published exchange rates for the Egyptian pound against major foreign currencies.",
-  },
-  {
-    name: "CBE — Electronic Payment Cards",
-    url: "https://www.cbe.org.eg/ar/payment-systems-and-services/payment-services/payment-cards",
-    description:
-      "Official information concerning debit, credit and prepaid payment cards.",
-  },
-  {
-    name: "InstaPay Egypt",
-    url: "https://www.instapay.eg/?lang=en",
-    description:
-      "Information about Egypt's instant domestic payment and transfer services.",
-  },
-  {
-    name: "Vodafone Cash — Money Transfers",
-    url: "https://web.vodafone.com.eg/ar/money-transfer",
-    description:
-      "Official information about local mobile wallet transfer services.",
-  },
-  {
-    name: "Egyptian Tax Authority — Income Tax Laws",
-    url: "https://www.eta.gov.eg/en/content/income-tax-laws",
-    description:
-      "Egyptian income tax legislation and official tax administration resources.",
-  },
-  {
-    name: "PwC — Egypt Individual Taxation",
-    url: "https://taxsummaries.pwc.com/egypt/individual/taxes-on-personal-income",
-    description:
-      "Supplementary professional guidance on personal taxation and foreign-source income.",
-  },
-  {
-    name: "State Information Service — Daylight Saving Time",
-    url: "https://sis.gov.eg/en/media-center/news/egypt-gets-ready-to-turn-back-the-clocks-as-daylight-saving-time-ends-this-week/",
-    description:
-      "Official information concerning Egypt's seasonal clock changes.",
-  },
-  {
-    name: "New York Stock Exchange — Hours and Calendars",
-    url: "https://www.nyse.com/trade/hours-calendars",
-    description:
-      "Official regular US equity trading sessions, holidays and early closures.",
-  },
+    "name": "Central Bank of Egypt (CBE)",
+    "url": "https://www.cbe.org.eg/",
+    "description": "Banking supervision, foreign exchange regulation and official exchange rates."
+  }
 ];
 
 /* =========================================================

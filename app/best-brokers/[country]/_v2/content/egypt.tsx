@@ -108,89 +108,15 @@ function formatEGP(value: number) {
 
 const SOURCES = [
   {
-    name: "الهيئة العامة للرقابة المالية المصرية FRA",
-    url: "https://fra.gov.eg/",
-    description:
-      "الجهة المسؤولة عن تنظيم الأنشطة والأسواق المالية غير المصرفية في مصر.",
+    "name": "الهيئة العامة للرقابة المالية المصرية (FRA)",
+    "url": "https://fra.gov.eg/",
+    "description": "تنظيم الأسواق والأنشطة المالية غير المصرفية في مصر."
   },
   {
-    name: "الرقابة المالية — الموقف التنظيمي من الفوركس",
-    url: "https://fra.gov.eg/fra_news/%D8%A7%D9%84%D8%B1%D9%82%D8%A7%D8%A8%D8%A9-%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%D8%A9-%D8%AA%D8%B7%D9%84%D9%82-%D8%AA%D8%AD%D8%B0%D9%8A%D8%B1-%D8%A8%D8%B4%D8%A3%D9%86-%D9%85%D8%A7-%D8%AA%D9%85-%D8%B1/",
-    description:
-      "البيان الرسمي الصادر في ديسمبر 2022 بشأن الترويج للأدوات المالية غير المصرح بها، بما يشمل الفوركس.",
-  },
-  {
-    name: "الرقابة المالية — التوعية بالمنصات غير المرخصة 2026",
-    url: "https://fra.gov.eg/fra_news/%D8%A7%D8%AD%D8%B0%D8%B1-%D9%85%D9%86-%D8%A7%D9%84%D9%86%D8%B5%D8%A8-%D8%A8%D8%AF%D8%B9%D9%88%D9%89-%D8%AA%D8%AD%D9%82%D9%8A%D9%82-%D8%A3%D8%B1%D8%A8%D8%A7%D8%AD-%D8%AE%D9%8A%D8%A7%D9%84%D9%8A%D8%A9/",
-    description:
-      "التوعية الرسمية بمخاطر التعامل مع الكيانات والمنصات المالية التي لا تحمل الموافقات اللازمة.",
-  },
-  {
-    name: "الرقابة المالية — البلاغات والاستفسارات",
-    url: "https://fra.gov.eg/%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9-%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A9/",
-    description:
-      "القنوات الرسمية للإبلاغ عن خدمات مالية أو استثمارية تقدمها جهات غير مرخصة.",
-  },
-  {
-    name: "البنك المركزي المصري CBE",
-    url: "https://www.cbe.org.eg/",
-    description:
-      "السياسة النقدية والرقابة المصرفية وتنظيم التعامل بالنقد الأجنبي في مصر.",
-  },
-  {
-    name: "قانون البنك المركزي والجهاز المصرفي رقم 194 لسنة 2020",
-    url: "https://www.cbe.org.eg/-/media/project/cbe/page-content/other-links/cbe-law-no%2C-d-%2C-194-of-2020.pdf",
-    description:
-      "الإطار القانوني للأعمال المصرفية وتنظيم عمليات النقد الأجنبي.",
-  },
-  {
-    name: "البنك المركزي المصري — أسعار الصرف",
-    url: "https://www.cbe.org.eg/en/economic-research/statistics/cbe-exchange-rates",
-    description:
-      "أسعار الصرف المنشورة للدولار والعملات الأجنبية مقابل الجنيه المصري.",
-  },
-  {
-    name: "البنك المركزي المصري — بطاقات الدفع الإلكترونية",
-    url: "https://www.cbe.org.eg/ar/payment-systems-and-services/payment-services/payment-cards",
-    description:
-      "أنواع البطاقات المصرفية وخصائص وسائل الدفع الإلكترونية.",
-  },
-  {
-    name: "InstaPay Egypt",
-    url: "https://www.instapay.eg/?lang=ar",
-    description:
-      "المعلومات الرسمية حول خدمات التحويل اللحظي بين الحسابات المصرفية والمحافظ المحلية.",
-  },
-  {
-    name: "Vodafone Cash — تحويل الأموال",
-    url: "https://web.vodafone.com.eg/ar/money-transfer",
-    description:
-      "خصائص خدمة تحويل الأموال المحلية عبر المحفظة الإلكترونية.",
-  },
-  {
-    name: "مصلحة الضرائب المصرية",
-    url: "https://www.eta.gov.eg/en/content/income-tax-laws",
-    description:
-      "قوانين ضريبة الدخل والتشريعات الضريبية المصرية.",
-  },
-  {
-    name: "PwC — الضرائب على دخل الأفراد في مصر",
-    url: "https://taxsummaries.pwc.com/egypt/individual/taxes-on-personal-income",
-    description:
-      "مرجع ضريبي متخصص حول دخل الأفراد والإقامة الضريبية والدخل من خارج مصر.",
-  },
-  {
-    name: "الهيئة العامة للاستعلامات — التوقيت الصيفي والشتوي",
-    url: "https://sis.gov.eg/en/media-center/news/egypt-gets-ready-to-turn-back-the-clocks-as-daylight-saving-time-ends-this-week/",
-    description:
-      "المعلومات الرسمية المتعلقة بتغيير التوقيت في مصر.",
-  },
-  {
-    name: "بورصة نيويورك — ساعات التداول والعطلات",
-    url: "https://www.nyse.com/trade/hours-calendars",
-    description:
-      "المواعيد الرسمية لجلسات سوق الأسهم الأمريكية.",
-  },
+    "name": "البنك المركزي المصري (CBE)",
+    "url": "https://www.cbe.org.eg/",
+    "description": "الرقابة المصرفية وتنظيم النقد الأجنبي وأسعار الصرف."
+  }
 ];
 
 /* =========================================================
