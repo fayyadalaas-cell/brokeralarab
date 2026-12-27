@@ -1,6 +1,7 @@
 import YemenPage, { YEMEN_TITLE, YEMEN_DESCRIPTION, YEMEN_UPDATED } from "./_v2/content/yemen";
 import IraqPage, { IRAQ_TITLE, IRAQ_DESCRIPTION, IRAQ_UPDATED } from "./_v2/content/iraq";
 import JordanPage, { JORDAN_TITLE, JORDAN_DESCRIPTION, JORDAN_UPDATED } from "./_v2/content/jordan";
+import AlgeriaPage, { ALGERIA_TITLE, ALGERIA_DESCRIPTION, ALGERIA_UPDATED } from "./_v2/content/algeria";
 import SyriaPage, { SYRIA_TITLE, SYRIA_DESCRIPTION, SYRIA_UPDATED } from "./_v2/content/syria";
 import EgyptPage, { EGYPT_TITLE, EGYPT_DESCRIPTION, EGYPT_UPDATED } from "./_v2/content/egypt";
 import BahrainPage, { BAHRAIN_TITLE, BAHRAIN_DESCRIPTION, BAHRAIN_UPDATED } from "./_v2/content/bahrain";
@@ -928,6 +929,65 @@ export async function generateMetadata({
         card: "summary_large_image",
         title: JORDAN_TITLE,
         description: JORDAN_DESCRIPTION,
+        images: [image],
+      },
+    };
+  }
+
+  if (country === "algeria" && isCountryV2Enabled(country)) {
+    const data = await getCountryV2Data(country);
+
+    if (!data) {
+      return {
+        title: "Page Not Found",
+        robots: { index: false, follow: false },
+      };
+    }
+
+    const pageUrl = BASE_URL + "/best-brokers/algeria";
+    const image = BASE_URL + "/countries/algeria.webp";
+
+    return {
+      title: ALGERIA_TITLE,
+      description: ALGERIA_DESCRIPTION,
+      applicationName: "Broker Alarab",
+      alternates: {
+        canonical: pageUrl,
+        languages: {
+          "ar-DZ": BASE_URL + "/best-brokers/algeria",
+          "en-DZ": BASE_URL + "/en/best-brokers/algeria",
+        },
+      },
+      robots: {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+          "max-video-preview": -1,
+        },
+      },
+      openGraph: {
+        type: "article",
+        locale: "ar_DZ",
+        alternateLocale: ["en_SY"],
+        title: ALGERIA_TITLE,
+        description: ALGERIA_DESCRIPTION,
+        modifiedTime: ALGERIA_UPDATED,
+        siteName: "Broker Alarab",
+        url: pageUrl,
+        images: [{
+          url: image,
+          width: 1800,
+          height: 600,
+        }],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: ALGERIA_TITLE,
+        description: ALGERIA_DESCRIPTION,
         images: [image],
       },
     };
@@ -5313,6 +5373,10 @@ export default async function BestBrokersCountryPage({
 
   if (country === "jordan" && isCountryV2Enabled(country)) {
     return <JordanPage />;
+  }
+
+  if (country === "algeria" && isCountryV2Enabled(country)) {
+    return <AlgeriaPage />;
   }
 
   if (country === "syria" && isCountryV2Enabled(country)) {
