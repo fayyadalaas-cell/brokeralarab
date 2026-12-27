@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import UAECountryEnglishPage, { UAE_EN_TITLE as UAE_META_TITLE, UAE_EN_DESCRIPTION as UAE_META_DESCRIPTION, UAE_EN_UPDATED as UAE_META_UPDATED } from "@/app/best-brokers/[country]/_v2/content/uae-en";
+import KuwaitEnglishPage, { KUWAIT_EN_TITLE as KUWAIT_META_TITLE, KUWAIT_EN_DESCRIPTION as KUWAIT_META_DESCRIPTION, KUWAIT_EN_UPDATED as KUWAIT_META_UPDATED } from "@/app/best-brokers/[country]/_v2/content/kuwait-en";
 import { isCountryV2Enabled } from "@/app/best-brokers/[country]/_v2/countryRegistry";
 import SaudiArabiaEnglishPage, { SAUDI_EN_TITLE, SAUDI_EN_DESCRIPTION, SAUDI_EN_UPDATED } from "@/app/best-brokers/[country]/_v2/content/saudi-arabia-en";
 import { getCountryV2Data } from "@/app/best-brokers/[country]/_v2/lib/getCountryData";
@@ -1198,6 +1199,65 @@ export async function generateMetadata({
 }: PageProps): Promise<Metadata> {
   const { country } =
     await params;
+
+  if (country === "kuwait" && isCountryV2Enabled(country)) {
+    const data = await getCountryV2Data(country);
+
+    if (!data) {
+      return {
+        title: "Page Not Found",
+        robots: { index: false, follow: false },
+      };
+    }
+
+    const pageUrl = BASE_URL + "/en/best-brokers/kuwait";
+    const image = BASE_URL + "/countries/kuwait.webp";
+
+    return {
+      title: KUWAIT_META_TITLE,
+      description: KUWAIT_META_DESCRIPTION,
+      applicationName: "Broker Alarab",
+      alternates: {
+        canonical: pageUrl,
+        languages: {
+          "ar-KW": BASE_URL + "/best-brokers/kuwait",
+          "en-KW": BASE_URL + "/en/best-brokers/kuwait",
+        },
+      },
+      robots: {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+          "max-video-preview": -1,
+        },
+      },
+      openGraph: {
+        type: "article",
+        locale: "en_KW",
+        alternateLocale: ["ar_KW"],
+        title: KUWAIT_META_TITLE,
+        description: KUWAIT_META_DESCRIPTION,
+        modifiedTime: KUWAIT_META_UPDATED,
+        siteName: "Broker Alarab",
+        url: pageUrl,
+        images: [{
+          url: image,
+          width: 1800,
+          height: 600,
+        }],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: KUWAIT_META_TITLE,
+        description: KUWAIT_META_DESCRIPTION,
+        images: [image],
+      },
+    };
+  }
 
   if (country === "uae" && isCountryV2Enabled(country)) {
     const data = await getCountryV2Data(country);
@@ -6356,6 +6416,7 @@ export default async function BestBrokersCountryPage({
   const { country } =
     await params;
   // Do not change the existing V1 route for any other English country.
+  if (country === "kuwait" && isCountryV2Enabled(country)) return <KuwaitEnglishPage />;
   if (country === "uae" && isCountryV2Enabled(country)) return <UAECountryEnglishPage />;
   if (country === "saudi-arabia") return <SaudiArabiaEnglishPage />;
 
