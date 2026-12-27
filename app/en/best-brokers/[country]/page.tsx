@@ -1,3 +1,4 @@
+import YemenEnglishPage, { YEMEN_EN_TITLE as YEMEN_META_TITLE, YEMEN_EN_DESCRIPTION as YEMEN_META_DESCRIPTION, YEMEN_EN_UPDATED as YEMEN_META_UPDATED } from "@/app/best-brokers/[country]/_v2/content/yemen-en";
 import IraqEnglishPage, { IRAQ_EN_TITLE as IRAQ_META_TITLE, IRAQ_EN_DESCRIPTION as IRAQ_META_DESCRIPTION, IRAQ_EN_UPDATED as IRAQ_META_UPDATED } from "@/app/best-brokers/[country]/_v2/content/iraq-en";
 import JordanEnglishPage, { JORDAN_EN_TITLE as JORDAN_META_TITLE, JORDAN_EN_DESCRIPTION as JORDAN_META_DESCRIPTION, JORDAN_EN_UPDATED as JORDAN_META_UPDATED } from "@/app/best-brokers/[country]/_v2/content/jordan-en";
 import EgyptEnglishPage, { EGYPT_EN_TITLE as EGYPT_META_TITLE, EGYPT_EN_DESCRIPTION as EGYPT_META_DESCRIPTION, EGYPT_EN_UPDATED as EGYPT_META_UPDATED } from "@/app/best-brokers/[country]/_v2/content/egypt-en";
@@ -1205,6 +1206,65 @@ export async function generateMetadata({
 }: PageProps): Promise<Metadata> {
   const { country } =
     await params;
+
+  if (country === "yemen" && isCountryV2Enabled(country)) {
+    const data = await getCountryV2Data(country);
+
+    if (!data) {
+      return {
+        title: "Page Not Found",
+        robots: { index: false, follow: false },
+      };
+    }
+
+    const pageUrl = BASE_URL + "/en/best-brokers/yemen";
+    const image = BASE_URL + "/countries/yemen.webp";
+
+    return {
+      title: YEMEN_META_TITLE,
+      description: YEMEN_META_DESCRIPTION,
+      applicationName: "Broker Alarab",
+      alternates: {
+        canonical: pageUrl,
+        languages: {
+          "ar-YE": BASE_URL + "/best-brokers/yemen",
+          "en-YE": BASE_URL + "/en/best-brokers/yemen",
+        },
+      },
+      robots: {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+          "max-video-preview": -1,
+        },
+      },
+      openGraph: {
+        type: "article",
+        locale: "en_YE",
+        alternateLocale: ["ar_YE"],
+        title: YEMEN_META_TITLE,
+        description: YEMEN_META_DESCRIPTION,
+        modifiedTime: YEMEN_META_UPDATED,
+        siteName: "Broker Alarab",
+        url: pageUrl,
+        images: [{
+          url: image,
+          width: 1800,
+          height: 600,
+        }],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: YEMEN_META_TITLE,
+        description: YEMEN_META_DESCRIPTION,
+        images: [image],
+      },
+    };
+  }
 
   if (country === "iraq" && isCountryV2Enabled(country)) {
     const data = await getCountryV2Data(country);
@@ -6776,6 +6836,8 @@ export default async function BestBrokersCountryPage({
   const { country } =
     await params;
   // Do not change the existing V1 route for any other English country.
+  if (country === "yemen" && isCountryV2Enabled(country)) return <YemenEnglishPage />;
+
   if (country === "iraq" && isCountryV2Enabled(country)) return <IraqEnglishPage />;
 
   if (country === "jordan" && isCountryV2Enabled(country)) return <JordanEnglishPage />;
