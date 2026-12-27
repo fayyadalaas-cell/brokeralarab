@@ -211,7 +211,7 @@ export default function BrokerRanking({
 
               <div className="col-span-2 min-w-0 border-b border-slate-100 pb-4 xl:col-span-1 xl:border-0 xl:pb-0">
 
-                <div className="flex items-center justify-center gap-2.5">
+                <div className="flex items-center justify-center gap-2.5 xl:mx-auto xl:w-full xl:max-w-[300px] xl:justify-start">
 
                   <span
                     title={tr(language, "موضع العرض", "Display position")}
