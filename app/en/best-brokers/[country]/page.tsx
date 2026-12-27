@@ -1,3 +1,4 @@
+import EgyptEnglishPage, { EGYPT_EN_TITLE as EGYPT_META_TITLE, EGYPT_EN_DESCRIPTION as EGYPT_META_DESCRIPTION, EGYPT_EN_UPDATED as EGYPT_META_UPDATED } from "@/app/best-brokers/[country]/_v2/content/egypt-en";
 import BahrainEnglishPage, { BAHRAIN_EN_TITLE as BAHRAIN_META_TITLE, BAHRAIN_EN_DESCRIPTION as BAHRAIN_META_DESCRIPTION, BAHRAIN_EN_UPDATED as BAHRAIN_META_UPDATED } from "@/app/best-brokers/[country]/_v2/content/bahrain-en";
 import OmanEnglishPage, { OMAN_EN_TITLE as OMAN_META_TITLE, OMAN_EN_DESCRIPTION as OMAN_META_DESCRIPTION, OMAN_EN_UPDATED as OMAN_META_UPDATED } from "@/app/best-brokers/[country]/_v2/content/oman-en";
 import type { Metadata } from "next";
@@ -1202,6 +1203,65 @@ export async function generateMetadata({
 }: PageProps): Promise<Metadata> {
   const { country } =
     await params;
+
+  if (country === "egypt" && isCountryV2Enabled(country)) {
+    const data = await getCountryV2Data(country);
+
+    if (!data) {
+      return {
+        title: "Page Not Found",
+        robots: { index: false, follow: false },
+      };
+    }
+
+    const pageUrl = BASE_URL + "/en/best-brokers/egypt";
+    const image = BASE_URL + "/countries/egypt.webp";
+
+    return {
+      title: EGYPT_META_TITLE,
+      description: EGYPT_META_DESCRIPTION,
+      applicationName: "Broker Alarab",
+      alternates: {
+        canonical: pageUrl,
+        languages: {
+          "ar-EG": BASE_URL + "/best-brokers/egypt",
+          "en-EG": BASE_URL + "/en/best-brokers/egypt",
+        },
+      },
+      robots: {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+          "max-video-preview": -1,
+        },
+      },
+      openGraph: {
+        type: "article",
+        locale: "en_EG",
+        alternateLocale: ["ar_EG"],
+        title: EGYPT_META_TITLE,
+        description: EGYPT_META_DESCRIPTION,
+        modifiedTime: EGYPT_META_UPDATED,
+        siteName: "Broker Alarab",
+        url: pageUrl,
+        images: [{
+          url: image,
+          width: 1800,
+          height: 600,
+        }],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: EGYPT_META_TITLE,
+        description: EGYPT_META_DESCRIPTION,
+        images: [image],
+      },
+    };
+  }
 
   if (country === "bahrain" && isCountryV2Enabled(country)) {
     const data = await getCountryV2Data(country);
@@ -6596,6 +6656,8 @@ export default async function BestBrokersCountryPage({
   const { country } =
     await params;
   // Do not change the existing V1 route for any other English country.
+  if (country === "egypt" && isCountryV2Enabled(country)) return <EgyptEnglishPage />;
+
   if (country === "bahrain" && isCountryV2Enabled(country)) return <BahrainEnglishPage />;
 
   if (country === "oman" && isCountryV2Enabled(country)) return <OmanEnglishPage />;
