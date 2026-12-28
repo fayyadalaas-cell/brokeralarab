@@ -1,3 +1,5 @@
+import PhilippinesEnglishPage, { PHILIPPINES_EN_UPDATED } from "@/app/best-brokers/[country]/_v2/content/philippines-en";
+import KenyaEnglishPage, { KENYA_EN_UPDATED } from "@/app/best-brokers/[country]/_v2/content/kenya-en";
 import SingaporeEnglishPage, { SINGAPORE_EN_UPDATED } from "@/app/best-brokers/[country]/_v2/content/singapore-en";
 import GhanaEnglishPage, { GHANA_EN_UPDATED } from "@/app/best-brokers/[country]/_v2/content/ghana-en";
 import NigeriaEnglishPage, { NIGERIA_EN_UPDATED } from "@/app/best-brokers/[country]/_v2/content/nigeria-en";
@@ -1231,6 +1233,8 @@ export async function generateMetadata(
     "united-kingdom": { code: "GB", updated: UNITED_KINGDOM_EN_UPDATED },
     "australia": { code: "AU", updated: AUSTRALIA_EN_UPDATED },
     "south-africa": { code: "ZA", updated: SOUTH_AFRICA_EN_UPDATED },
+    "philippines": { code: "PH", updated: PHILIPPINES_EN_UPDATED },
+    "kenya": { code: "KE", updated: KENYA_EN_UPDATED },
     "singapore": { code: "SG", updated: SINGAPORE_EN_UPDATED },
     "ghana": { code: "GH", updated: GHANA_EN_UPDATED },
     "nigeria": { code: "NG", updated: NIGERIA_EN_UPDATED },
@@ -7219,6 +7223,10 @@ export default async function BestBrokersCountryPage({
   if (country === "nigeria" && isCountryV2Enabled(country)) return <NigeriaEnglishPage />;
 
   if (country === "thailand" && isCountryV2Enabled(country)) return <ThailandEnglishPage />;
+
+  if (country === "philippines" && isCountryV2Enabled(country)) return <PhilippinesEnglishPage />;
+
+  if (country === "kenya" && isCountryV2Enabled(country)) return <KenyaEnglishPage />;
 
   if (country === "south-africa" && isCountryV2Enabled(country)) return <SouthAfricaEnglishPage />;
 

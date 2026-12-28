@@ -1,3 +1,5 @@
+import PhilippinesPage, { PHILIPPINES_TITLE, PHILIPPINES_DESCRIPTION, PHILIPPINES_UPDATED } from "./_v2/content/philippines";
+import KenyaPage, { KENYA_TITLE, KENYA_DESCRIPTION, KENYA_UPDATED } from "./_v2/content/kenya";
 import SingaporePage, { SINGAPORE_TITLE, SINGAPORE_DESCRIPTION, SINGAPORE_UPDATED } from "./_v2/content/singapore";
 import GhanaPage, { GHANA_TITLE, GHANA_DESCRIPTION, GHANA_UPDATED } from "./_v2/content/ghana";
 import NigeriaPage, { NIGERIA_TITLE, NIGERIA_DESCRIPTION, NIGERIA_UPDATED } from "./_v2/content/nigeria";
@@ -1119,6 +1121,124 @@ export async function generateMetadata({
         card: "summary_large_image",
         title: THAILAND_TITLE,
         description: THAILAND_DESCRIPTION,
+        images: [image],
+      },
+    };
+  }
+
+  if (country === "philippines" && isCountryV2Enabled(country)) {
+    const data = await getCountryV2Data(country);
+
+    if (!data) {
+      return {
+        title: "Page Not Found",
+        robots: { index: false, follow: false },
+      };
+    }
+
+    const pageUrl = BASE_URL + "/best-brokers/philippines";
+    const image = BASE_URL + "/countries/philippines.webp";
+
+    return {
+      title: PHILIPPINES_TITLE,
+      description: PHILIPPINES_DESCRIPTION,
+      applicationName: "Broker Alarab",
+      alternates: {
+        canonical: pageUrl,
+        languages: {
+          "ar-PH": BASE_URL + "/best-brokers/philippines",
+          "en-PH": BASE_URL + "/en/best-brokers/philippines",
+        },
+      },
+      robots: {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+          "max-video-preview": -1,
+        },
+      },
+      openGraph: {
+        type: "article",
+        locale: "ar_PH",
+        alternateLocale: ["en_PH"],
+        title: PHILIPPINES_TITLE,
+        description: PHILIPPINES_DESCRIPTION,
+        modifiedTime: PHILIPPINES_UPDATED,
+        siteName: "Broker Alarab",
+        url: pageUrl,
+        images: [{
+          url: image,
+          width: 1800,
+          height: 600,
+        }],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: PHILIPPINES_TITLE,
+        description: PHILIPPINES_DESCRIPTION,
+        images: [image],
+      },
+    };
+  }
+
+  if (country === "kenya" && isCountryV2Enabled(country)) {
+    const data = await getCountryV2Data(country);
+
+    if (!data) {
+      return {
+        title: "Page Not Found",
+        robots: { index: false, follow: false },
+      };
+    }
+
+    const pageUrl = BASE_URL + "/best-brokers/kenya";
+    const image = BASE_URL + "/countries/kenya.webp";
+
+    return {
+      title: KENYA_TITLE,
+      description: KENYA_DESCRIPTION,
+      applicationName: "Broker Alarab",
+      alternates: {
+        canonical: pageUrl,
+        languages: {
+          "ar-KE": BASE_URL + "/best-brokers/kenya",
+          "en-KE": BASE_URL + "/en/best-brokers/kenya",
+        },
+      },
+      robots: {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+          "max-video-preview": -1,
+        },
+      },
+      openGraph: {
+        type: "article",
+        locale: "ar_KE",
+        alternateLocale: ["en_KE"],
+        title: KENYA_TITLE,
+        description: KENYA_DESCRIPTION,
+        modifiedTime: KENYA_UPDATED,
+        siteName: "Broker Alarab",
+        url: pageUrl,
+        images: [{
+          url: image,
+          width: 1800,
+          height: 600,
+        }],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: KENYA_TITLE,
+        description: KENYA_DESCRIPTION,
         images: [image],
       },
     };
@@ -6165,6 +6285,14 @@ export default async function BestBrokersCountryPage({
 
   if (country === "thailand" && isCountryV2Enabled(country)) {
     return <ThailandPage />;
+  }
+
+  if (country === "philippines" && isCountryV2Enabled(country)) {
+    return <PhilippinesPage />;
+  }
+
+  if (country === "kenya" && isCountryV2Enabled(country)) {
+    return <KenyaPage />;
   }
 
   if (country === "south-africa" && isCountryV2Enabled(country)) {
