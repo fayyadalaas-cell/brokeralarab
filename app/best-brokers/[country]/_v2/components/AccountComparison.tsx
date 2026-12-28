@@ -198,8 +198,8 @@ function ComparisonCard({
 
         <MetricRow
           label={tr(language, "العمولة", "Commission")}
-          first={first.account.commission || tr(language, "غير محدد", "Not specified")}
-          second={second.account.commission || tr(language, "غير محدد", "Not specified")}
+          first={(language === "en" ? first.account.commission_en?.trim() : first.account.commission) || tr(language, "غير محدد", "Not specified")}
+          second={(language === "en" ? second.account.commission_en?.trim() : second.account.commission) || tr(language, "غير محدد", "Not specified")}
         />
 
         <MetricRow

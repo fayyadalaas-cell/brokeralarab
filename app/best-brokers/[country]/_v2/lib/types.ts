@@ -53,6 +53,7 @@ export type BrokerAccount = {
   account_name: string | null;
   spread: string | null;
   commission: string | null;
+  commission_en?: string | null;
   min_deposit: string | number | null;
   execution_type: string | null;
   best_for: string | null;
