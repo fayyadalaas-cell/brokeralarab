@@ -1,3 +1,7 @@
+import SingaporePage, { SINGAPORE_TITLE, SINGAPORE_DESCRIPTION, SINGAPORE_UPDATED } from "./_v2/content/singapore";
+import GhanaPage, { GHANA_TITLE, GHANA_DESCRIPTION, GHANA_UPDATED } from "./_v2/content/ghana";
+import NigeriaPage, { NIGERIA_TITLE, NIGERIA_DESCRIPTION, NIGERIA_UPDATED } from "./_v2/content/nigeria";
+import ThailandPage, { THAILAND_TITLE, THAILAND_DESCRIPTION, THAILAND_UPDATED } from "./_v2/content/thailand";
 import UnitedKingdomPage, { UNITED_KINGDOM_TITLE, UNITED_KINGDOM_DESCRIPTION, UNITED_KINGDOM_UPDATED } from "./_v2/content/united-kingdom";
 import AustraliaPage, { AUSTRALIA_TITLE, AUSTRALIA_DESCRIPTION, AUSTRALIA_UPDATED } from "./_v2/content/australia";
 import SouthAfricaPage, { SOUTH_AFRICA_TITLE, SOUTH_AFRICA_DESCRIPTION, SOUTH_AFRICA_UPDATED } from "./_v2/content/south-africa";
@@ -879,6 +883,242 @@ export async function generateMetadata({
         card: "summary_large_image",
         title: AUSTRALIA_TITLE,
         description: AUSTRALIA_DESCRIPTION,
+        images: [image],
+      },
+    };
+  }
+
+  if (country === "singapore" && isCountryV2Enabled(country)) {
+    const data = await getCountryV2Data(country);
+
+    if (!data) {
+      return {
+        title: "Page Not Found",
+        robots: { index: false, follow: false },
+      };
+    }
+
+    const pageUrl = BASE_URL + "/best-brokers/singapore";
+    const image = BASE_URL + "/countries/singapore.webp";
+
+    return {
+      title: SINGAPORE_TITLE,
+      description: SINGAPORE_DESCRIPTION,
+      applicationName: "Broker Alarab",
+      alternates: {
+        canonical: pageUrl,
+        languages: {
+          "ar-SG": BASE_URL + "/best-brokers/singapore",
+          "en-SG": BASE_URL + "/en/best-brokers/singapore",
+        },
+      },
+      robots: {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+          "max-video-preview": -1,
+        },
+      },
+      openGraph: {
+        type: "article",
+        locale: "ar_SG",
+        alternateLocale: ["en_SG"],
+        title: SINGAPORE_TITLE,
+        description: SINGAPORE_DESCRIPTION,
+        modifiedTime: SINGAPORE_UPDATED,
+        siteName: "Broker Alarab",
+        url: pageUrl,
+        images: [{
+          url: image,
+          width: 1800,
+          height: 600,
+        }],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: SINGAPORE_TITLE,
+        description: SINGAPORE_DESCRIPTION,
+        images: [image],
+      },
+    };
+  }
+
+  if (country === "ghana" && isCountryV2Enabled(country)) {
+    const data = await getCountryV2Data(country);
+
+    if (!data) {
+      return {
+        title: "Page Not Found",
+        robots: { index: false, follow: false },
+      };
+    }
+
+    const pageUrl = BASE_URL + "/best-brokers/ghana";
+    const image = BASE_URL + "/countries/ghana.webp";
+
+    return {
+      title: GHANA_TITLE,
+      description: GHANA_DESCRIPTION,
+      applicationName: "Broker Alarab",
+      alternates: {
+        canonical: pageUrl,
+        languages: {
+          "ar-GH": BASE_URL + "/best-brokers/ghana",
+          "en-GH": BASE_URL + "/en/best-brokers/ghana",
+        },
+      },
+      robots: {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+          "max-video-preview": -1,
+        },
+      },
+      openGraph: {
+        type: "article",
+        locale: "ar_GH",
+        alternateLocale: ["en_GH"],
+        title: GHANA_TITLE,
+        description: GHANA_DESCRIPTION,
+        modifiedTime: GHANA_UPDATED,
+        siteName: "Broker Alarab",
+        url: pageUrl,
+        images: [{
+          url: image,
+          width: 1800,
+          height: 600,
+        }],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: GHANA_TITLE,
+        description: GHANA_DESCRIPTION,
+        images: [image],
+      },
+    };
+  }
+
+  if (country === "nigeria" && isCountryV2Enabled(country)) {
+    const data = await getCountryV2Data(country);
+
+    if (!data) {
+      return {
+        title: "Page Not Found",
+        robots: { index: false, follow: false },
+      };
+    }
+
+    const pageUrl = BASE_URL + "/best-brokers/nigeria";
+    const image = BASE_URL + "/countries/nigeria.webp";
+
+    return {
+      title: NIGERIA_TITLE,
+      description: NIGERIA_DESCRIPTION,
+      applicationName: "Broker Alarab",
+      alternates: {
+        canonical: pageUrl,
+        languages: {
+          "ar-NG": BASE_URL + "/best-brokers/nigeria",
+          "en-NG": BASE_URL + "/en/best-brokers/nigeria",
+        },
+      },
+      robots: {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+          "max-video-preview": -1,
+        },
+      },
+      openGraph: {
+        type: "article",
+        locale: "ar_NG",
+        alternateLocale: ["en_NG"],
+        title: NIGERIA_TITLE,
+        description: NIGERIA_DESCRIPTION,
+        modifiedTime: NIGERIA_UPDATED,
+        siteName: "Broker Alarab",
+        url: pageUrl,
+        images: [{
+          url: image,
+          width: 1800,
+          height: 600,
+        }],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: NIGERIA_TITLE,
+        description: NIGERIA_DESCRIPTION,
+        images: [image],
+      },
+    };
+  }
+
+  if (country === "thailand" && isCountryV2Enabled(country)) {
+    const data = await getCountryV2Data(country);
+
+    if (!data) {
+      return {
+        title: "Page Not Found",
+        robots: { index: false, follow: false },
+      };
+    }
+
+    const pageUrl = BASE_URL + "/best-brokers/thailand";
+    const image = BASE_URL + "/countries/thailand.webp";
+
+    return {
+      title: THAILAND_TITLE,
+      description: THAILAND_DESCRIPTION,
+      applicationName: "Broker Alarab",
+      alternates: {
+        canonical: pageUrl,
+        languages: {
+          "ar-TH": BASE_URL + "/best-brokers/thailand",
+          "en-TH": BASE_URL + "/en/best-brokers/thailand",
+        },
+      },
+      robots: {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+          "max-video-preview": -1,
+        },
+      },
+      openGraph: {
+        type: "article",
+        locale: "ar_TH",
+        alternateLocale: ["en_TH"],
+        title: THAILAND_TITLE,
+        description: THAILAND_DESCRIPTION,
+        modifiedTime: THAILAND_UPDATED,
+        siteName: "Broker Alarab",
+        url: pageUrl,
+        images: [{
+          url: image,
+          width: 1800,
+          height: 600,
+        }],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: THAILAND_TITLE,
+        description: THAILAND_DESCRIPTION,
         images: [image],
       },
     };
@@ -5909,6 +6149,22 @@ export default async function BestBrokersCountryPage({
 
   if (country === "australia" && isCountryV2Enabled(country)) {
     return <AustraliaPage />;
+  }
+
+  if (country === "singapore" && isCountryV2Enabled(country)) {
+    return <SingaporePage />;
+  }
+
+  if (country === "ghana" && isCountryV2Enabled(country)) {
+    return <GhanaPage />;
+  }
+
+  if (country === "nigeria" && isCountryV2Enabled(country)) {
+    return <NigeriaPage />;
+  }
+
+  if (country === "thailand" && isCountryV2Enabled(country)) {
+    return <ThailandPage />;
   }
 
   if (country === "south-africa" && isCountryV2Enabled(country)) {

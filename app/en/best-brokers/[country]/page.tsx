@@ -1,3 +1,7 @@
+import SingaporeEnglishPage, { SINGAPORE_EN_UPDATED } from "@/app/best-brokers/[country]/_v2/content/singapore-en";
+import GhanaEnglishPage, { GHANA_EN_UPDATED } from "@/app/best-brokers/[country]/_v2/content/ghana-en";
+import NigeriaEnglishPage, { NIGERIA_EN_UPDATED } from "@/app/best-brokers/[country]/_v2/content/nigeria-en";
+import ThailandEnglishPage, { THAILAND_EN_UPDATED } from "@/app/best-brokers/[country]/_v2/content/thailand-en";
 import UnitedKingdomEnglishPage, { UNITED_KINGDOM_EN_UPDATED } from "@/app/best-brokers/[country]/_v2/content/united-kingdom-en";
 import AustraliaEnglishPage, { AUSTRALIA_EN_UPDATED } from "@/app/best-brokers/[country]/_v2/content/australia-en";
 import SouthAfricaEnglishPage, { SOUTH_AFRICA_EN_UPDATED } from "@/app/best-brokers/[country]/_v2/content/south-africa-en";
@@ -1227,6 +1231,10 @@ export async function generateMetadata(
     "united-kingdom": { code: "GB", updated: UNITED_KINGDOM_EN_UPDATED },
     "australia": { code: "AU", updated: AUSTRALIA_EN_UPDATED },
     "south-africa": { code: "ZA", updated: SOUTH_AFRICA_EN_UPDATED },
+    "singapore": { code: "SG", updated: SINGAPORE_EN_UPDATED },
+    "ghana": { code: "GH", updated: GHANA_EN_UPDATED },
+    "nigeria": { code: "NG", updated: NIGERIA_EN_UPDATED },
+    "thailand": { code: "TH", updated: THAILAND_EN_UPDATED },
 
     indonesia: {
       code: "ID",
@@ -7203,6 +7211,14 @@ export default async function BestBrokersCountryPage({
   if (country === "united-kingdom" && isCountryV2Enabled(country)) return <UnitedKingdomEnglishPage />;
 
   if (country === "australia" && isCountryV2Enabled(country)) return <AustraliaEnglishPage />;
+
+  if (country === "singapore" && isCountryV2Enabled(country)) return <SingaporeEnglishPage />;
+
+  if (country === "ghana" && isCountryV2Enabled(country)) return <GhanaEnglishPage />;
+
+  if (country === "nigeria" && isCountryV2Enabled(country)) return <NigeriaEnglishPage />;
+
+  if (country === "thailand" && isCountryV2Enabled(country)) return <ThailandEnglishPage />;
 
   if (country === "south-africa" && isCountryV2Enabled(country)) return <SouthAfricaEnglishPage />;
 

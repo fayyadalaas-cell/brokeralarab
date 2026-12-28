@@ -3,6 +3,10 @@
 ========================================================= */
 
 const V2_COUNTRIES = new Set<string>([
+  "singapore",
+  "ghana",
+  "nigeria",
+  "thailand",
   "united-kingdom",
   "australia",
   "south-africa",
@@ -42,6 +46,10 @@ export function hasEnglishCountryCompanion(slug: string) {
 // Searchable Arabic companions to English-market pages.
 // This does not change country_pages.ar_enabled or Arabic navigation.
 const ARABIC_COUNTRY_COMPANIONS = new Set<string>([
+  "singapore",
+  "ghana",
+  "nigeria",
+  "thailand",
   "united-kingdom",
   "australia",
   "south-africa",
