@@ -497,6 +497,8 @@ function BrokerCard({
 className={
   brokerName.toLowerCase().includes("capital")
     ? "!scale-[0.95] object-contain"
+    : brokerName.toLowerCase().includes("exness")
+    ? "object-contain scale-[0.80]"
     : `object-contain ${getBrokerLogoClass(brokerName)}`
 }
 
