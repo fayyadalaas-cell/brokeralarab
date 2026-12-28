@@ -11,7 +11,7 @@ import {
 } from "react";
 
 import { usePathname } from "next/navigation";
-import { hasEnglishCountryCompanion, hasArabicCountryCompanion } from "@/app/best-brokers/[country]/_v2/countryRegistry";
+import { useLanguageHref } from "@/lib/language-switcher";
 
 import {
   ArrowLeft,
@@ -861,13 +861,8 @@ export default function ArabicHeader({
 }: HeaderProps) {
 
   const pathname = usePathname();
-  const countryLanguageMatch = pathname?.match(/^\/best-brokers\/([^\/]+)\/?$/);
-  const countryLanguageHref =
-    countryLanguageMatch &&
-    (hasEnglishCountryCompanion(countryLanguageMatch[1]) ||
-      hasArabicCountryCompanion(countryLanguageMatch[1]))
-      ? `/en/best-brokers/${countryLanguageMatch[1]}`
-      : "/en";
+  const { href: languageHref, ready: languageReady } =
+    useLanguageHref(pathname);
 
   const headerRef = useRef<HTMLElement>(null);
 
@@ -2404,9 +2399,16 @@ useEffect(() => {
           <div className="hidden shrink-0 2xl:flex">
 
             <Link
-              href={countryLanguageHref}
+              href={languageHref}
               prefetch={false}
-              onClick={closeMenus}
+              aria-disabled={!languageReady}
+              onClick={(event) => {
+                if (!languageReady) {
+                  event.preventDefault();
+                  return;
+                }
+                closeMenus();
+              }}
               className="inline-flex min-h-[35px] items-center gap-1.5 rounded-full border border-[#c5d9f2] px-3 text-[11px] font-extrabold text-[#194b92] transition-colors hover:border-[#194b92] hover:bg-[#edf3fc]"
             >
 
@@ -2498,9 +2500,16 @@ useEffect(() => {
                 </span>
 
                 <Link
-                  href={countryLanguageHref}
-                  prefetch={false}
-                  onClick={closeMenus}
+                  href={languageHref}
+              prefetch={false}
+              aria-disabled={!languageReady}
+              onClick={(event) => {
+                if (!languageReady) {
+                  event.preventDefault();
+                  return;
+                }
+                closeMenus();
+              }}
                   className="inline-flex items-center gap-1.5 rounded-full border border-[#c5d9f2] px-3 py-1.5 text-[11px] font-bold text-[#194b92]"
                 >
 

@@ -12,7 +12,7 @@ import {
 } from "react";
 
 import { usePathname } from "next/navigation";
-import { hasEnglishCountryCompanion, hasArabicCountryCompanion } from "@/app/best-brokers/[country]/_v2/countryRegistry";
+import { useLanguageHref } from "@/lib/language-switcher";
 
 import {
   ArrowRight,
@@ -1051,13 +1051,8 @@ export default function EnglishHeader({
 }: HeaderProps) {
 
   const pathname = usePathname();
-  const countryLanguageMatch = pathname?.match(/^\/en\/best-brokers\/([^\/]+)\/?$/);
-  const countryLanguageHref =
-    countryLanguageMatch &&
-    (hasEnglishCountryCompanion(countryLanguageMatch[1]) ||
-      hasArabicCountryCompanion(countryLanguageMatch[1]))
-      ? `/best-brokers/${countryLanguageMatch[1]}`
-      : "/";
+  const { href: languageHref, ready: languageReady } =
+    useLanguageHref(pathname);
 
     const headerRef =
     useRef<HTMLElement>(null);
@@ -2537,10 +2532,17 @@ export default function EnglishHeader({
           <div className="hidden shrink-0 2xl:flex">
 
             <Link
-              href={countryLanguageHref}
+              href={languageHref}
               lang="ar"
               prefetch={false}
-              onClick={closeMenus}
+              aria-disabled={!languageReady}
+              onClick={(event) => {
+                if (!languageReady) {
+                  event.preventDefault();
+                  return;
+                }
+                closeMenus();
+              }}
               className="inline-flex min-h-[35px] items-center gap-1.5 rounded-full border border-[#c5d9f2] px-3 text-[12px] font-extrabold text-[#194b92] transition-colors hover:border-[#194b92] hover:bg-[#edf3fc]"
             >
 
@@ -2640,10 +2642,17 @@ export default function EnglishHeader({
                 </span>
 
                 <Link
-                  href={countryLanguageHref}
-                  lang="ar"
+                  href={languageHref}
+              lang="ar"
                   prefetch={false}
-                  onClick={closeMenus}
+              aria-disabled={!languageReady}
+              onClick={(event) => {
+                if (!languageReady) {
+                  event.preventDefault();
+                  return;
+                }
+                closeMenus();
+              }}
                   className="inline-flex items-center gap-1.5 rounded-full border border-[#c5d9f2] px-3 py-1.5 text-[12px] font-bold text-[#194b92]"
                 >
 
