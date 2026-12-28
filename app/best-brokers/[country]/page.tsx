@@ -1,3 +1,6 @@
+import UnitedKingdomPage, { UNITED_KINGDOM_TITLE, UNITED_KINGDOM_DESCRIPTION, UNITED_KINGDOM_UPDATED } from "./_v2/content/united-kingdom";
+import AustraliaPage, { AUSTRALIA_TITLE, AUSTRALIA_DESCRIPTION, AUSTRALIA_UPDATED } from "./_v2/content/australia";
+import SouthAfricaPage, { SOUTH_AFRICA_TITLE, SOUTH_AFRICA_DESCRIPTION, SOUTH_AFRICA_UPDATED } from "./_v2/content/south-africa";
 import IndonesiaPage, { INDONESIA_TITLE, INDONESIA_DESCRIPTION, INDONESIA_UPDATED } from "./_v2/content/indonesia";
 import MalaysiaPage, { MALAYSIA_TITLE, MALAYSIA_DESCRIPTION, MALAYSIA_UPDATED } from "./_v2/content/malaysia";
 import VietnamPage, { VIETNAM_TITLE, VIETNAM_DESCRIPTION, VIETNAM_UPDATED } from "./_v2/content/vietnam";
@@ -763,6 +766,183 @@ export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { country } = await params;
+  if (country === "united-kingdom" && isCountryV2Enabled(country)) {
+    const data = await getCountryV2Data(country);
+
+    if (!data) {
+      return {
+        title: "Page Not Found",
+        robots: { index: false, follow: false },
+      };
+    }
+
+    const pageUrl = BASE_URL + "/best-brokers/united-kingdom";
+    const image = BASE_URL + "/countries/united-kingdom.webp";
+
+    return {
+      title: UNITED_KINGDOM_TITLE,
+      description: UNITED_KINGDOM_DESCRIPTION,
+      applicationName: "Broker Alarab",
+      alternates: {
+        canonical: pageUrl,
+        languages: {
+          "ar-GB": BASE_URL + "/best-brokers/united-kingdom",
+          "en-GB": BASE_URL + "/en/best-brokers/united-kingdom",
+        },
+      },
+      robots: {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+          "max-video-preview": -1,
+        },
+      },
+      openGraph: {
+        type: "article",
+        locale: "ar_GB",
+        alternateLocale: ["en_GB"],
+        title: UNITED_KINGDOM_TITLE,
+        description: UNITED_KINGDOM_DESCRIPTION,
+        modifiedTime: UNITED_KINGDOM_UPDATED,
+        siteName: "Broker Alarab",
+        url: pageUrl,
+        images: [{
+          url: image,
+          width: 1800,
+          height: 600,
+        }],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: UNITED_KINGDOM_TITLE,
+        description: UNITED_KINGDOM_DESCRIPTION,
+        images: [image],
+      },
+    };
+  }
+
+  if (country === "australia" && isCountryV2Enabled(country)) {
+    const data = await getCountryV2Data(country);
+
+    if (!data) {
+      return {
+        title: "Page Not Found",
+        robots: { index: false, follow: false },
+      };
+    }
+
+    const pageUrl = BASE_URL + "/best-brokers/australia";
+    const image = BASE_URL + "/countries/australia.webp";
+
+    return {
+      title: AUSTRALIA_TITLE,
+      description: AUSTRALIA_DESCRIPTION,
+      applicationName: "Broker Alarab",
+      alternates: {
+        canonical: pageUrl,
+        languages: {
+          "ar-AU": BASE_URL + "/best-brokers/australia",
+          "en-AU": BASE_URL + "/en/best-brokers/australia",
+        },
+      },
+      robots: {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+          "max-video-preview": -1,
+        },
+      },
+      openGraph: {
+        type: "article",
+        locale: "ar_AU",
+        alternateLocale: ["en_AU"],
+        title: AUSTRALIA_TITLE,
+        description: AUSTRALIA_DESCRIPTION,
+        modifiedTime: AUSTRALIA_UPDATED,
+        siteName: "Broker Alarab",
+        url: pageUrl,
+        images: [{
+          url: image,
+          width: 1800,
+          height: 600,
+        }],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: AUSTRALIA_TITLE,
+        description: AUSTRALIA_DESCRIPTION,
+        images: [image],
+      },
+    };
+  }
+
+  if (country === "south-africa" && isCountryV2Enabled(country)) {
+    const data = await getCountryV2Data(country);
+
+    if (!data) {
+      return {
+        title: "Page Not Found",
+        robots: { index: false, follow: false },
+      };
+    }
+
+    const pageUrl = BASE_URL + "/best-brokers/south-africa";
+    const image = BASE_URL + "/countries/south-africa.webp";
+
+    return {
+      title: SOUTH_AFRICA_TITLE,
+      description: SOUTH_AFRICA_DESCRIPTION,
+      applicationName: "Broker Alarab",
+      alternates: {
+        canonical: pageUrl,
+        languages: {
+          "ar-ZA": BASE_URL + "/best-brokers/south-africa",
+          "en-ZA": BASE_URL + "/en/best-brokers/south-africa",
+        },
+      },
+      robots: {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+          "max-video-preview": -1,
+        },
+      },
+      openGraph: {
+        type: "article",
+        locale: "ar_ZA",
+        alternateLocale: ["en_ZA"],
+        title: SOUTH_AFRICA_TITLE,
+        description: SOUTH_AFRICA_DESCRIPTION,
+        modifiedTime: SOUTH_AFRICA_UPDATED,
+        siteName: "Broker Alarab",
+        url: pageUrl,
+        images: [{
+          url: image,
+          width: 1800,
+          height: 600,
+        }],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: SOUTH_AFRICA_TITLE,
+        description: SOUTH_AFRICA_DESCRIPTION,
+        images: [image],
+      },
+    };
+  }
+
   if (country === "indonesia" && isCountryV2Enabled(country)) {
     const data = await getCountryV2Data(country);
 
@@ -5723,6 +5903,18 @@ export default async function BestBrokersCountryPage({
   const { country } = await params;
 
   // Country pages migrated to V2
+  if (country === "united-kingdom" && isCountryV2Enabled(country)) {
+    return <UnitedKingdomPage />;
+  }
+
+  if (country === "australia" && isCountryV2Enabled(country)) {
+    return <AustraliaPage />;
+  }
+
+  if (country === "south-africa" && isCountryV2Enabled(country)) {
+    return <SouthAfricaPage />;
+  }
+
   if (country === "indonesia" && isCountryV2Enabled(country)) {
     return <IndonesiaPage />;
   }
