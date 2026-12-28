@@ -445,6 +445,12 @@ export default async function UnitedKingdomPage() {
             sponsor={null}
           />
 
+          {hasCapitalCom && (
+            <Note title="توفر الحسابات الإسلامية">
+              يعرض الجدول الخصائص العامة لشركات التداول، وقد لا تتوفر الحسابات الإسلامية لدى الكيانات البريطانية. على وجه الخصوص، تقدم Capital.com حساب Swap-Free من خلال كياناتها الخاضعة لرقابة SCB وCMA، وليس من خلال كيانها البريطاني.
+            </Note>
+          )}
+
           <AccountComparison
             language="ar"
             rankings={rankings}

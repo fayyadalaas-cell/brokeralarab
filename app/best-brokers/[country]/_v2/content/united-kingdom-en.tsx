@@ -448,6 +448,12 @@ export default async function UnitedKingdomEnglishPage() {
             sponsor={null}
           />
 
+          {hasCapitalCom && (
+            <Note title="Islamic account availability">
+              The table reflects general broker offerings. Swap-free accounts may not be available through UK-regulated entities. In particular, Capital.com's Swap-Free account is offered through its SCB and CMA-regulated entities, not its UK entity.
+            </Note>
+          )}
+
           <AccountComparison
             language="en"
             rankings={rankings}
