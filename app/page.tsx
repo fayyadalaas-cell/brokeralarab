@@ -1145,23 +1145,24 @@ const whyBrokerAlarabItems = [
           {broker.logo ? (
 
             <img
-              src={broker.logo}
-              alt={`شعار ${broker.name}`}
-              className="h-[44px] w-[72px] max-w-full object-contain mix-blend-multiply transition-opacity duration-300 group-hover:opacity-85 sm:h-[70px] sm:w-[180px]"
-              style={{
-  transform: `scale(${
-    broker.slug === "equiti"
-      ? 2.10
-      : broker.slug === "capital-com"
-        ? 1.40
+  src={broker.logo}
+  alt={`شعار ${broker.name}`}
+  className={`h-[44px] w-[72px] max-w-full object-contain mix-blend-multiply transition-opacity duration-300 group-hover:opacity-85 sm:h-[70px] sm:w-[180px]
+    ${
+      broker.slug === "equiti"
+        ? "scale-[2.10]"
         : broker.slug === "oneroyal"
-          ? 1.15
+          ? "scale-[1.40] sm:scale-[1.20]"
           : broker.slug === "icmarkets"
-            ? 1.35
-            : 1.40
-  })`,
-}}
-            />
+            ? "scale-[1.65] sm:scale-[1.40]"
+            : broker.id === 36
+              ? "scale-[1.65] sm:scale-[1.40]"
+              : broker.slug === "pepperstone"
+                ? "scale-[1.75] sm:scale-[1.40]"
+                : "scale-[1.40]"
+    }`}
+/>
+            
 
           ) : (
 
