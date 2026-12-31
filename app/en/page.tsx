@@ -590,7 +590,7 @@ return (
         ====================================================== */
 
         const heroBrokerIds = [
-          1, 2, 18, 14, 36, 11,
+          1, 6, 18, 14, 36, 11,
         ];
 
         const allHeroBrokers = heroBrokerIds
@@ -1036,16 +1036,18 @@ return (
                               alt={`${broker.name} logo`}
                               className="h-[44px] w-[72px] max-w-full object-contain mix-blend-multiply transition-opacity duration-300 group-hover:opacity-85 sm:h-[70px] sm:w-[180px]"
                               style={{
-                                transform: `scale(${
-                                  broker.slug === "capital-com"
-                                    ? 1.30
-                                    : broker.slug === "oneroyal"
-                                      ? 1.15
-                                      : broker.slug === "icmarkets"
-                                        ? 1.35
-                                        : 1.40
-                                })`,
-                              }}
+  transform: `scale(${
+    broker.slug === "equiti"
+      ? 2.10
+      : broker.slug === "capital-com"
+        ? 1.30
+        : broker.slug === "oneroyal"
+          ? 1.15
+          : broker.slug === "icmarkets"
+            ? 1.35
+            : 1.40
+  })`,
+}}
                             />
 
                           ) : (
