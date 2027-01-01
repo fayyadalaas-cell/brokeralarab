@@ -930,6 +930,58 @@ function InterestRateScenarios() {
    TRADING SESSION VISUALIZATION
 ========================================================= */
 
+/* =========================================================
+   TRADING TIME RANGE
+========================================================= */
+
+function SessionTimeRange({
+  start,
+  end,
+  startLabel = "الافتتاح",
+  endLabel = "الإغلاق",
+}: {
+  start: string;
+  end: string;
+  startLabel?: string;
+  endLabel?: string;
+}) {
+  return (
+    <div className="mx-auto flex w-full max-w-[170px] flex-col gap-1.5">
+
+      <div className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5">
+        <span className="text-[11px] font-medium text-slate-600 sm:text-xs">
+          {startLabel}
+        </span>
+
+        <bdi
+          dir="ltr"
+          className="whitespace-nowrap text-[13px] font-black tabular-nums text-[#102747] sm:text-sm"
+        >
+          {start}
+        </bdi>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5">
+        <span className="text-[11px] font-medium text-slate-600 sm:text-xs">
+          {endLabel}
+        </span>
+
+        <bdi
+          dir="ltr"
+          className="whitespace-nowrap text-[13px] font-black tabular-nums text-[#102747] sm:text-sm"
+        >
+          {end}
+        </bdi>
+      </div>
+
+    </div>
+  );
+}
+
+/* =========================================================
+   TRADING SESSION CHART
+========================================================= */
+
 function TradingSessionChart() {
   const sessions = [
     {
@@ -937,18 +989,21 @@ function TradingSessionChart() {
       start: 8,
       end: 17,
       color: "#176ac8",
+      overlap: false,
     },
     {
       name: "جلسة نيويورك",
       start: 13,
       end: 22,
       color: "#102747",
+      overlap: false,
     },
     {
-      name: "فترة التداخل",
+      name: "تداخل لندن ونيويورك",
       start: 13,
       end: 17,
       color: "#d4ad50",
+      overlap: true,
     },
   ];
 
@@ -956,24 +1011,46 @@ function TradingSessionChart() {
     <Panel
       title="تداخل جلسة لندن ونيويورك"
       icon={<Clock3 size={22} />}
-      footnote="الرسم يوضح التوقيت الشتوي المعتاد وفق UTC، وقد تتغير الساعات عند تطبيق التوقيت الصيفي."
+      footnote="يعرض الرسم ساعات الجلسات المرجعية بالتوقيت العالمي UTC خلال الشتاء في بريطانيا والولايات المتحدة."
     >
       <div className="rounded-xl border border-slate-200 bg-white p-3 sm:p-5">
+
         <div
           dir="ltr"
-          className="mb-5 grid grid-cols-5 text-center text-[10px] font-bold text-slate-500 sm:text-xs"
+          className="relative mb-5 h-5"
         >
-          {["00:00", "06:00", "12:00", "18:00", "24:00"].map(
-            (time) => (
-              <span key={time}>{time}</span>
-            )
-          )}
+          {[
+            { label: "00:00", position: 0 },
+            { label: "06:00", position: 25 },
+            { label: "12:00", position: 50 },
+            { label: "18:00", position: 75 },
+            { label: "24:00", position: 100 },
+          ].map((time) => (
+            <span
+              key={time.label}
+              className={
+                "absolute top-0 whitespace-nowrap text-[10px] font-bold text-slate-500 sm:text-xs " +
+                (
+                  time.position === 0
+                    ? ""
+                    : time.position === 100
+                      ? "-translate-x-full"
+                      : "-translate-x-1/2"
+                )
+              }
+              style={{ left: time.position + "%" }}
+            >
+              {time.label}
+            </span>
+          ))}
         </div>
 
         <div className="space-y-5">
+
           {sessions.map((session) => (
             <div key={session.name}>
-              <div className="mb-2 text-sm font-bold text-[#102747]">
+
+              <div className="mb-2 text-sm font-black text-[#102747]">
                 {session.name}
               </div>
 
@@ -982,86 +1059,278 @@ function TradingSessionChart() {
                 className="relative h-7 overflow-hidden rounded-lg bg-[#e8eef6] sm:h-9"
               >
                 <div
-                  className="absolute top-0 flex h-full items-center justify-center rounded-md"
+                  className="absolute top-0 h-full rounded-md"
                   style={{
-                    left: `${(session.start / 24) * 100}%`,
-                    width: `${
-                      ((session.end - session.start) / 24) * 100
-                    }%`,
+                    left: (session.start / 24) * 100 + "%",
+                    width:
+                      ((session.end - session.start) / 24) *
+                        100 +
+                      "%",
                     backgroundColor: session.color,
                   }}
-                >
-                  <span className="whitespace-nowrap text-[9px] font-black text-white sm:text-xs">
-                    {session.start}:00–{session.end}:00
+                />
+              </div>
+
+              <div className="mt-2 grid grid-cols-2 gap-2">
+
+                <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-600 sm:text-sm">
+                  <span>
+                    {session.overlap
+                      ? "بداية التداخل:"
+                      : "الافتتاح:"}
                   </span>
+
+                  <bdi
+                    dir="ltr"
+                    className="font-black tabular-nums text-[#102747]"
+                  >
+                    {String(session.start).padStart(2, "0")}:00
+                  </bdi>
                 </div>
+
+                <div className="flex flex-wrap items-center justify-end gap-1.5 text-xs text-slate-600 sm:text-sm">
+                  <span>
+                    {session.overlap
+                      ? "نهاية التداخل:"
+                      : "الإغلاق:"}
+                  </span>
+
+                  <bdi
+                    dir="ltr"
+                    className="font-black tabular-nums text-[#102747]"
+                  >
+                    {String(session.end).padStart(2, "0")}:00
+                  </bdi>
+                </div>
+
               </div>
             </div>
           ))}
+
         </div>
 
-        <div className="mt-5 flex items-center gap-2 rounded-lg bg-amber-50 p-3 text-xs leading-6 text-amber-900 sm:text-sm">
-          <Activity size={19} className="shrink-0" />
+        <div className="mt-5 flex items-start gap-2 rounded-lg bg-amber-50 p-3 text-xs leading-6 text-amber-900 sm:text-sm">
+          <Activity
+            size={19}
+            className="mt-0.5 shrink-0"
+          />
 
-          تتزامن فترة التداخل مع نشاط المشاركين في الأسواق الأوروبية والأمريكية.
+          فترة التداخل هي الفترة التي تنشط فيها
+          الأسواق الأوروبية والأمريكية في الوقت نفسه،
+          وليست موعد افتتاح وإغلاق سوق الفوركس بأكمله.
         </div>
+
       </div>
     </Panel>
   );
 }
 
+/* =========================================================
+   REGIONAL TRADING HOURS
+========================================================= */
+
 function TradingHoursTable() {
+  const hours = [
+    {
+      country: "التوقيت العالمي",
+      code: "UTC",
+      winterStart: "13:00",
+      winterEnd: "17:00",
+      summerStart: "12:00",
+      summerEnd: "16:00",
+    },
+    {
+      country: "السعودية",
+      code: "SA",
+      winterStart: "16:00",
+      winterEnd: "20:00",
+      summerStart: "15:00",
+      summerEnd: "19:00",
+    },
+    {
+      country: "الكويت",
+      code: "KW",
+      winterStart: "16:00",
+      winterEnd: "20:00",
+      summerStart: "15:00",
+      summerEnd: "19:00",
+    },
+    {
+      country: "قطر",
+      code: "QA",
+      winterStart: "16:00",
+      winterEnd: "20:00",
+      summerStart: "15:00",
+      summerEnd: "19:00",
+    },
+    {
+      country: "البحرين",
+      code: "BH",
+      winterStart: "16:00",
+      winterEnd: "20:00",
+      summerStart: "15:00",
+      summerEnd: "19:00",
+    },
+    {
+      country: "الإمارات",
+      code: "AE",
+      winterStart: "17:00",
+      winterEnd: "21:00",
+      summerStart: "16:00",
+      summerEnd: "20:00",
+    },
+    {
+      country: "سلطنة عمان",
+      code: "OM",
+      winterStart: "17:00",
+      winterEnd: "21:00",
+      summerStart: "16:00",
+      summerEnd: "20:00",
+    },
+  ];
+
   return (
     <Panel
       title="ساعات تداخل لندن ونيويورك بتوقيت الدول العربية"
       icon={<Globe2 size={22} />}
-      footnote="تعتمد المواعيد على جلسة لندن من 08:00 إلى 17:00 بتوقيت لندن وجلسة نيويورك من 08:00 إلى 17:00 بتوقيت نيويورك، خلال أيام التداول المعتادة."
     >
-      <DataTable
-        headers={[
-          "الدولة أو التوقيت",
-          "الشتاء المعتاد",
-          "الصيف المعتاد",
-        ]}
-        minWidth={440}
-        rows={[
-          [
-            "التوقيت العالمي UTC",
-            <NumberValue key="utc-w">13:00 – 17:00</NumberValue>,
-            <NumberValue key="utc-s">12:00 – 16:00</NumberValue>,
-          ],
-          [
-            "🇸🇦 السعودية",
-            <NumberValue key="sa-w">16:00 – 20:00</NumberValue>,
-            <NumberValue key="sa-s">15:00 – 19:00</NumberValue>,
-          ],
-          [
-            "🇰🇼 الكويت",
-            <NumberValue key="kw-w">16:00 – 20:00</NumberValue>,
-            <NumberValue key="kw-s">15:00 – 19:00</NumberValue>,
-          ],
-          [
-            "🇶🇦 قطر",
-            <NumberValue key="qa-w">16:00 – 20:00</NumberValue>,
-            <NumberValue key="qa-s">15:00 – 19:00</NumberValue>,
-          ],
-          [
-            "🇧🇭 البحرين",
-            <NumberValue key="bh-w">16:00 – 20:00</NumberValue>,
-            <NumberValue key="bh-s">15:00 – 19:00</NumberValue>,
-          ],
-          [
-            "🇦🇪 الإمارات",
-            <NumberValue key="ae-w">17:00 – 21:00</NumberValue>,
-            <NumberValue key="ae-s">16:00 – 20:00</NumberValue>,
-          ],
-          [
-            "🇴🇲 سلطنة عمان",
-            <NumberValue key="om-w">17:00 – 21:00</NumberValue>,
-            <NumberValue key="om-s">16:00 – 20:00</NumberValue>,
-          ],
-        ]}
-      />
+      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+
+        <table
+          dir="rtl"
+          style={{
+            width: "100%",
+            minWidth: 0,
+            tableLayout: "fixed",
+          }}
+          className="!m-0 !w-full !min-w-0 table-fixed border-collapse text-[12px] sm:text-sm"
+        >
+          <colgroup>
+            <col style={{ width: "34%" }} />
+            <col style={{ width: "33%" }} />
+            <col style={{ width: "33%" }} />
+          </colgroup>
+
+          <thead>
+            <tr className="bg-[#e8eef6]">
+
+              <th
+                scope="col"
+                className="border-b border-slate-200 px-2 py-3 text-right text-[12px] font-black text-[#102747] sm:px-4 sm:text-sm"
+              >
+                الدولة أو التوقيت
+              </th>
+
+              <th
+                scope="col"
+                className="border-b border-slate-200 px-1 py-3 text-center text-[12px] font-black text-[#102747] sm:px-3 sm:text-sm"
+              >
+                التوقيت الشتوي
+              </th>
+
+              <th
+                scope="col"
+                className="border-b border-slate-200 px-1 py-3 text-center text-[12px] font-black text-[#102747] sm:px-3 sm:text-sm"
+              >
+                التوقيت الصيفي
+              </th>
+
+            </tr>
+          </thead>
+
+          <tbody>
+            {hours.map((item, index) => (
+              <tr
+                key={item.code}
+                className={
+                  index % 2 === 0
+                    ? "bg-white"
+                    : "bg-[#f8fafc]"
+                }
+              >
+
+                <td className="border-b border-slate-200 px-2 py-3 text-right align-middle sm:px-4 sm:py-4">
+                  <div className="font-bold leading-5 text-[#102747] sm:text-sm">
+                    {item.country}
+                  </div>
+
+                  <bdi
+                    dir="ltr"
+                    className="mt-1 block text-[10px] font-semibold text-slate-500 sm:text-xs"
+                  >
+                    {item.code}
+                  </bdi>
+                </td>
+
+                <td className="border-b border-slate-200 px-1 py-3 text-center align-middle sm:px-3 sm:py-4">
+
+                  <SessionTimeRange
+                    start={item.winterStart}
+                    end={item.winterEnd}
+                    startLabel="بداية"
+                    endLabel="نهاية"
+                  />
+
+                </td>
+
+                <td className="border-b border-slate-200 px-1 py-3 text-center align-middle sm:px-3 sm:py-4">
+
+                  <SessionTimeRange
+                    start={item.summerStart}
+                    end={item.summerEnd}
+                    startLabel="بداية"
+                    endLabel="نهاية"
+                  />
+
+                </td>
+
+              </tr>
+            ))}
+          </tbody>
+        </table>
+
+      </div>
+
+      <div className="mt-3 space-y-3 rounded-xl border border-slate-200 bg-white p-3 text-xs leading-6 text-slate-600 sm:p-4 sm:text-sm">
+
+        <div>
+          <span className="font-black text-[#102747]">
+            جلسة لندن:
+          </span>{" "}
+          تفتح الساعة{" "}
+          <bdi dir="ltr" className="font-bold text-[#102747]">
+            08:00
+          </bdi>{" "}
+          وتغلق الساعة{" "}
+          <bdi dir="ltr" className="font-bold text-[#102747]">
+            17:00
+          </bdi>{" "}
+          بتوقيت لندن المحلي.
+        </div>
+
+        <div>
+          <span className="font-black text-[#102747]">
+            جلسة نيويورك:
+          </span>{" "}
+          تفتح الساعة{" "}
+          <bdi dir="ltr" className="font-bold text-[#102747]">
+            08:00
+          </bdi>{" "}
+          وتغلق الساعة{" "}
+          <bdi dir="ltr" className="font-bold text-[#102747]">
+            17:00
+          </bdi>{" "}
+          بتوقيت نيويورك المحلي.
+        </div>
+
+        <div className="border-t border-slate-200 pt-3">
+          جميع مواعيد الجدول تمثل بداية ونهاية
+          فترة تداخل الجلستين بالتوقيت المحلي
+          للدولة المذكورة، وقد تختلف خلال
+          الأسابيع الانتقالية للتوقيت الصيفي.
+        </div>
+
+      </div>
     </Panel>
   );
 }
